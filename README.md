@@ -11,7 +11,7 @@ Yağız Efe (122203062)
 
 Site: https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-make-no-mistake/
 
-## Files (Explain each of them with a sentence)
+## Files 
 - `data/`: Contains the datasets used: NSIDC daily Arctic sea-ice extent, NASA GISTEMP Northern Hemisphere and global temperature anomalies, and NOAA Mauna Loa monthly CO2. The full description is in the data card, `data/README.md`. Raw downloads stay in `data/raw/` and are not committed; `data/processed/` holds the cleaned tables and the result tables of each question.
 - `scripts/`: Scripts for downloading, cleaning, analysing and plotting the data. `download_data.py` downloads the raw files into `data/raw/`; `preprocess.py` cleans them and writes the daily, monthly and yearly tables to `data/processed/`; `eda.ipynb` is the exploratory analysis (first contact, one variable at a time, relationships, findings); `q1_days_below.py` counts the days per year below the 1980s September average (question 1); `q1_method_check.py` tests how question 1 fills the missing early days; `q1_onset.py` tests when the climb started (straight line vs. flat-then-rise, with detection and threshold checks); `q2_spring_link.py` relates spring temperature to September ice after removing the shared trend in two ways, with permutation and t-tests (question 2); `q3_co2_rate.py` compares the September loss per 10 ppm of CO2 before and after 2000, with a bootstrap, 1995/2005 checks and a search for the best break year (question 3); `figures.py` makes every figure shown on the website.
 - `visuals/`: Includes the generated figures. On the website: `fig0_hook_floes.png` shows September ice per decade as shrinking floes (floe area proportional to extent); `fig1_days_below.png` shows the days per year below the 1980s September average with the straight-line trend; `fig2_monthly_loss.png` compares each month's ice in the 1980s and the 2010s as box plots; `fig3_daily_distribution.png` shows the distribution of daily extent in 1980–1989 and 2016–2025; `fig4_spring_link.png` shows spring temperature against September ice (question 2); `fig5_co2_rate.png` shows September ice against CO2 with one line per period (question 3); `fig6_daily_cycles.html` is the interactive chart of every year's daily curve; `fig7_cycle_animation.gif` is the animation of the yearly cycle from 1979 to 2025; `fig8_why_1979.png` shows Northern Hemisphere temperature since 1880 and CO2 since 1959 with our 1979–2025 window marked, to explain why the analysis starts in 1979. Analysis figures: `q1_days_below.png` and `q1_onset.png` (question 1), `q2_spring_link.png` (question 2) and `q3_co2_rate.png` (question 3).
@@ -20,7 +20,7 @@ Site: https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-make-no-mista
 - `requirements.txt`: Python libraries our scripts need.
 - `.github/`: The automatic repository check. Leave it as it is.
 
-## How to run (from the repository root)
+## How to run
 The commands below reproduce every result and figure, in this order.
 ```
 pip install -r requirements.txt
