@@ -1,4 +1,4 @@
-break_year,co2_at_break,n_before,n_after,slope_before_per10,slope_before_ci_low,slope_before_ci_high,slope_after_per10,slope_after_ci_low,slope_after_ci_high,slope_change_per10,slope_change_p_ttest,slope_change_boot_low,slope_change_boot_high,jump_at_break,jump_p_ttest,jump_boot_low,jump_boot_high,resid_lag1_autocorr
-1995,360.9680,16,31,-0.2468,-0.6412,0.1476,-0.3647,-0.4644,-0.2650,-0.1179,0.5621,-0.4117,0.2073,-0.3559,0.2891,-0.9752,0.2623,0.1992
-2000,369.7070,21,26,-0.2700,-0.5165,-0.0235,-0.2907,-0.4099,-0.1716,-0.0207,0.8793,-0.2578,0.1954,-0.6736,0.0330,-1.3700,-0.1058,0.0726
-2005,379.9830,26,21,-0.3167,-0.4678,-0.1657,-0.1242,-0.2631,0.0147,0.1925,0.0652,0.0166,0.3729,-1.0375,0.0004,-1.6412,-0.5116,-0.1714
+break_year,co2_at_break,n_before,n_after,slope_before_per10,slope_before_ci_low,slope_before_ci_high,slope_after_per10,slope_after_ci_low,slope_after_ci_high,slope_change_per10,slope_change_p,level_drop,level_drop_p
+1995,360.9680,16,31,-0.2468,-0.6412,0.1476,-0.3647,-0.4644,-0.2650,-0.1179,0.5621,-0.3559,0.2891
+2000,369.7070,21,26,-0.2700,-0.5165,-0.0235,-0.2907,-0.4099,-0.1716,-0.0207,0.8793,-0.6736,0.0330
+2005,379.9830,26,21,-0.3167,-0.4678,-0.1657,-0.1242,-0.2631,0.0147,0.1925,0.0652,-1.0375,0.0004
