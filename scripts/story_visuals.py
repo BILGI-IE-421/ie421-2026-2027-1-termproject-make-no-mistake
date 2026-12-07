@@ -164,11 +164,18 @@ names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "
 numbers["month_change_percent"] = {n: round(float(change[i + 1]), 1) for i, n in enumerate(names)}
 lo, hi = to_rgb(CARD), to_rgb(RECENT_INK)
 worst = float(change.min())
-fig, ax = plt.subplots(figsize=(5.2, 5.2))
+
+
+def shade_of(t):
+    """Colour depth for t = loss / largest loss (0 to 1): from pale to dark orange."""
+    return tuple(lo[c] + (hi[c] - lo[c]) * (0.12 + 0.88 * t) for c in range(3))
+
+
+fig, ax = plt.subplots(figsize=(5.2, 5.9))
 for i, name in enumerate(names):
     a0 = 90 - i * 30          # January starts at 12 o'clock, months run clockwise
     t = min(float(change[i + 1]) / worst, 1.0)
-    shade = tuple(lo[c] + (hi[c] - lo[c]) * (0.12 + 0.88 * t) for c in range(3))
+    shade = shade_of(t)
     # every slice has a dark-orange edge, so even the palest one stands out from the white card
     ax.add_patch(Wedge((0, 0), 1.0, a0 - 30, a0, width=0.62, facecolor=shade, edgecolor=RECENT_INK, lw=1.2))
     mid = math.radians(a0 - 15)
@@ -176,10 +183,14 @@ for i, name in enumerate(names):
     ax.text(0.69 * math.cos(mid), 0.69 * math.sin(mid), f"{round(float(change[i + 1])):d}%".replace("-", "−"),
             ha="center", va="center", fontsize=11, weight="bold", color=label)
     ax.text(1.12 * math.cos(mid), 1.12 * math.sin(mid), name, ha="center", va="center", fontsize=11, color=INK)
-ax.text(0, 0, "Monthly ice,\n2016–2025\nvs 1980s", ha="center", va="center", fontsize=10, color=INK_SOFT,
-        linespacing=1.3)
+# the centre stays empty (the title is on the page card). Legend for the colour depth, under the wheel:
+# five sample shades from a small to the largest loss, labelled at both ends
+for k, t in enumerate((0.2, 0.4, 0.6, 0.8, 1.0)):
+    ax.add_patch(Rectangle((-0.4 + k * 0.16, -1.5), 0.16, 0.1, facecolor=shade_of(t), edgecolor=RECENT_INK, lw=1))
+ax.text(-0.46, -1.45, "smaller loss", ha="right", va="center", fontsize=10, color=INK_SOFT)
+ax.text(0.46, -1.45, "larger loss", ha="left", va="center", fontsize=10, color=INK_SOFT)
 ax.set_xlim(-1.3, 1.3)
-ax.set_ylim(-1.3, 1.3)
+ax.set_ylim(-1.62, 1.3)
 ax.set_aspect("equal")
 ax.axis("off")
 save(fig, "month_wheel.svg")
