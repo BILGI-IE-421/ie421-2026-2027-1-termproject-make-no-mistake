@@ -1,8 +1,11 @@
-"""Draft story icons -> draft/img/*.svg (ice_circles, calendar_days, waffle_17, co2_blocks).
+"""Story icons -> draft/img/*.svg and draft/img/numbers.json.
 
-Run from anywhere:  python scripts/story_visuals.py
-Reads only committed CSVs in data/processed. No network. Icon size is fixed; only the count changes.
+Run:  python scripts/story_visuals.py
+Reads only committed CSVs in data/processed. No network. Transparent background.
+Icon size is fixed; only the count (or, for the circles, the area) changes.
+Every number the page quotes is computed here and written to numbers.json.
 """
+import json
 import math
 from pathlib import Path
 
@@ -11,17 +14,25 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
-from matplotlib.patches import Circle, Rectangle
+from matplotlib import font_manager
+from matplotlib.colors import to_rgb
+from matplotlib.patches import Circle, Rectangle, Wedge
 
 ROOT = Path(__file__).resolve().parent.parent
 PROC = ROOT / "data" / "processed"
+FONTS = ROOT / "draft" / "fonts"
 OUT = ROOT / "draft" / "img"
 OUT.mkdir(parents=True, exist_ok=True)
 
-# colours (draft placeholders, team will choose)
-FILL, EMPTY, INK = "#2b6f9e", "#dde6ec", "#243746"
+# story palette
+PAPER, INK, INK_SOFT, GRID = "#F3EFE6", "#14324A", "#4F6578", "#DDD6C8"
+EARLY, RECENT, RECENT_INK = "#0072B2", "#E69F00", "#A85C00"
 
-for name in ("q1_summary", "q2_spring_link", "q3_co2_rate", "yearly"):
+for ttf in ("AtkinsonHyperlegible-Regular.ttf", "AtkinsonHyperlegible-Bold.ttf"):
+    font_manager.fontManager.addfont(str(FONTS / ttf))
+plt.rcParams.update({"font.family": ["Atkinson Hyperlegible", "DejaVu Sans"], "svg.fonttype": "path"})
+
+for name in ("q1_summary", "q2_spring_link", "q3_co2_rate", "yearly", "monthly_joined"):
     if not (PROC / f"{name}.csv").exists():
         raise SystemExit(f"missing data/processed/{name}.csv")
 
@@ -29,6 +40,8 @@ q1 = pd.read_csv(PROC / "q1_summary.csv").set_index("item")
 q2 = pd.read_csv(PROC / "q2_spring_link.csv").set_index("step")
 q3 = pd.read_csv(PROC / "q3_co2_rate.csv").set_index("break_year")
 yearly = pd.read_csv(PROC / "yearly.csv").set_index("year")
+monthly = pd.read_csv(PROC / "monthly_joined.csv")
+numbers = {}
 
 
 def save(fig, name):
@@ -36,77 +49,132 @@ def save(fig, name):
     plt.close(fig)
 
 
-def grid(ax, n_total, n_fill, cols, x0=0.0, y0=0.0, size=1.0, gap=0.2):
-    """Draw n_total equal squares, first n_fill filled (row by row from top-left)."""
-    rows = math.ceil(n_total / cols)
+def squares(ax, n_total, n_fill, cols, fill, empty=GRID, size=1.0, gap=0.25):
+    """n_total equal squares, row by row from top-left; the first n_fill are coloured."""
     for i in range(n_total):
         r, c = divmod(i, cols)
-        ax.add_patch(Rectangle((x0 + c * (size + gap), y0 - (r + 1) * (size + gap)), size, size,
-                               color=FILL if i < n_fill else EMPTY, lw=0))
-    return cols * (size + gap), rows * (size + gap)
+        ax.add_patch(Rectangle((c * (size + gap), -(r + 1) * (size + gap) + gap), size, size,
+                               color=fill if i < n_fill else empty, lw=0))
+    rows = math.ceil(n_total / cols)
+    return cols * (size + gap) - gap, rows * (size + gap) - gap
 
 
-# 1) two circles, area proportional to September ice extent
-thr = 7.207
+def frame(ax, w, top, bottom):
+    ax.set_xlim(0, w)
+    ax.set_ylim(-bottom, top)
+    ax.set_aspect("equal")
+    ax.axis("off")
+
+
+# 1) two circles, area proportional to September ice extent (radius = k * sqrt(area))
+thr = round(yearly.loc[1980:1989, "september_ice_extent"].mean(), 3)
 recent = round(yearly.loc[2016:2025, "september_ice_extent"].mean(), 3)
-print("threshold (1980s) Mkm2:", thr, "| 2016-2025 Sept mean Mkm2:", recent)
-fig, ax = plt.subplots(figsize=(6, 3.4))
-k = 0.55  # radius = k * sqrt(area)
+numbers["threshold_1980s_september_mkm2"] = thr
+numbers["september_2016_2025_mean_mkm2"] = recent
+numbers["september_area_ratio"] = round(recent / thr, 4)
+fig, ax = plt.subplots(figsize=(6, 3.6))
+k = 0.55
 r1, r2 = k * math.sqrt(thr), k * math.sqrt(recent)
-ax.add_patch(Circle((r1, r1), r1, color=FILL))
-ax.add_patch(Circle((2 * r1 + 0.6 + r2, r1), r2, color=FILL, alpha=0.55))
-ax.text(r1, r1, f"{thr:.2f}".replace(".", ","), ha="center", va="center", color="white", fontsize=18, weight="bold")
-ax.text(2 * r1 + 0.6 + r2, r1, f"{recent:.2f}".replace(".", ","), ha="center", va="center", color="white", fontsize=18, weight="bold")
-ax.text(r1, -0.25, "1980'ler eşiği\n(milyon km²)", ha="center", va="top", color=INK, fontsize=10)
-ax.text(2 * r1 + 0.6 + r2, -0.25, "2016-2025 Eylül ortalaması\n(milyon km²)", ha="center", va="top", color=INK, fontsize=10)
-ax.set_xlim(-0.1, 2 * r1 + 0.6 + 2 * r2 + 0.1)
-ax.set_ylim(-1.0, 2 * r1 + 0.1)
+x2 = 2 * r1 + 0.6 + r2
+ax.add_patch(Circle((r1, r1), r1, color=EARLY))
+ax.add_patch(Circle((x2, r1), r2, color=RECENT))
+ax.text(r1, r1, f"{thr:.2f}", ha="center", va="center", color=PAPER, fontsize=24, weight="bold")
+ax.text(x2, r1, f"{recent:.2f}", ha="center", va="center", color=INK, fontsize=24, weight="bold")
+ax.text(r1, -0.25, "1980s September average\n(million km²)", ha="center", va="top", color=INK, fontsize=11)
+ax.text(x2, -0.25, "2016–2025 September average\n(million km²)", ha="center", va="top", color=INK, fontsize=11)
+ax.set_xlim(-0.1, x2 + r2 + 0.1)
+ax.set_ylim(-1.1, 2 * r1 + 0.1)
 ax.set_aspect("equal")
 ax.axis("off")
 save(fig, "ice_circles.svg")
 
-# 2) calendar: 365 squares, decade-average days below threshold filled
+# 2) calendar: 365 squares per period, the period's average days below the 1980s September level filled
 d80 = round(q1.loc["decade 1980-1989", "days_below"])
 d20 = round(q1.loc["decade 2020-2025", "days_below"])
-print("days below, 1980-1989 mean:", d80, "| 2020-2025 mean:", d20)
-fig, axes = plt.subplots(1, 2, figsize=(9, 3.4))
-for ax, n, lab in ((axes[0], d80, "1980-1989 ortalaması"), (axes[1], d20, "2020-2025 ortalaması")):
-    w, h = grid(ax, 365, n, cols=26)
-    ax.set_xlim(0, w)
-    ax.set_ylim(-h, 0)
-    ax.set_aspect("equal")
-    ax.axis("off")
-    ax.set_title(f"{lab}: {n} gün (365 günden)", fontsize=10, color=INK)
+numbers["days_below_1980_1989_mean"] = d80
+numbers["days_below_2020_2025_mean"] = d20
+fig, axes = plt.subplots(1, 2, figsize=(9, 4.2))
+for ax, n, lab, col in ((axes[0], d80, "1980–1989 average", EARLY), (axes[1], d20, "2020–2025 average", RECENT)):
+    w, h = squares(ax, 365, n, cols=19, fill=col)
+    frame(ax, w, 3.2, h)
+    ax.text(0, 0.8, f"{n} days", fontsize=22, weight="bold", color=INK, va="bottom")
+    ax.text(w, 0.8, lab, fontsize=11, color=INK_SOFT, va="bottom", ha="right")
 save(fig, "calendar_days.svg")
 
-# 3) waffle: r_squared of year-to-year change, as share of 100
-pct = round(q2.loc["year_to_year_change", "r_squared"] * 100)
-print("r_squared*100 (year_to_year_change):", pct)
-fig, ax = plt.subplots(figsize=(3.6, 3.9))
-w, h = grid(ax, 100, pct, cols=10)
-ax.set_xlim(0, w)
-ax.set_ylim(-h - 1.2, 0)
+# 3) decades: every square = 5 days, integer label (the last square is filled in part)
+decades = [("1980s", "decade 1980-1989"), ("1990s", "decade 1990-1999"), ("2000s", "decade 2000-2009"),
+           ("2010s", "decade 2010-2019"), ("2020–25", "decade 2020-2025")]
+numbers["days_below_by_decade"] = {lab: round(q1.loc[item, "days_below"]) for lab, item in decades}
+fig, ax = plt.subplots(figsize=(8, 3.8))
+top_n = math.ceil(max(numbers["days_below_by_decade"].values()) / 5)  # squares in the longest row
+step = 1.25
+x0 = 4.0  # room for the decade label on the left
+for i, (lab, _) in enumerate(decades):
+    days = numbers["days_below_by_decade"][lab]
+    col = EARLY if i == 0 else RECENT
+    y = -i * 1.7
+    for j in range(top_n):
+        part = min(max(days / 5 - j, 0), 1)
+        ax.add_patch(Rectangle((x0 + j * step, y), 1, 1, color=GRID, lw=0))
+        if part > 0:
+            ax.add_patch(Rectangle((x0 + j * step, y), part, 1, color=col, lw=0))  # last square filled in part
+    ax.text(x0 - 0.5, y + 0.5, lab, ha="right", va="center", fontsize=13, color=INK_SOFT)
+    ax.text(x0 + top_n * step + 0.3, y + 0.5, f"{days}", ha="left", va="center", fontsize=20, weight="bold",
+            color=INK)
+ax.text(x0, 1.9, "Days a year below the 1980s September level (each square = 5 days)", fontsize=10.5,
+        color=INK_SOFT, va="bottom")
+ax.set_xlim(0, x0 + top_n * step + 2.5)
+ax.set_ylim(-5 * 1.7 + 0.4, 2.7)
 ax.set_aspect("equal")
 ax.axis("off")
-ax.text(w / 2, -h - 0.3, f"100 kareden {pct}'si", ha="center", va="top", fontsize=10, color=INK)
+save(fig, "decades_steps.svg")
+
+# 4) month wheel: colour depth = % change of the monthly mean, 1980-1989 -> 2016-2025 (same as figure_monthly_loss)
+monthly = monthly[monthly["n_days"] >= 10]  # Dec 1987 / Jan 1988 rest on a few days only
+mean80 = monthly[monthly["year"].between(1980, 1989)].groupby("month")["ice_extent"].mean()
+mean20 = monthly[monthly["year"].between(2016, 2025)].groupby("month")["ice_extent"].mean()
+change = (mean20 / mean80 - 1) * 100
+names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+numbers["month_change_percent"] = {n: round(float(change[i + 1]), 1) for i, n in enumerate(names)}
+lo, hi = to_rgb(PAPER), to_rgb(RECENT_INK)
+worst = float(change.min())
+fig, ax = plt.subplots(figsize=(5.2, 5.2))
+for i, name in enumerate(names):
+    a0 = 90 - i * 30          # January starts at 12 o'clock, months run clockwise
+    t = min(float(change[i + 1]) / worst, 1.0)
+    shade = tuple(lo[c] + (hi[c] - lo[c]) * (0.12 + 0.88 * t) for c in range(3))
+    ax.add_patch(Wedge((0, 0), 1.0, a0 - 30, a0, width=0.62, facecolor=shade, edgecolor=PAPER, lw=2))
+    mid = math.radians(a0 - 15)
+    ax.text(0.69 * math.cos(mid), 0.69 * math.sin(mid), f"{round(float(change[i + 1])):d}%".replace("-", "−"),
+            ha="center", va="center", fontsize=11, weight="bold", color=PAPER if t > 0.5 else INK)
+    ax.text(1.12 * math.cos(mid), 1.12 * math.sin(mid), name, ha="center", va="center", fontsize=11, color=INK)
+ax.text(0, 0, "Monthly ice,\n2016–2025\nvs 1980s", ha="center", va="center", fontsize=10, color=INK_SOFT,
+        linespacing=1.3)
+ax.set_xlim(-1.3, 1.3)
+ax.set_ylim(-1.3, 1.3)
+ax.set_aspect("equal")
+ax.axis("off")
+save(fig, "month_wheel.svg")
+
+# 5) waffle: r_squared of the year-to-year change, as a share of 100
+r2_val = float(q2.loc["year_to_year_change", "r_squared"])
+pct = round(r2_val * 100)
+numbers["spring_vs_september_r_squared"] = round(r2_val, 4)
+numbers["spring_vs_september_waffle_filled"] = pct
+fig, ax = plt.subplots(figsize=(3.6, 4.0))
+w, h = squares(ax, 100, pct, cols=10, fill=RECENT)
+frame(ax, w, 0, h + 1.4)
+ax.text(w / 2, -h - 0.5, f"{pct} of 100 squares", ha="center", va="top", fontsize=11, color=INK)
 save(fig, "waffle_17.svg")
 
-# 4) CO2 blocks: first-to-last-year CO2 rise in 10 ppm units (floor)
-y0, y1 = yearly.index.min(), yearly.index.max()
-dco2 = yearly.loc[y1, "co2_annual_mean"] - yearly.loc[y0, "co2_annual_mean"]
-n_blocks = int(dco2 // 10)
-r = q3.loc[2000]
-slope = abs((r["slope_before_per10"] + r["slope_after_per10"]) / 2)  # mean of the two segment slopes
-print(f"CO2 {y0}->{y1}: +{dco2:.3f} ppm -> {n_blocks} blocks")
-print(f"2000 break slopes per 10 ppm: before {r['slope_before_per10']:.4f}, after {r['slope_after_per10']:.4f}, mean abs {slope:.4f}")
-fig, ax = plt.subplots(figsize=(6, 2.4))
-for i in range(n_blocks):
-    ax.add_patch(Rectangle((i * 1.2, 0), 1.0, 1.0, color=FILL, lw=0))
-ax.set_xlim(0, n_blocks * 1.2)
-ax.set_ylim(-0.9, 1.1)
-ax.set_aspect("equal")
-ax.axis("off")
-ax.text(0, -0.15, f"{n_blocks} blok: {y0} → {y1} CO₂ artışı (+{dco2:.1f} ppm)\n"
-        f"her blok ≈ 10 ppm ≈ {slope:.2f} milyon km² Eylül buzu",
-        ha="left", va="top", fontsize=9, color=INK)
-save(fig, "co2_blocks.svg")
+# numbers only (no picture): CO2 rise and the Q3 slopes
+y0, y1 = int(yearly.index.min()), int(yearly.index.max())
+dco2 = float(yearly.loc[y1, "co2_annual_mean"] - yearly.loc[y0, "co2_annual_mean"])
+numbers["co2_first_year"], numbers["co2_last_year"] = y0, y1
+numbers["co2_rise_ppm"] = round(dco2, 3)
+numbers["co2_steps_of_10_ppm"] = int(dco2 // 10)
+numbers["q3_2000_slope_before_per10ppm_mkm2"] = round(float(q3.loc[2000, "slope_before_per10"]), 4)
+numbers["q3_2000_slope_after_per10ppm_mkm2"] = round(float(q3.loc[2000, "slope_after_per10"]), 4)
+
+(OUT / "numbers.json").write_text(json.dumps(numbers, indent=2, ensure_ascii=False), encoding="utf-8")
+print(json.dumps(numbers, indent=2, ensure_ascii=False))
