@@ -1,0 +1,55 @@
+/* ekip seçecek */
+:root {
+  --font-body: system-ui, "Segoe UI", sans-serif;
+  --font-head: system-ui, "Segoe UI", sans-serif;
+  --bg: #f7f5ef;
+  --ink: #243746;
+  --muted: #5d6f7c;
+  --accent: #2b6f9e;
+  --accent2: #e07a3f;
+  --band1: #2b6f9e;
+  --band2: #3e8e7e;
+  --band3: #e07a3f;
+  --band-text: #ffffff;
+  --todo-bg: #fff3c4;
+  --todo-line: #d9b300;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.5; }
+img, iframe { max-width: 100%; }
+
+.story { position: relative; max-width: 1040px; margin: 0 auto; padding: 24px 20px 80px; }
+
+/* winding dashed path behind all scenes */
+.path { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.path path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 3 12; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+.scene { position: relative; z-index: 1; display: flex; margin: 0 0 120px; }
+.scene:nth-of-type(odd) { justify-content: flex-start; }
+.scene:nth-of-type(even) { justify-content: flex-end; }
+.card { width: 62%; background: var(--bg); padding: 8px 0 8px; }
+
+.band { margin: 0 0 18px; padding: 14px 20px; color: var(--band-text); font-family: var(--font-head); font-size: 1.5rem; line-height: 1.2; }
+.scene:nth-of-type(3n+1) .band { background: var(--band1); }
+.scene:nth-of-type(3n+2) .band { background: var(--band2); }
+.scene:nth-of-type(3n) .band { background: var(--band3); }
+
+.big { font-family: var(--font-head); font-size: 4.5rem; font-weight: 800; line-height: 1; color: var(--accent); margin: 8px 0; }
+.big small { display: block; font-size: 1rem; font-weight: 400; color: var(--muted); }
+.bigs { display: flex; gap: 32px; flex-wrap: wrap; }
+
+figure { margin: 18px 0; }
+figure img, figure iframe { display: block; width: 100%; height: auto; border: 0; background: #fff; }
+figure iframe { height: 560px; }
+figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+
+.todo { background: var(--todo-bg); border-left: 4px solid var(--todo-line); padding: 10px 14px; margin: 14px 0; font-size: 0.95rem; }
+.question { font-family: var(--font-head); font-size: 1.25rem; font-weight: 700; color: var(--accent2); margin-top: 20px; }
+
+@media (max-width: 760px) {
+  .card { width: 100%; }
+  .path { display: none; }
+  .scene { margin-bottom: 64px; }
+  .big { font-size: 3.2rem; }
+}
