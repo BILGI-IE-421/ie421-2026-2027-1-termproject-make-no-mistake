@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Shrinking Ice: is the Arctic losing its summer? (draft)</title>
   <link rel="stylesheet" href="style.css">
+  <!-- the page builds itself while scrolling (js/motion.js); without JavaScript everything is simply shown -->
+  <script>document.documentElement.classList.add("js-build");</script>
 </head>
 <body>
 
@@ -80,39 +82,39 @@
           <path d="M300 400H600" stroke="#FFFFFF" stroke-width="4"/>
         </g></g></g>
         <!-- far floes -->
-        <g class="floe" style="animation-duration: calc(7s * var(--ice-speed)); animation-delay: -2s">
+        <g class="slide" style="--from: 220px; --delay: .3s"><g class="floe" style="animation-duration: calc(7s * var(--ice-speed)); animation-delay: -2s">
           <path d="M820 420L860 414L930 416L950 424L900 430L840 428Z" fill="#9CC3D5"/>
           <path d="M820 418L860 410L930 412L950 420L900 426L840 424Z" fill="#FFFFFF"/>
-        </g>
-        <g class="floe" style="animation-duration: calc(9s * var(--ice-speed)); animation-delay: -6s">
+        </g></g>
+        <g class="slide" style="--from: 260px; --delay: .1s"><g class="floe" style="animation-duration: calc(9s * var(--ice-speed)); animation-delay: -6s">
           <path d="M1010 440L1060 432L1130 436L1150 446L1090 452L1030 450Z" fill="#9CC3D5"/>
           <path d="M1010 437L1060 428L1130 432L1150 442L1090 448L1030 446Z" fill="#FFFFFF"/>
-        </g>
-        <g class="floe" style="animation-duration: calc(8s * var(--ice-speed)); animation-delay: -4s">
+        </g></g>
+        <g class="slide" style="--from: -220px; --delay: .4s"><g class="floe" style="animation-duration: calc(8s * var(--ice-speed)); animation-delay: -4s">
           <path d="M620 452L700 444L760 450L740 462L660 464Z" fill="#9CC3D5"/>
           <path d="M620 448L700 440L760 446L740 458L660 460Z" fill="#FFFFFF"/>
-        </g>
+        </g></g>
         <!-- near floes -->
-        <g class="floe" style="animation-duration: calc(10s * var(--ice-speed)); animation-delay: -1s">
+        <g class="slide" style="--from: -300px; --delay: 0s"><g class="floe" style="animation-duration: calc(10s * var(--ice-speed)); animation-delay: -1s">
           <path d="M30 520L130 506L250 512L290 532L220 548L80 546Z" fill="#9CC3D5"/>
           <path d="M30 514L130 500L250 506L290 526L220 540L80 538Z" fill="#FFFFFF"/>
           <path d="M130 500L250 506L290 526L220 540Z" fill="#E4EFF4"/>
-        </g>
-        <g class="floe" style="animation-duration: calc(11s * var(--ice-speed)); animation-delay: -7s">
+        </g></g>
+        <g class="slide" style="--from: 240px; --delay: .5s"><g class="floe" style="animation-duration: calc(11s * var(--ice-speed)); animation-delay: -7s">
           <path d="M760 540L880 524L1010 532L1050 556L960 576L800 572Z" fill="#9CC3D5"/>
           <path d="M760 532L880 516L1010 524L1050 548L960 566L800 562Z" fill="#FFFFFF"/>
           <path d="M880 516L1010 524L1050 548L960 566Z" fill="#E4EFF4"/>
-        </g>
-        <g class="floe" style="animation-duration: calc(9s * var(--ice-speed)); animation-delay: -3s">
+        </g></g>
+        <g class="slide" style="--from: -260px; --delay: .2s"><g class="floe" style="animation-duration: calc(9s * var(--ice-speed)); animation-delay: -3s">
           <path d="M420 590L520 578L600 586L620 604L540 616L440 612Z" fill="#9CC3D5"/>
           <path d="M420 584L520 572L600 580L620 598L540 610L440 606Z" fill="#FFFFFF"/>
-        </g>
-        <g class="floe" style="animation-duration: calc(12s * var(--ice-speed)); animation-delay: -5s">
+        </g></g>
+        <g class="slide" style="--from: 300px; --delay: 0s"><g class="floe" style="animation-duration: calc(12s * var(--ice-speed)); animation-delay: -5s">
           <path d="M1460 560L1560 550L1610 556V590L1540 596L1470 584Z" fill="#9CC3D5"/>
           <path d="M1460 554L1560 544L1610 550V584L1540 590L1470 578Z" fill="#FFFFFF"/>
-        </g>
+        </g></g>
         <!-- field station on a floe: hut and weather mast -->
-        <g class="floe" style="animation-duration: calc(13s * var(--ice-speed)); animation-delay: -9s">
+        <g class="slide" style="--from: 280px; --delay: .25s"><g class="floe" style="animation-duration: calc(13s * var(--ice-speed)); animation-delay: -9s">
           <path d="M1080 560L1130 544L1300 542L1370 558L1330 580L1110 580Z" fill="#9CC3D5"/>
           <path d="M1080 554L1130 536L1300 534L1370 550L1330 570L1110 570Z" fill="#FFFFFF"/>
           <path d="M1300 534L1370 550L1330 570L1270 566Z" fill="#E4EFF4"/>
@@ -130,7 +132,7 @@
             <circle cx="1252.5" cy="436" r="5" fill="#D2504A"/>
             <circle cx="1252.5" cy="468" r="5" fill="#D2504A"/>
           </g>
-        </g>
+        </g></g>
       </svg>
     </div>
     <div class="scene-head">
@@ -336,21 +338,21 @@
         <path d="M14 284C10 262 40 250 70 252C96 240 140 238 168 246C200 244 230 256 228 282C226 302 204 310 180 310H58C30 310 16 300 14 284Z" fill="#A8946C"/>
         <path d="M22 292C22 276 48 270 80 272C114 264 158 266 184 272C210 272 226 282 222 296C218 308 200 312 180 312H58C36 312 22 306 22 292Z" fill="#C8B48C"/>
         <path d="M46 262C58 254 78 254 90 260C78 266 58 266 46 262Z M168 256C182 250 200 252 210 258C198 264 180 264 168 256Z" fill="#FFFFFF"/>
-        <g class="sway" style="animation-duration: 5s">
+        <g class="grow"><g class="sway" style="animation-duration: 5s">  <!-- .grow: the sprouts grow out of the ground once -->
           <path d="M60 268V214" stroke="#1F7A74" stroke-width="5" stroke-linecap="round"/>
           <path d="M60 236Q40 232 36 214Q56 216 60 232Z" fill="#7FC1BA"/>
           <path d="M60 226Q80 222 84 204Q64 206 60 222Z" fill="#1F7A74"/>
-        </g>
-        <g class="sway" style="animation-duration: 6s; animation-delay: -2s">
+        </g></g>
+        <g class="grow" style="--delay: .25s"><g class="sway" style="animation-duration: 6s; animation-delay: -2s">
           <path d="M118 262V184" stroke="#1F7A74" stroke-width="6" stroke-linecap="round"/>
           <path d="M118 222Q94 218 88 196Q112 198 118 218Z" fill="#1F7A74"/>
           <path d="M118 204Q142 200 148 178Q124 180 118 200Z" fill="#7FC1BA"/>
           <path d="M118 186Q108 172 116 160Q128 172 118 186Z" fill="#7FC1BA"/>
-        </g>
-        <g class="sway" style="animation-duration: 4s; animation-delay: -1s">
+        </g></g>
+        <g class="grow" style="--delay: .5s"><g class="sway" style="animation-duration: 4s; animation-delay: -1s">
           <path d="M186 264V234" stroke="#1F7A74" stroke-width="4" stroke-linecap="round"/>
           <path d="M186 246Q172 244 168 232Q182 232 186 244Z" fill="#7FC1BA"/>
-        </g>
+        </g></g>
       </svg>
       <div class="duo">
         <div class="bignums stack">
@@ -377,10 +379,12 @@
     <div class="wrap">
       <!-- side picture (chimneys): chimneys; puffs of smoke rise, grow and fade (.rise), one after another -->
       <svg class="side-art alive" viewBox="0 0 240 320" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
-        <path class="rise" d="M100 26a20 20 0 0 1 28-14a26 26 0 0 1 46 6a20 20 0 0 1 14 34H104a18 18 0 0 1-4-26Z" fill="#C9D0D4" style="animation-delay: -6s"/>
-        <path class="rise" d="M40 84a18 18 0 0 1 24-12a22 22 0 0 1 40 4a18 18 0 0 1 12 30H44a16 16 0 0 1-4-22Z" fill="#B5BDC3" style="animation-delay: -4s"/>
-        <path class="rise" d="M122 120a16 16 0 0 1 22-10a20 20 0 0 1 36 4a16 16 0 0 1 10 26H126a14 14 0 0 1-4-20Z" fill="#9AA4AB" style="animation-delay: -2s"/>
-        <path class="rise" d="M66 156a14 14 0 0 1 18-8a16 16 0 0 1 28 4a12 12 0 0 1 8 20H70a12 12 0 0 1-4-16Z" fill="#9AA4AB"/>
+        <g class="smoke">  <!-- .smoke: the chimneys start smoking once -->
+          <path class="rise" d="M100 26a20 20 0 0 1 28-14a26 26 0 0 1 46 6a20 20 0 0 1 14 34H104a18 18 0 0 1-4-26Z" fill="#C9D0D4" style="animation-delay: -6s"/>
+          <path class="rise" d="M40 84a18 18 0 0 1 24-12a22 22 0 0 1 40 4a18 18 0 0 1 12 30H44a16 16 0 0 1-4-22Z" fill="#B5BDC3" style="animation-delay: -4s"/>
+          <path class="rise" d="M122 120a16 16 0 0 1 22-10a20 20 0 0 1 36 4a16 16 0 0 1 10 26H126a14 14 0 0 1-4-20Z" fill="#9AA4AB" style="animation-delay: -2s"/>
+          <path class="rise" d="M66 156a14 14 0 0 1 18-8a16 16 0 0 1 28 4a12 12 0 0 1 8 20H70a12 12 0 0 1-4-16Z" fill="#9AA4AB"/>
+        </g>
         <rect x="58" y="176" width="26" height="110" fill="#34404A"/>
         <rect x="58" y="188" width="26" height="10" fill="#D2504A"/>
         <rect x="150" y="160" width="26" height="126" fill="#34404A"/>
@@ -432,9 +436,11 @@
         <path d="M10 292L40 244L64 238L44 292Z" fill="#E4EFF4"/>
         <rect x="104" y="30" width="9" height="206" rx="4" fill="#34404A"/>
         <circle cx="108.5" cy="26" r="9" fill="#E69F00"/>
-        <g class="wave"><path d="M113 38H151V110H113Z" fill="#9E3530"/><path d="M126 56H148V66H126ZM126 82H148V92H126Z" fill="#FFFFFF"/></g>
-        <g class="wave" style="animation-delay: -.5s"><path d="M150 38H189V110H150Z" fill="#D2504A"/></g>
-        <g class="wave" style="animation-delay: -1s"><path d="M188 38H226L200 74L226 110H188Z" fill="#D2504A"/></g>
+        <g class="hoist">  <!-- .hoist: the flag is pulled up the pole once, then it waves -->
+          <g class="wave"><path d="M113 38H151V110H113Z" fill="#9E3530"/><path d="M126 56H148V66H126ZM126 82H148V92H126Z" fill="#FFFFFF"/></g>
+          <g class="wave" style="animation-delay: -.5s"><path d="M150 38H189V110H150Z" fill="#D2504A"/></g>
+          <g class="wave" style="animation-delay: -1s"><path d="M188 38H226L200 74L226 110H188Z" fill="#D2504A"/></g>
+        </g>
         <path d="M108 140Q60 170 22 240" fill="none" stroke="#34404A" stroke-width="2"/>
         <path class="dangle" d="M98 146L90 164L84 150Z" fill="#1F7A74"/>
         <path class="dangle" d="M78 158L70 176L64 162Z" fill="#FFFFFF" style="animation-delay: -.7s"/>
@@ -467,13 +473,13 @@
       <svg class="side-art alive" viewBox="0 0 240 320" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
         <path d="M16 104H224Q236 104 236 118V296Q120 330 4 296V118Q4 104 16 104Z" fill="#1F7A74"/>
         <path d="M14 160h40M190 150h36M20 250h34M186 260h40" stroke="#2C8C85" stroke-width="5" stroke-linecap="round"/>
-        <g class="bob" style="animation-duration: 8s">
+        <g class="settle"><g class="bob" style="animation-duration: 8s">  <!-- .settle: comes down into the water once -->
           <path d="M78 104L96 64L112 72L126 24L150 70L164 62L176 104Z" fill="#FFFFFF"/>
           <path d="M126 24L150 70L164 62L176 104H146L136 60Z" fill="#CFE3EC"/>
           <path d="M62 112H192L214 150L206 214L176 262L128 290L82 274L48 222L40 160Z" fill="#7FC1BA"/>
           <path d="M192 112L214 150L206 214L176 262L150 276L168 190Z" fill="#4FA39C"/>
           <path d="M62 112L40 160L48 222L72 258L76 180Z" fill="#9AD0C9"/>
-        </g>
+        </g></g>
         <path d="M10 103H230V113H10Z" fill="#9CC3D5"/>
         <path d="M226 24V290" stroke="#E6E9EA" stroke-width="3" stroke-dasharray="8 7"/>
         <path d="M218 24H234M218 104H234M218 290H234" stroke="#E6E9EA" stroke-width="3" stroke-linecap="round"/>
@@ -527,23 +533,28 @@
       <path d="M14 64h14M42 65h12" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
     </g>
     <!-- a seal on a floe: the floe floats (.bob), the body breathes (.breathe), the head lifts (.nod),
-         the tail flipper twitches (.flick) and the eye blinks now and then (.blink) -->
+         the tail flipper twitches (.flick) and the eye blinks now and then (.blink).
+         The first time it comes on screen the seal climbs out of the water onto the floe (.climb):
+         it starts lower, and the clip hides every part of it that is below the water line (y 58). -->
     <g id="rs-seal">
+      <clipPath id="rs-seal-clip"><rect x="-10" y="-10" width="92" height="68"/></clipPath>
       <ellipse cx="36" cy="60" rx="34" ry="8" fill="#9CC3D5"/>
       <g class="bob" style="animation-duration: calc(6s * var(--ice-speed))">
         <path d="M4 58L10 50L34 47L60 49L68 58Z" fill="#FFFFFF"/>
         <path d="M4 58H68L66 61H6Z" fill="#CFE3EC"/>
-        <path class="flick" d="M14 50Q8 48 6 52Q12 54 16 52Z" fill="#55636F"/>
-        <g class="breathe">
-          <path d="M14 50Q12 40 22 36Q34 31 44 34Q50 38 52 44Q50 50 40 50Z" fill="#6F7F8B"/>
-          <path d="M18 49Q28 46 40 49Q30 52 18 49Z" fill="#9AA4AB"/>
-        </g>
-        <g class="nod">
-          <path d="M42 36Q52 37 56 28Q60 24 63 28Q64 36 58 44Q54 48 46 48Z" fill="#6F7F8B"/>
-          <circle class="blink" cx="59" cy="29" r="1.8" fill="#22313F"/>
-          <circle cx="63.5" cy="31" r="1.4" fill="#22313F"/>
-        </g>
-        <path d="M36 44Q40 50 34 52" stroke="#55636F" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g clip-path="url(#rs-seal-clip)"><g class="climb">
+          <path class="flick" d="M14 50Q8 48 6 52Q12 54 16 52Z" fill="#55636F"/>
+          <g class="breathe">
+            <path d="M14 50Q12 40 22 36Q34 31 44 34Q50 38 52 44Q50 50 40 50Z" fill="#6F7F8B"/>
+            <path d="M18 49Q28 46 40 49Q30 52 18 49Z" fill="#9AA4AB"/>
+          </g>
+          <g class="nod">
+            <path d="M42 36Q52 37 56 28Q60 24 63 28Q64 36 58 44Q54 48 46 48Z" fill="#6F7F8B"/>
+            <circle class="blink" cx="59" cy="29" r="1.8" fill="#22313F"/>
+            <circle cx="63.5" cy="31" r="1.4" fill="#22313F"/>
+          </g>
+          <path d="M36 44Q40 50 34 52" stroke="#55636F" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g></g>
       </g>
     </g>
     <!-- a weather mast: four anemometer cups turn slowly (.spin), the vane flag ripples (.wave) -->

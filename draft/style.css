@@ -131,6 +131,58 @@ h1 {
 .cover .glint { transform-box: fill-box; transform-origin: center; animation: glint 2.6s ease-in-out infinite alternate; }
 @keyframes glint { from { transform: scaleX(.78); } to { transform: scaleX(1.04); } }
 
+/* ================================================================ building the page, once
+   js/motion.js gives "built" to the road pieces, stops, side and roadside pictures, the Italy row and
+   the cover when they first come on screen. The unbuilt state below is only used when <html> has the
+   class "js-build" (JavaScript runs), on screens, and without reduced motion: so without JavaScript,
+   in print and with reduced motion everything is shown finished. The entrance moves are transitions
+   on wrapper groups (.slide, .climb, .hoist, .smoke, .grow, .settle), so they never fight the slow
+   animations of the parts inside them. Figure cards, numbers, ribbons and notes are never held back. */
+.grow { transform-box: fill-box; transform-origin: bottom center; }   /* sprouts grow from the root */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* road piece: drawn along its length with a dash as long as the piece (--len, set in path.js),
+     then its centre dashes appear */
+  html.js-build .seg .road { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+  html.js-build .seg .road-line { opacity: 0; }
+  html.js-build .seg.built .road { stroke-dashoffset: 0; transition: stroke-dashoffset .8s ease-out; }
+  html.js-build .seg.built .road-line { opacity: 1; transition: opacity .3s .6s; }
+  /* stop sign: settles into place (scale is separate from the transform that centres it) */
+  html.js-build .stop { scale: .85; opacity: 0; }
+  html.js-build .stop.built { scale: 1; opacity: 1; transition: scale .3s ease-out, opacity .3s; }
+  /* cover: each floe glides in from the side once (--from, --delay set in index.html) */
+  html.js-build .cover .slide { transform: translateX(var(--from)); opacity: 0; }
+  html.js-build .cover.built .slide { transform: none; opacity: 1;
+    transition: transform 1.6s ease-out var(--delay), opacity 1s var(--delay); }
+  /* seal climbs out of the water onto its floe */
+  html.js-build .climb { transform: translate(8px, 20px); }
+  html.js-build .built .climb { transform: none; transition: transform 1s ease-out .2s; }
+  /* flag is pulled up the pole */
+  html.js-build .hoist { transform: translateY(150px); }
+  html.js-build .built .hoist { transform: none; transition: transform 1.4s ease-in-out .2s; }
+  /* chimneys start smoking */
+  html.js-build .smoke { opacity: 0; }
+  html.js-build .built .smoke { opacity: 1; transition: opacity 1.5s .3s; }
+  /* sprouts grow out of the ground, one after another (--delay) */
+  html.js-build .grow { transform: scaleY(0); }
+  html.js-build .built .grow { transform: none; transition: transform 1s ease-out var(--delay, 0s); }
+  /* iceberg comes down and settles in the water */
+  html.js-build .settle { transform: translateY(-40px); opacity: 0; }
+  html.js-build .built .settle { transform: none; opacity: 1; transition: transform 1.4s ease-out, opacity .6s; }
+  /* Italy row: the nine outlines appear one by one, left to right, 0.12 s apart */
+  html.js-build .italies img { opacity: 0; }
+  html.js-build .italies.built img { opacity: 1; transition: opacity .3s; }
+  html.js-build .italies.built img:nth-child(2) { transition-delay: .12s; }
+  html.js-build .italies.built img:nth-child(3) { transition-delay: .24s; }
+  html.js-build .italies.built img:nth-child(4) { transition-delay: .36s; }
+  html.js-build .italies.built img:nth-child(5) { transition-delay: .48s; }
+  html.js-build .italies.built img:nth-child(6) { transition-delay: .6s; }
+  html.js-build .italies.built img:nth-child(7) { transition-delay: .72s; }
+  html.js-build .italies.built img:nth-child(8) { transition-delay: .84s; }
+  html.js-build .italies.built img:nth-child(9) { transition-delay: .96s; }
+  /* a jump from the road map finishes everything above the target at once */
+  html.build-now * { transition: none !important; }
+}
+
 /* parts of drawings. Each part turns or bends around a point of its own box (transform-box: fill-box);
    a part can set its own duration and delay in index.html, so neighbours do not move in step. */
 .swing, .sway, .wave, .dangle, .spin, .rise, .breathe, .nod, .flick, .blink { transform-box: fill-box; }
