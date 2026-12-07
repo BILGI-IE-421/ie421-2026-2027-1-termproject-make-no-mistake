@@ -25,7 +25,6 @@
   --sky: #1F7A74;             /* title band */
   --ribbon: #D2504A; --ribbon-fold: #9E3530;
   --road: #C8B48C; --road-line: #FFFFFF;
-  --note: #FFF1B8; --note-edge: #B8932A;
   --shadow: rgba(34, 49, 63, .14);
   --head: "Libre Franklin", sans-serif; --head-weight: 900;   /* ribbons and big numbers */
   --body: "Libre Franklin", sans-serif;
@@ -247,7 +246,6 @@ h1 {
   content: ""; position: absolute; z-index: -1; top: .45em; bottom: -.45em; width: 1.9em; background: var(--ribbon-fold); }
 .scene-head .label::before { left: -1.45em; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, .55em 50%); }
 .scene-head .label::after { right: -1.45em; clip-path: polygon(0 0, 100% 0, calc(100% - .55em) 50%, 100% 100%, 0 100%); }
-.label-draft { outline: 3px dashed var(--note-edge); outline-offset: 10px; }
 
 /* ================================================================ s0: questions and road map */
 .questions { list-style: none; counter-reset: q; display: grid; grid-template-columns: repeat(3, 1fr);
@@ -287,16 +285,12 @@ h1 {
 .duo.even { grid-template-columns: 1fr 1fr; align-items: stretch; }
 .duo > figure { margin: 0; }
 
-/* ================================================================ figures: white cards with a tab */
-figure { position: relative; margin: 0 0 60px; padding: 34px 26px 16px; background: var(--card); color: var(--ink);
+/* ================================================================ figures: white cards */
+figure { position: relative; margin: 0 0 60px; padding: 26px 26px 16px; background: var(--card); color: var(--ink);
   box-shadow: 10px 10px 0 var(--shadow); }
 figure img { display: block; width: 100%; height: auto; margin: 0 auto; }
 figure img.natural { width: auto; }            /* the animation is drawn small; do not blow it up */
 .duo figure img { max-height: 440px; width: auto; max-width: 100%; }
-.fig-type { position: absolute; top: 0; left: 22px; transform: translateY(-50%); margin: 0; padding: 6px 14px 5px;
-  background: var(--dark); color: var(--on-dark); font: 700 .78rem/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; }
-/* the pictograms are not course figures: a quieter tab, so the six course figures stand out */
-.fig-type.glance { background: var(--card); color: var(--ink-soft); border: 2px solid var(--ink-soft); padding: 4px 12px 3px; }
 .fig-title { margin: 0 0 12px; font-weight: 700; font-size: .95rem; color: var(--ink); }  /* a title in the card, top left */
 figcaption { margin-top: 14px; padding-top: 10px; border-top: 2px solid var(--ground); color: var(--ink-soft); font-size: .85rem; }
 figure iframe { display: block; width: 100%; height: 560px; border: 0; }
@@ -305,25 +299,28 @@ figure iframe { display: block; width: 100%; height: 560px; border: 0; }
 
 .scene-art { display: block; width: 100%; max-width: 860px; margin: 0 auto 44px; }
 
-/* ================================================================ team placeholders (drafts) */
-/* sticky note with a strip of tape */
-.team-text { position: relative; max-width: 620px; margin: 8px 0 30px; padding: 24px 24px 16px;
-  background: var(--note); color: #3D3420; border: 2px dashed var(--note-edge); font-size: .95rem; transform: rotate(-.7deg); }
-.scene:nth-of-type(even) .team-text { margin-left: auto; transform: rotate(.6deg); }
-.team-text::before { content: ""; position: absolute; top: -13px; left: 50%; width: 120px; height: 26px; margin-left: -60px;
-  background: rgba(255, 255, 255, .7); transform: rotate(-2deg); }
-.team-text b { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
-.team-text ul { margin: 6px 0 0; padding-left: 1.2em; }
+/* ================================================================ story text */
+/* the running text of each stop: one readable column, left in the content column */
+.story { max-width: 680px; margin: 0 0 40px; }
+.story p { margin: 0 0 1em; }
+.story ul, .story ol { margin: 0 0 1em; padding-left: 1.3em; }
+.story li { margin-bottom: .7em; }
+.story li::marker { color: var(--ribbon); font-weight: 700; }
+/* one-sentence takeaway right under a course figure, read like its caption */
+.takeaway { max-width: 760px; margin: -30px 0 48px; padding: 4px 0;
+  font-size: 1.15rem; font-style: italic; line-height: 1.45; }
+.duo + .takeaway { margin-top: -26px; }
+/* the one sentence to remember, in the display font */
+.pull { max-width: 760px; margin: 8px 0 40px; padding: 18px 0; border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink);
+  font: var(--head-weight) 1.6rem/1.3 var(--head); }
+
+/* ================================================================ bridges */
 /* bridge: a road sign pointing to the side where the road goes on */
 .bridge { width: fit-content; max-width: 100%; margin: 28px 0 0 auto; padding: 12px 54px 12px 20px;
   background: var(--dark); color: var(--on-dark); font-weight: 700; font-size: .95rem;
   clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%); }
 .scene:nth-of-type(even) .bridge { margin: 28px auto 0 0; padding: 12px 20px 12px 54px;
   clip-path: polygon(28px 0, 100% 0, 100% 100%, 28px 100%, 0 50%); }
-
-/* "hide team notes": the clean poster */
-body.notes-hidden .team-text, body.notes-hidden .bridge { display: none; }
-body.notes-hidden .label-draft { outline: none; }
 
 /* ================================================================ sources (dark zone) */
 .refs { margin: 0; padding-left: 1.2em; font-size: .95rem; }
@@ -350,7 +347,6 @@ body.notes-hidden .label-draft { outline: none; }
   .side-art { display: none; }
   .poster-text { padding: 44px 32px 0 112px; }
   .road { stroke-width: 26; }
-  .scene:nth-of-type(even) .team-text { margin-left: 0; }
   .bridge, .scene:nth-of-type(even) .bridge { margin: 28px auto 0 0; padding: 12px 20px 12px 54px;
     clip-path: polygon(28px 0, 100% 0, 100% 100%, 28px 100%, 0 50%); }
 }
@@ -384,7 +380,5 @@ body.notes-hidden .label-draft { outline: none; }
   figure:has(iframe) { padding-left: 4px; padding-right: 4px; }   /* the chart needs every pixel */
   .italies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .italies img { height: 80px; width: 100%; }
-  .team-text { transform: none; }
-  .scene:nth-of-type(even) .team-text { transform: none; }
   .toolbar { position: static; max-width: none; justify-content: center; }
 }
