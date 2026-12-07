@@ -79,5 +79,13 @@ html, body { margin: 0; background: #FFFFFF; } #you-draw-it-chart { touch-action
     });
     
                         })                };            </script>        </div>
+<script>
+(function () {
+  var gd = document.getElementById('you-draw-it-chart');
+  if (gd && gd.offsetWidth < 420) {
+    Plotly.relayout(gd, {'title.font.size': 15, 'updatemenus[0].font.size': 12, 'margin.l': 50});
+  }
+})();
+</script>
 </body>
 </html>

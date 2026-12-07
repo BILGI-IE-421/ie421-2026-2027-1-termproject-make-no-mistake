@@ -59,6 +59,16 @@ def restyle_you_draw_it():
                  "@font-face { font-family: 'Libre Franklin'; src: url('../fonts/LibreFranklin-Bold.ttf'); "
                  "font-weight: 700; }\n")
     html = html.replace("<style>", "<style>\n" + font_face, 1)
+    # phones: the story page gives the chart less room, so the title and buttons get a smaller font
+    narrow = ("<script>\n"
+              "(function () {\n"
+              "  var gd = document.getElementById('you-draw-it-chart');\n"
+              "  if (gd && gd.offsetWidth < 420) {\n"
+              "    Plotly.relayout(gd, {'title.font.size': 15, 'updatemenus[0].font.size': 12, 'margin.l': 50});\n"
+              "  }\n"
+              "})();\n"
+              "</script>\n")
+    html = html.replace("</body>", narrow + "</body>", 1)
     page.write_text(html, encoding="utf-8")
 
 

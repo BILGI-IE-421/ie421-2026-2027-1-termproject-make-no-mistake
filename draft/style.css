@@ -246,6 +246,7 @@ body.notes-hidden .label-draft { outline: none; }
   .duo, .duo.even { grid-template-columns: 1fr; gap: 44px; }
   figure { padding: 30px 12px 12px; box-shadow: 6px 6px 0 var(--shadow); }
   figure iframe { height: 460px; }
+  figure:has(iframe) { padding-left: 4px; padding-right: 4px; }   /* the chart needs every pixel */
   .italies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .italies img { height: 80px; width: 100%; }
   .team-text { transform: none; }
