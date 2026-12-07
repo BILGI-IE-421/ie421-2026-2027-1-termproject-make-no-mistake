@@ -1,19 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
 <!-- s4: the sun month by month, low in winter and high in summer, over the ice -->
 <path d="M20 228L38 185L56 147L75 115L93 93L111 82L129 82L147 93L165 115L184 147L202 185L220 228" fill="none" stroke="#9CC3D5" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>
-<circle cx="20" cy="228" r="10" fill="#F2E3B3"/>
-<circle cx="38.2" cy="184.9" r="10" fill="#F2E3B3"/>
-<circle cx="56.4" cy="146.5" r="10" fill="#F2C055"/>
-<circle cx="74.5" cy="115.1" r="10" fill="#F2C055"/>
-<circle cx="92.7" cy="92.9" r="11" fill="#E69F00"/>
-<circle cx="110.9" cy="81.5" r="12" fill="#E69F00"/>
-<circle cx="129.1" cy="81.5" r="12" fill="#E69F00"/>
-<circle cx="147.3" cy="92.9" r="11" fill="#E69F00"/>
-<circle cx="165.5" cy="115.1" r="10" fill="#F2C055"/>
-<circle cx="183.6" cy="146.5" r="10" fill="#F2C055"/>
-<circle cx="201.8" cy="184.9" r="10" fill="#F2E3B3"/>
-<circle cx="220" cy="228" r="10" fill="#F2E3B3"/>
-<path d="M120 50V34M100 56L92 42M140 56L148 42" stroke="#E69F00" stroke-width="4" stroke-linecap="round"/>
+<circle cx="20" cy="228" r="8" fill="#F2E3B3"/>
+<circle cx="38.2" cy="184.9" r="8" fill="#F2E3B3"/>
+<circle cx="56.4" cy="146.5" r="8" fill="#F2C055"/>
+<circle cx="74.5" cy="115.1" r="8" fill="#F2C055"/>
+<circle cx="92.7" cy="92.9" r="8" fill="#E69F00"/>
+<circle cx="110.9" cy="81.5" r="8" fill="#E69F00"/>
+<circle cx="129.1" cy="81.5" r="8" fill="#E69F00"/>
+<circle cx="147.3" cy="92.9" r="8" fill="#E69F00"/>
+<circle cx="165.5" cy="115.1" r="8" fill="#F2C055"/>
+<circle cx="183.6" cy="146.5" r="8" fill="#F2C055"/>
+<circle cx="201.8" cy="184.9" r="8" fill="#F2E3B3"/>
+<circle cx="220" cy="228" r="8" fill="#F2E3B3"/>
 <path d="M0 250H240" stroke="#9CC3D5" stroke-width="4"/>
 <path d="M0 252H240V320H0Z" fill="#CFE3EC"/>
 <path d="M10 270L40 258L96 262L120 276L70 286L20 284Z" fill="#FFFFFF"/>

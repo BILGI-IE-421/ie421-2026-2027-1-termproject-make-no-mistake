@@ -29,8 +29,9 @@
         <p class="team">Ada Güner Nohut · Canberk Doğruoğlu · Tümer Kaan Mutlu · Yağız Efe</p>
       </div>
       <!-- cover picture, drawn here (not in a file) so style.css can move its parts:
-           .sat (satellite on its orbit), .glint (sun on the water), .floe (drifting ice), .ship (sails across) -->
-      <svg class="poster-art cover" viewBox="0 0 1600 640" aria-hidden="true">
+           .sat (satellite on its orbit), .glint (sun on the water), .floe (drifting ice), .ship (sails across),
+           .spin (anemometer), .wave (wind vane). "alive": it moves only while on screen (js/motion.js) -->
+      <svg class="poster-art cover alive" viewBox="0 0 1600 640" aria-hidden="true">
         <!-- sky: left empty, the page paints it in the theme colour -->
         <path d="M995.1 87.9A1180 1180 0 0 1 1698.7 180.6" fill="none" stroke="#8CC4BE" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
         <g class="sat"><g transform="translate(1123.2 7.6) scale(2.4)">
@@ -59,21 +60,9 @@
         <path d="M0 400H1600V406H0Z" fill="#9CC3D5"/>
         <path class="glint" d="M1190 412H1470M1230 424H1430M1260 436H1400" stroke="#B8861A" stroke-width="5" stroke-linecap="round"/>
         <path d="M40 470h70M180 520h90M720 450h60M880 500h80M640 560h90M980 600h70M80 600h60M1480 470h60" stroke="#2A6D76" stroke-width="5" stroke-linecap="round"/>
-        <!-- far floes (the ship passes in front of them) -->
-        <g class="floe" style="animation-duration: 7s; animation-delay: -2s">
-          <path d="M820 420L860 414L930 416L950 424L900 430L840 428Z" fill="#9CC3D5"/>
-          <path d="M820 418L860 410L930 412L950 420L900 426L840 424Z" fill="#FFFFFF"/>
-        </g>
-        <g class="floe" style="animation-duration: 9s; animation-delay: -6s">
-          <path d="M1010 440L1060 432L1130 436L1150 446L1090 452L1030 450Z" fill="#9CC3D5"/>
-          <path d="M1010 437L1060 428L1130 432L1150 442L1090 448L1030 446Z" fill="#FFFFFF"/>
-        </g>
-        <g class="floe" style="animation-duration: 8s; animation-delay: -4s">
-          <path d="M620 452L700 444L760 450L740 462L660 464Z" fill="#9CC3D5"/>
-          <path d="M620 448L700 440L760 446L740 458L660 460Z" fill="#FFFFFF"/>
-        </g>
-        <!-- icebreaker: .ship sails across, .rock bobs on the waves -->
-        <g class="ship"><g class="rock">
+        <!-- icebreaker, far away near the horizon and drawn before every floe, so all the ice is in front of it.
+             .ship sails across, .rock bobs on the waves; the inner group only sets its size and place -->
+        <g class="ship"><g class="rock"><g transform="translate(60 78) scale(.75)">
           <path d="M250 452H700" stroke="#2A6D76" stroke-width="6" stroke-linecap="round"/>
           <path d="M300 446H330M640 446H690" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
           <rect x="436" y="306" width="22" height="54" fill="#34404A"/>
@@ -89,7 +78,20 @@
           <path d="M290 426H624L610 446H310Z" fill="#9E3530"/>
           <path d="M560 390H640L622 424Z" fill="#9E3530"/>
           <path d="M300 400H600" stroke="#FFFFFF" stroke-width="4"/>
-        </g></g>
+        </g></g></g>
+        <!-- far floes -->
+        <g class="floe" style="animation-duration: 7s; animation-delay: -2s">
+          <path d="M820 420L860 414L930 416L950 424L900 430L840 428Z" fill="#9CC3D5"/>
+          <path d="M820 418L860 410L930 412L950 420L900 426L840 424Z" fill="#FFFFFF"/>
+        </g>
+        <g class="floe" style="animation-duration: 9s; animation-delay: -6s">
+          <path d="M1010 440L1060 432L1130 436L1150 446L1090 452L1030 450Z" fill="#9CC3D5"/>
+          <path d="M1010 437L1060 428L1130 432L1150 442L1090 448L1030 446Z" fill="#FFFFFF"/>
+        </g>
+        <g class="floe" style="animation-duration: 8s; animation-delay: -4s">
+          <path d="M620 452L700 444L760 450L740 462L660 464Z" fill="#9CC3D5"/>
+          <path d="M620 448L700 440L760 446L740 458L660 460Z" fill="#FFFFFF"/>
+        </g>
         <!-- near floes -->
         <g class="floe" style="animation-duration: 10s; animation-delay: -1s">
           <path d="M30 520L130 506L250 512L290 532L220 548L80 546Z" fill="#9CC3D5"/>
@@ -119,11 +121,15 @@
           <path d="M1134 508L1172 484L1210 508" fill="none" stroke="#34404A" stroke-width="6" stroke-linejoin="round"/>
           <rect x="1160" y="522" width="14" height="26" fill="#34404A"/>
           <rect x="1250" y="456" width="5" height="88" fill="#34404A"/>
-          <path d="M1252 476L1232 490M1252 476L1272 490" stroke="#34404A" stroke-width="3"/>
-          <path d="M1230 456H1276" stroke="#34404A" stroke-width="3"/>
-          <circle cx="1230" cy="456" r="6" fill="#D2504A"/>
-          <circle cx="1276" cy="456" r="6" fill="#D2504A"/>
-          <path d="M1255 444H1278L1271 450L1278 456H1255Z" fill="#E69F00"/>
+          <path class="wave" d="M1255 474H1278L1271 480L1278 486H1255Z" fill="#E69F00"/>
+          <!-- anemometer: four cups on a cross, turning slowly -->
+          <g class="spin">
+            <path d="M1236.5 452H1268.5M1252.5 436V468" stroke="#34404A" stroke-width="3"/>
+            <circle cx="1236.5" cy="452" r="5" fill="#D2504A"/>
+            <circle cx="1268.5" cy="452" r="5" fill="#D2504A"/>
+            <circle cx="1252.5" cy="436" r="5" fill="#D2504A"/>
+            <circle cx="1252.5" cy="468" r="5" fill="#D2504A"/>
+          </g>
         </g>
       </svg>
     </div>
@@ -132,7 +138,24 @@
       <h2 class="label">Three research questions</h2>
     </div>
     <div class="wrap">
-      <img class="side-art" src="art/side_s0.svg" alt="">
+      <!-- side picture s0: folded map, route and compass; the compass needle swings (.swing) -->
+      <svg class="side-art alive" viewBox="0 0 240 320" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+        <path d="M28 70L94 52L160 70L226 52V262L160 280L94 262L28 280Z" fill="#C9D0D4"/>
+        <path d="M20 62L86 44V254L20 272Z" fill="#FFFFFF"/>
+        <path d="M86 44L152 62V272L86 254Z" fill="#E6E9EA"/>
+        <path d="M152 62L218 44V254L152 272Z" fill="#FFFFFF"/>
+        <path d="M30 100Q50 84 70 98T84 120V160Q64 150 46 166T30 150Z" fill="#CFE3EC"/>
+        <path d="M96 180Q120 166 140 186T150 220V250L96 236Z" fill="#CFE3EC"/>
+        <path d="M160 76Q186 92 214 78V130Q190 120 170 136T160 120Z" fill="#CFE3EC"/>
+        <path d="M40 236Q70 214 64 190T104 156T132 120T190 108" fill="none" stroke="#D2504A" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <circle cx="40" cy="236" r="7" fill="#34404A"/>
+        <path d="M190 112C178 98 176 90 176 84A14 14 0 0 1 204 84C204 90 202 98 190 112Z" fill="#D2504A"/>
+        <circle cx="190" cy="84" r="5" fill="#FFFFFF"/>
+        <circle cx="186" cy="282" r="30" fill="#34404A"/>
+        <circle cx="186" cy="280" r="30" fill="#1F7A74"/>
+        <circle cx="186" cy="280" r="22" fill="#FFFFFF"/>
+        <g class="swing"><path d="M186 262L192 280H180Z" fill="#D2504A"/><path d="M186 298L180 280H192Z" fill="#34404A"/></g>
+      </svg>
       <ol class="questions">
         <li><img src="art/icon_calendar.svg" alt="">How many days per year has Arctic sea ice been below the 1980s September average, and when did that start to climb?</li>
         <li><img src="art/icon_spring.svg" alt="">Is a warm Northern Hemisphere spring associated with a lower September ice minimum later that year?</li>
@@ -286,7 +309,31 @@
       <h2 class="label label-draft">Q2 · spring warmth</h2>
     </div>
     <div class="wrap">
-      <img class="side-art" src="art/side_s5.svg" alt="">
+      <!-- side picture s5: spring sun over thawing ground; the three sprouts sway (.sway), each at its own pace -->
+      <svg class="side-art alive" viewBox="0 0 240 320" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+        <circle cx="160" cy="80" r="42" fill="#E69F00"/>
+        <circle cx="160" cy="80" r="28" fill="#F2C055"/>
+        <path d="M160 18V4M160 156V142M98 80H84M236 80H222M116 36L106 26M204 124L214 134M204 36L214 26M116 124L106 134" stroke="#E69F00" stroke-width="6" stroke-linecap="round"/>
+        <path d="M0 270Q60 236 120 246T240 250V320H0Z" fill="#A8946C"/>
+        <path d="M0 286Q70 262 130 270T240 276V320H0Z" fill="#C8B48C"/>
+        <path d="M14 276Q34 266 56 272L46 282Z M170 262Q196 256 220 262L204 270Z" fill="#FFFFFF"/>
+        <g class="sway" style="animation-duration: 5s">
+          <path d="M60 268V214" stroke="#1F7A74" stroke-width="5" stroke-linecap="round"/>
+          <path d="M60 236Q40 232 36 214Q56 216 60 232Z" fill="#7FC1BA"/>
+          <path d="M60 226Q80 222 84 204Q64 206 60 222Z" fill="#1F7A74"/>
+        </g>
+        <g class="sway" style="animation-duration: 6s; animation-delay: -2s">
+          <path d="M118 262V184" stroke="#1F7A74" stroke-width="6" stroke-linecap="round"/>
+          <path d="M118 222Q94 218 88 196Q112 198 118 218Z" fill="#1F7A74"/>
+          <path d="M118 204Q142 200 148 178Q124 180 118 200Z" fill="#7FC1BA"/>
+          <path d="M118 186Q108 172 116 160Q128 172 118 186Z" fill="#7FC1BA"/>
+        </g>
+        <g class="sway" style="animation-duration: 4s; animation-delay: -1s">
+          <path d="M186 264V234" stroke="#1F7A74" stroke-width="4" stroke-linecap="round"/>
+          <path d="M186 246Q172 244 168 232Q182 232 186 244Z" fill="#7FC1BA"/>
+        </g>
+        <path d="M30 300a4 6 0 0 0 8 0l-4-10Z M150 304a4 6 0 0 0 8 0l-4-10Z M210 296a4 6 0 0 0 8 0l-4-10Z" fill="#9CC3D5"/>
+      </svg>
       <div class="duo">
         <div class="bignums stack">
           <div class="hot"><b>17%</b><span>of yearly swings explained</span></div>
@@ -310,7 +357,23 @@
       <h2 class="label label-draft">Q3 · carbon dioxide and ice</h2>
     </div>
     <div class="wrap">
-      <img class="side-art" src="art/side_s6.svg" alt="">
+      <!-- side picture s6: chimneys; puffs of smoke rise, grow and fade (.rise), one after another -->
+      <svg class="side-art alive" viewBox="0 0 240 320" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+        <path class="rise" d="M100 26a20 20 0 0 1 28-14a26 26 0 0 1 46 6a20 20 0 0 1 14 34H104a18 18 0 0 1-4-26Z" fill="#C9D0D4" style="animation-delay: -6s"/>
+        <path class="rise" d="M40 84a18 18 0 0 1 24-12a22 22 0 0 1 40 4a18 18 0 0 1 12 30H44a16 16 0 0 1-4-22Z" fill="#B5BDC3" style="animation-delay: -4s"/>
+        <path class="rise" d="M122 120a16 16 0 0 1 22-10a20 20 0 0 1 36 4a16 16 0 0 1 10 26H126a14 14 0 0 1-4-20Z" fill="#9AA4AB" style="animation-delay: -2s"/>
+        <path class="rise" d="M66 156a14 14 0 0 1 18-8a16 16 0 0 1 28 4a12 12 0 0 1 8 20H70a12 12 0 0 1-4-16Z" fill="#9AA4AB"/>
+        <rect x="58" y="176" width="26" height="110" fill="#34404A"/>
+        <rect x="58" y="188" width="26" height="10" fill="#D2504A"/>
+        <rect x="150" y="160" width="26" height="126" fill="#34404A"/>
+        <rect x="150" y="172" width="26" height="10" fill="#D2504A"/>
+        <rect x="106" y="200" width="22" height="86" fill="#55636F"/>
+        <rect x="106" y="210" width="22" height="8" fill="#D2504A"/>
+        <path d="M10 300V250L60 270V246L110 266V242L160 262V250L230 266V300Z" fill="#55636F"/>
+        <path d="M10 300V250L60 270V300Z" fill="#34404A"/>
+        <path d="M30 276h14v12h-14ZM84 282h14v12h-14ZM132 276h14v12h-14ZM186 282h14v12h-14Z" fill="#F2C055"/>
+        <rect x="0" y="298" width="240" height="8" fill="#34404A"/>
+      </svg>
       <div class="bignums">
         <div class="hot"><b>0.3</b><span>million km² of September ice per 10 ppm</span></div>
         <div class="long"><b>−0.27 / −0.29</b><span>before 2000 / after (difference p = 0.88)</span></div>
@@ -363,7 +426,25 @@
       <h2 class="label label-draft">Conclusion</h2>
     </div>
     <div class="wrap">
-      <img class="side-art" src="art/side_s8.svg" alt="">
+      <!-- side picture s8: a flag on an ice cap. The cloth is cut into three strips that bend (.wave) one
+           after another, so a ripple runs along it; the small pennants on the line swing (.dangle) -->
+      <svg class="side-art alive" viewBox="0 0 240 320" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+        <path d="M0 296Q60 286 120 296T240 296V320H0Z" fill="#9CC3D5"/>
+        <path d="M10 292L40 244L100 224L170 230L222 262L232 292Z" fill="#FFFFFF"/>
+        <path d="M170 230L222 262L232 292H176Z" fill="#CFE3EC"/>
+        <path d="M10 292L40 244L64 238L44 292Z" fill="#E4EFF4"/>
+        <rect x="104" y="30" width="9" height="206" rx="4" fill="#34404A"/>
+        <circle cx="108.5" cy="26" r="9" fill="#E69F00"/>
+        <g class="wave"><path d="M113 38H151V110H113Z" fill="#9E3530"/><path d="M126 56H148V66H126ZM126 82H148V92H126Z" fill="#FFFFFF"/></g>
+        <g class="wave" style="animation-delay: -.5s"><path d="M150 38H189V110H150Z" fill="#D2504A"/></g>
+        <g class="wave" style="animation-delay: -1s"><path d="M188 38H226L200 74L226 110H188Z" fill="#D2504A"/></g>
+        <path d="M108 140Q60 170 22 240" fill="none" stroke="#34404A" stroke-width="2"/>
+        <path class="dangle" d="M98 146L90 164L84 150Z" fill="#1F7A74"/>
+        <path class="dangle" d="M78 158L70 176L64 162Z" fill="#FFFFFF" style="animation-delay: -.7s"/>
+        <path class="dangle" d="M60 174L52 192L48 176Z" fill="#E69F00" style="animation-delay: -1.4s"/>
+        <path class="dangle" d="M46 192L38 210L34 194Z" fill="#1F7A74" style="animation-delay: -2.1s"/>
+        <path class="dangle" d="M34 212L26 230L22 214Z" fill="#FFFFFF" style="animation-delay: -2.8s"/>
+      </svg>
       <img class="scene-art" src="art/scene_finish.svg" alt="">
       <div class="team-text"><b>Team text — scene 8</b>
         <ul>
@@ -384,7 +465,22 @@
       <h2 class="label label-draft">Limitations and ethics</h2>
     </div>
     <div class="wrap">
-      <img class="side-art" src="art/side_s9.svg" alt="">
+      <!-- side picture s9: a tall iceberg, mostly under the water line; the whole berg rises and sinks a little (.bob) -->
+      <svg class="side-art alive" viewBox="0 0 240 320" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+        <path d="M0 104H240V300Q120 330 0 300Z" fill="#1F7A74"/>
+        <path d="M14 160h40M190 150h36M20 250h34M186 260h40" stroke="#2C8C85" stroke-width="5" stroke-linecap="round"/>
+        <g class="bob" style="animation-duration: 8s">
+          <path d="M78 104L96 64L112 72L126 24L150 70L164 62L176 104Z" fill="#FFFFFF"/>
+          <path d="M126 24L150 70L164 62L176 104H146L136 60Z" fill="#CFE3EC"/>
+          <path d="M62 112H192L214 150L206 214L176 262L128 290L82 274L48 222L40 160Z" fill="#7FC1BA"/>
+          <path d="M192 112L214 150L206 214L176 262L150 276L168 190Z" fill="#4FA39C"/>
+          <path d="M62 112L40 160L48 222L72 258L76 180Z" fill="#9AD0C9"/>
+        </g>
+        <path d="M0 103H240V113H0Z" fill="#9CC3D5"/>
+        <path d="M226 24V290" stroke="#E6E9EA" stroke-width="3" stroke-dasharray="8 7"/>
+        <path d="M218 24H234M218 104H234M218 290H234" stroke="#E6E9EA" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 196Q34 186 48 196Q34 206 20 196ZM48 196L58 189V203Z" fill="#E69F00"/>
+      </svg>
       <img class="scene-art" src="art/scene_iceberg.svg" alt="">
       <div class="team-text"><b>Team text — scene 9</b>
         <ul>
@@ -419,6 +515,60 @@
   </section>
 </main>
 
+<!-- roadside pictures (72 x 72 units). Not shown here: js/path.js copies them beside the road on wide screens. -->
+<template id="roadside">
+  <svg>
+    <!-- a small iceberg; it rises and sinks a little in the water (.bob) -->
+    <g id="rs-floe">
+      <ellipse cx="36" cy="58" rx="34" ry="9" fill="#9CC3D5"/>
+      <g class="bob" style="animation-duration: 5s">
+        <path d="M12 58L20 34L30 40L38 18L52 42L60 58Z" fill="#FFFFFF"/>
+        <path d="M38 18L52 42L60 58H46L42 36Z" fill="#CFE3EC"/>
+        <path d="M8 58H64" stroke="#7FB8DA" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <path d="M14 64h14M42 65h12" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- a seal on a floe: the floe floats (.bob), the body breathes (.breathe), the head lifts (.nod),
+         the tail flipper twitches (.flick) and the eye blinks now and then (.blink) -->
+    <g id="rs-seal">
+      <ellipse cx="36" cy="60" rx="34" ry="8" fill="#9CC3D5"/>
+      <g class="bob" style="animation-duration: 6s">
+        <path d="M4 58L10 50L34 47L60 49L68 58Z" fill="#FFFFFF"/>
+        <path d="M4 58H68L66 61H6Z" fill="#CFE3EC"/>
+        <path class="flick" d="M14 50Q8 48 6 52Q12 54 16 52Z" fill="#55636F"/>
+        <g class="breathe">
+          <path d="M14 50Q12 40 22 36Q34 31 44 34Q50 38 52 44Q50 50 40 50Z" fill="#6F7F8B"/>
+          <path d="M18 49Q28 46 40 49Q30 52 18 49Z" fill="#9AA4AB"/>
+        </g>
+        <g class="nod">
+          <path d="M42 36Q52 37 56 28Q60 24 63 28Q64 36 58 44Q54 48 46 48Z" fill="#6F7F8B"/>
+          <circle class="blink" cx="59" cy="29" r="1.8" fill="#22313F"/>
+          <circle cx="63.5" cy="31" r="1.4" fill="#22313F"/>
+        </g>
+        <path d="M36 44Q40 50 34 52" stroke="#55636F" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- a weather mast: four anemometer cups turn slowly (.spin), the vane flag ripples (.wave) -->
+    <g id="rs-mast">
+      <ellipse cx="36" cy="62" rx="32" ry="7" fill="#9CC3D5"/>
+      <path d="M8 62Q20 50 36 52Q52 50 64 62Z" fill="#FFFFFF"/>
+      <rect x="34" y="12" width="4" height="46" fill="#34404A"/>
+      <path class="wave" d="M38 24H50L46 27L50 30H38Z" fill="#1F7A74"/>
+      <rect x="26" y="38" width="20" height="12" rx="1" fill="#E6E9EA"/>
+      <rect x="26" y="38" width="20" height="3" fill="#D2504A"/>
+      <path d="M28 44H44M28 47H40" stroke="#9AA4AB" stroke-width="1.5"/>
+      <g class="spin">
+        <path d="M27 11H45M36 2V20" stroke="#34404A" stroke-width="2"/>
+        <circle cx="27" cy="11" r="3" fill="#D2504A"/>
+        <circle cx="45" cy="11" r="3" fill="#D2504A"/>
+        <circle cx="36" cy="2" r="3" fill="#D2504A"/>
+        <circle cx="36" cy="20" r="3" fill="#D2504A"/>
+      </g>
+    </g>
+  </svg>
+</template>
+
+<script src="js/motion.js"></script>
 <script src="js/path.js"></script>
 <script>
   // Draft toolbar: theme switch and team-note visibility.

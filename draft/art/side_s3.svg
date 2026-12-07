@@ -10,7 +10,6 @@
 <g id="row-cold"><rect width="14" height="12" fill="#CFE3EC"/><rect x="18" width="14" height="12" fill="#CFE3EC"/><rect x="36" width="14" height="12" fill="#CFE3EC"/><rect x="54" width="14" height="12" fill="#CFE3EC"/></g>
 <g id="row-warm"><rect width="14" height="12" fill="#E69F00"/><rect x="18" width="14" height="12" fill="#E69F00"/><rect x="36" width="14" height="12" fill="#E69F00"/><rect x="54" width="14" height="12" fill="#E69F00"/></g>
 </defs>
-<path d="M40 300Q70 250 64 214M150 250Q190 210 176 160M88 140Q120 110 110 70" fill="none" stroke="#9CC3D5" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
 <g transform="translate(20 214) rotate(-10)"><use href="#page"/><use href="#row-cold" x="8" y="30"/><use href="#row-cold" x="8" y="48"/><use href="#row-cold" x="8" y="66"/></g>
 <g transform="translate(136 160) rotate(12)"><use href="#page"/><use href="#row-cold" x="8" y="30"/><use href="#row-warm" x="8" y="48"/><use href="#row-cold" x="8" y="66"/></g>
 <g transform="translate(40 92) rotate(-6)"><use href="#page"/><use href="#row-cold" x="8" y="30"/><use href="#row-warm" x="8" y="48"/><use href="#row-warm" x="8" y="66"/></g>

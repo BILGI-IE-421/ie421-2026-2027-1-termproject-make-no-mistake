@@ -9,8 +9,9 @@
   var NS = "http://www.w3.org/2000/svg";
   var RADIUS = 70; // corner radius in px
   // pictures beside the road (wide screens only), one halfway down each margin run,
-  // between the road and the page edge; as big as the room allows, up to PIC_MAX
-  var ROADSIDE = ["art/roadside_floe.svg", "art/roadside_seal.svg", "art/roadside_mast.svg"];
+  // between the road and the page edge; as big as the room allows, up to PIC_MAX.
+  // They are drawn in index.html (<template id="roadside">, 72 x 72 units) and copied here.
+  var ROADSIDE = ["#rs-floe", "#rs-seal", "#rs-mast"];
   var PIC_MAX = 210, GAP = 32; // largest picture; distance from the road centre line to the picture
 
   // point at distance len from p, walking towards q
@@ -37,6 +38,7 @@
     svg.setAttribute("width", box.width);
     svg.setAttribute("height", box.height);
     svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
+    svg.querySelectorAll(".alive").forEach(window.aliveForget); // old roadside pictures (js/motion.js)
     svg.innerHTML = "";
 
     // centre of every stop marker, relative to #story
@@ -67,19 +69,21 @@
     });
 
     if (window.innerWidth >= 1200) {
+      var drawings = document.getElementById("roadside").content;
       for (var i = 0; i + 1 < stops.length; i++) {
         var roadX = box.width - stops[i].x;                 // the margin this run goes down
         var onLeft = roadX < box.width / 2;
         var room = (onLeft ? roadX : box.width - roadX) - GAP - 10; // road to page edge, minus gaps
         var size = Math.min(PIC_MAX, room);
         if (size < 60) continue;                            // too little room: no picture
-        var img = document.createElementNS(NS, "image");
-        img.setAttribute("href", ROADSIDE[i % ROADSIDE.length]);
-        img.setAttribute("x", onLeft ? roadX - GAP - size : roadX + GAP);
-        img.setAttribute("y", (stops[i].y + stops[i + 1].y) / 2 - size / 2);
-        img.setAttribute("width", size);
-        img.setAttribute("height", size);
-        svg.appendChild(img);
+        var pic = drawings.querySelector(ROADSIDE[i % ROADSIDE.length]).cloneNode(true);
+        pic.removeAttribute("id");                          // ids must stay unique
+        pic.setAttribute("class", "alive");
+        var x = onLeft ? roadX - GAP - size : roadX + GAP;
+        var y = (stops[i].y + stops[i + 1].y) / 2 - size / 2;
+        pic.setAttribute("transform", "translate(" + x + " " + y + ") scale(" + size / 72 + ")");
+        svg.appendChild(pic);
+        window.aliveWatch(pic);                             // moves only while on screen
       }
     }
   }
