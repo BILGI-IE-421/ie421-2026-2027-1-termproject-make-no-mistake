@@ -97,7 +97,7 @@ h1 {
   text-transform: uppercase; max-width: 15em;
 }
 @keyframes melt { from { font-variation-settings: "YEAR" 1979; } }
-.team { margin: 18px 0 0; font-weight: 700; color: #DCEFEC; }
+.team { margin: 18px 0 0; font-weight: 700; color: #FFFFFF; }   /* white: 5.1:1 on the teal sky (the pale teal was 4.3:1) */
 .poster-art { display: block; width: 100%; height: auto; margin-top: -12vw; }
 
 .poster::after { top: auto; bottom: -1px; background: var(--ground); }

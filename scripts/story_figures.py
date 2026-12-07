@@ -8,7 +8,13 @@ Needs data/processed (committed) and data/raw (python scripts/download_data.py).
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib import font_manager
+from matplotlib import font_manager, patheffects
+from matplotlib.collections import PathCollection
+from matplotlib.colors import to_rgb
+from matplotlib.figure import Figure
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+from matplotlib.text import Text
 
 import figures  # scripts/figures.py (same folder; unchanged)
 
@@ -39,6 +45,55 @@ plt.rcParams.update({
 })
 
 
+def is_orange(colour):
+    try:
+        return all(abs(a - b) < 0.01 for a, b in zip(to_rgb(colour), to_rgb(RECENT)))
+    except (ValueError, TypeError):
+        return False
+
+
+def strengthen_orange(fig):
+    """Contrast on the white card (WCAG asks 3:1 for chart marks, 4.5:1 for small text).
+    The Okabe-Ito orange #E69F00 reaches only 2.3:1 on white, so, without changing the orange itself:
+    orange lines get a thin dark-orange edge, orange dots and box outlines become dark orange
+    (RECENT_INK, 5.0:1), and orange text becomes dark orange. Blue (#0072B2) already has 5.2:1."""
+    for obj in fig.findobj():
+        if isinstance(obj, Text):
+            if is_orange(obj.get_color()):
+                obj.set_color(RECENT_INK)
+            box = obj.get_bbox_patch()                                     # the frame around a note
+            if box is not None and is_orange(box.get_edgecolor()):
+                box.set_edgecolor(RECENT_INK)
+        elif isinstance(obj, Line2D) and is_orange(obj.get_color()):
+            lw = obj.get_linewidth()
+            obj.set_path_effects([patheffects.Stroke(linewidth=lw + 1.6, foreground=RECENT_INK),
+                                  patheffects.Normal()])
+            if obj.get_marker() not in (None, "None", ""):
+                obj.set_markeredgecolor(RECENT_INK)
+        elif isinstance(obj, PathCollection) and len(obj.get_facecolor()) and is_orange(obj.get_facecolor()[0]):
+            obj.set_edgecolor(RECENT_INK)                                  # scatter dots
+        elif isinstance(obj, Patch) and is_orange(obj.get_edgecolor()):
+            if obj.get_fill() and is_orange(obj.get_facecolor()):
+                obj.set_edgecolor(RECENT_INK)                              # filled orange box: dark outline
+            elif not obj.get_fill():
+                obj.set_path_effects([patheffects.Stroke(linewidth=obj.get_linewidth() + 1.6,
+                                                         foreground=RECENT_INK), patheffects.Normal()])
+            else:
+                obj.set_edgecolor(RECENT_INK)                              # e.g. the box around a note
+
+
+# every figure (and every frame of the animation) passes through savefig: strengthen the orange there
+_savefig = Figure.savefig
+
+
+def savefig_with_contrast(fig, *args, **kwargs):
+    strengthen_orange(fig)
+    return _savefig(fig, *args, **kwargs)
+
+
+Figure.savefig = savefig_with_contrast
+
+
 def restyle_you_draw_it():
     """figures.py writes a few dark-site colours and the Georgia font straight into the
     interactive page; swap them for the story colours and font (plain text replacements)."""
@@ -51,6 +106,12 @@ def restyle_you_draw_it():
         ("#f4a259", RECENT_INK),                                               # score number
         ("#9fb4c6", INK_SOFT),                                                 # score note
         ("rgba(142,202,230,0.07)", "rgba(0,114,178,0.07)"),                    # shaded 2000-2025 zone
+        # contrast: the orange "what happened" line keeps its colour, its dots get a dark-orange edge;
+        # the orange notes (arrow and text) become dark orange (5.0:1 on white)
+        ('"line":{"color":"#E69F00","width":3},"marker":{"size":6}',
+         '"line":{"color":"#E69F00","width":3.5},"marker":{"size":7,"line":{"color":"' + RECENT_INK + '","width":1.5}}'),
+        ('"arrowcolor":"#E69F00"', '"arrowcolor":"' + RECENT_INK + '"'),
+        ('"font":{"color":"#E69F00"', '"font":{"color":"' + RECENT_INK + '"'),
     ]
     for old, new in swaps:
         html = html.replace(old, new)

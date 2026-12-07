@@ -27,6 +27,25 @@ OUT.mkdir(parents=True, exist_ok=True)
 # story palette (CARD = the white figure card of the page, the same in every page theme)
 CARD, INK, INK_SOFT, GRID = "#FFFFFF", "#22313F", "#5A6772", "#E3E6E8"
 EARLY, RECENT, RECENT_INK = "#0072B2", "#E69F00", "#A85C00"
+# Contrast (WCAG, graphics need 3:1 against what is next to them). The Okabe-Ito orange #E69F00 is only
+# 2.3:1 on white and 1.8:1 next to a light grey square, so orange shapes get a dark-orange edge
+# (RECENT_INK, 5.0:1 on white). Empty squares are white with a grey edge (EMPTY_EDGE, 3.6:1 on white).
+EMPTY_EDGE = "#7D8891"
+EDGE_LW = 1.0  # points
+
+
+def contrast(a, b):
+    """WCAG contrast ratio of two colours (1 to 21)."""
+    def lum(c):
+        lin = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in to_rgb(c)]
+        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+    la, lb = lum(a), lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def edge_of(fill):
+    """Edge colour for a filled shape: dark orange around orange; the fill itself otherwise."""
+    return RECENT_INK if fill == RECENT else fill
 
 for ttf in ("LibreFranklin-Regular.ttf", "LibreFranklin-Bold.ttf"):
     font_manager.fontManager.addfont(str(FONTS / ttf))
@@ -49,12 +68,19 @@ def save(fig, name):
     plt.close(fig)
 
 
-def squares(ax, n_total, n_fill, cols, fill, empty=GRID, size=1.0, gap=0.25):
-    """n_total equal squares, row by row from top-left; the first n_fill are coloured."""
+def square(ax, x, y, w, h, fill=None):
+    """One square: filled (with its edge, see edge_of) or, when fill is None, empty (white, grey edge)."""
+    if fill is None:
+        ax.add_patch(Rectangle((x, y), w, h, facecolor=CARD, edgecolor=EMPTY_EDGE, lw=EDGE_LW))
+    else:
+        ax.add_patch(Rectangle((x, y), w, h, facecolor=fill, edgecolor=edge_of(fill), lw=EDGE_LW))
+
+
+def squares(ax, n_total, n_fill, cols, fill, size=1.0, gap=0.25):
+    """n_total equal squares, row by row from top-left; the first n_fill are coloured, the rest empty."""
     for i in range(n_total):
         r, c = divmod(i, cols)
-        ax.add_patch(Rectangle((c * (size + gap), -(r + 1) * (size + gap) + gap), size, size,
-                               color=fill if i < n_fill else empty, lw=0))
+        square(ax, c * (size + gap), -(r + 1) * (size + gap) + gap, size, size, fill if i < n_fill else None)
     rows = math.ceil(n_total / cols)
     return cols * (size + gap) - gap, rows * (size + gap) - gap
 
@@ -76,8 +102,8 @@ fig, ax = plt.subplots(figsize=(6, 3.6))
 k = 0.55
 r1, r2 = k * math.sqrt(thr), k * math.sqrt(recent)
 x2 = 2 * r1 + 0.6 + r2
-ax.add_patch(Circle((r1, r1), r1, color=EARLY))
-ax.add_patch(Circle((x2, r1), r2, color=RECENT))
+ax.add_patch(Circle((r1, r1), r1, facecolor=EARLY, edgecolor=edge_of(EARLY), lw=2.5))
+ax.add_patch(Circle((x2, r1), r2, facecolor=RECENT, edgecolor=edge_of(RECENT), lw=2.5))
 ax.text(r1, r1, f"{thr:.2f}", ha="center", va="center", color=CARD, fontsize=24, weight="bold")
 ax.text(x2, r1, f"{recent:.2f}", ha="center", va="center", color=INK, fontsize=24, weight="bold")
 ax.text(r1, -0.25, "1980s September average\n(million km²)", ha="center", va="top", color=INK, fontsize=11)
@@ -115,9 +141,9 @@ for i, (lab, _) in enumerate(decades):
     y = -i * 1.7
     for j in range(top_n):
         part = min(max(days / 5 - j, 0), 1)
-        ax.add_patch(Rectangle((x0 + j * step, y), 1, 1, color=GRID, lw=0))
+        square(ax, x0 + j * step, y, 1, 1)                       # empty square
         if part > 0:
-            ax.add_patch(Rectangle((x0 + j * step, y), part, 1, color=col, lw=0))  # last square filled in part
+            square(ax, x0 + j * step, y, part, 1, col)          # filled (the last one only in part)
     ax.text(x0 - 0.5, y + 0.5, lab, ha="right", va="center", fontsize=13, color=INK_SOFT)
     ax.text(x0 + top_n * step + 0.3, y + 0.5, f"{days}", ha="left", va="center", fontsize=20, weight="bold",
             color=INK)
@@ -143,10 +169,12 @@ for i, name in enumerate(names):
     a0 = 90 - i * 30          # January starts at 12 o'clock, months run clockwise
     t = min(float(change[i + 1]) / worst, 1.0)
     shade = tuple(lo[c] + (hi[c] - lo[c]) * (0.12 + 0.88 * t) for c in range(3))
-    ax.add_patch(Wedge((0, 0), 1.0, a0 - 30, a0, width=0.62, facecolor=shade, edgecolor=CARD, lw=2))
+    # every slice has a dark-orange edge, so even the palest one stands out from the white card
+    ax.add_patch(Wedge((0, 0), 1.0, a0 - 30, a0, width=0.62, facecolor=shade, edgecolor=RECENT_INK, lw=1.2))
     mid = math.radians(a0 - 15)
+    label = INK if contrast(INK, shade) >= contrast(CARD, shade) else CARD   # the label colour that reads best
     ax.text(0.69 * math.cos(mid), 0.69 * math.sin(mid), f"{round(float(change[i + 1])):d}%".replace("-", "−"),
-            ha="center", va="center", fontsize=11, weight="bold", color=CARD if t > 0.5 else INK)
+            ha="center", va="center", fontsize=11, weight="bold", color=label)
     ax.text(1.12 * math.cos(mid), 1.12 * math.sin(mid), name, ha="center", va="center", fontsize=11, color=INK)
 ax.text(0, 0, "Monthly ice,\n2016–2025\nvs 1980s", ha="center", va="center", fontsize=10, color=INK_SOFT,
         linespacing=1.3)
