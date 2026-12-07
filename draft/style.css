@@ -1,13 +1,13 @@
-@font-face { font-family: "Big Shoulders Display"; src: url("fonts/BigShouldersDisplay.ttf"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Regular.ttf"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Bold.ttf"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url("fonts/LibreFranklin-Regular.ttf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url("fonts/LibreFranklin-Bold.ttf"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url("fonts/LibreFranklin-Black.ttf"); font-weight: 900; font-display: swap; }
 
 :root {
   --paper: #F3EFE6; --ink: #14324A; --ink-soft: #4F6578; --sea: #CFE3EC;
   --early: #0072B2; --recent: #E69F00; --recent-ink: #A85C00; --villain: #C8553D;
   --band-recent: #F7E3B5;
-  --head: "Big Shoulders Display", Impact, sans-serif;
-  --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --head: "Libre Franklin", sans-serif;
+  --body: "Libre Franklin", sans-serif;
 }
 /* theme 2: mint and coral */
 html[data-theme="2"] {

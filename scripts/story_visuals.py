@@ -24,13 +24,13 @@ FONTS = ROOT / "draft" / "fonts"
 OUT = ROOT / "draft" / "img"
 OUT.mkdir(parents=True, exist_ok=True)
 
-# story palette
-PAPER, INK, INK_SOFT, GRID = "#F3EFE6", "#14324A", "#4F6578", "#DDD6C8"
+# story palette (CARD = the white figure card of the page, the same in every page theme)
+CARD, INK, INK_SOFT, GRID = "#FFFFFF", "#22313F", "#5A6772", "#E3E6E8"
 EARLY, RECENT, RECENT_INK = "#0072B2", "#E69F00", "#A85C00"
 
-for ttf in ("AtkinsonHyperlegible-Regular.ttf", "AtkinsonHyperlegible-Bold.ttf"):
+for ttf in ("LibreFranklin-Regular.ttf", "LibreFranklin-Bold.ttf"):
     font_manager.fontManager.addfont(str(FONTS / ttf))
-plt.rcParams.update({"font.family": ["Atkinson Hyperlegible", "DejaVu Sans"], "svg.fonttype": "path"})
+plt.rcParams.update({"font.family": ["Libre Franklin", "DejaVu Sans"], "svg.fonttype": "path"})
 
 for name in ("q1_summary", "q2_spring_link", "q3_co2_rate", "yearly", "monthly_joined"):
     if not (PROC / f"{name}.csv").exists():
@@ -78,7 +78,7 @@ r1, r2 = k * math.sqrt(thr), k * math.sqrt(recent)
 x2 = 2 * r1 + 0.6 + r2
 ax.add_patch(Circle((r1, r1), r1, color=EARLY))
 ax.add_patch(Circle((x2, r1), r2, color=RECENT))
-ax.text(r1, r1, f"{thr:.2f}", ha="center", va="center", color=PAPER, fontsize=24, weight="bold")
+ax.text(r1, r1, f"{thr:.2f}", ha="center", va="center", color=CARD, fontsize=24, weight="bold")
 ax.text(x2, r1, f"{recent:.2f}", ha="center", va="center", color=INK, fontsize=24, weight="bold")
 ax.text(r1, -0.25, "1980s September average\n(million km²)", ha="center", va="top", color=INK, fontsize=11)
 ax.text(x2, -0.25, "2016–2025 September average\n(million km²)", ha="center", va="top", color=INK, fontsize=11)
@@ -136,17 +136,17 @@ mean20 = monthly[monthly["year"].between(2016, 2025)].groupby("month")["ice_exte
 change = (mean20 / mean80 - 1) * 100
 names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 numbers["month_change_percent"] = {n: round(float(change[i + 1]), 1) for i, n in enumerate(names)}
-lo, hi = to_rgb(PAPER), to_rgb(RECENT_INK)
+lo, hi = to_rgb(CARD), to_rgb(RECENT_INK)
 worst = float(change.min())
 fig, ax = plt.subplots(figsize=(5.2, 5.2))
 for i, name in enumerate(names):
     a0 = 90 - i * 30          # January starts at 12 o'clock, months run clockwise
     t = min(float(change[i + 1]) / worst, 1.0)
     shade = tuple(lo[c] + (hi[c] - lo[c]) * (0.12 + 0.88 * t) for c in range(3))
-    ax.add_patch(Wedge((0, 0), 1.0, a0 - 30, a0, width=0.62, facecolor=shade, edgecolor=PAPER, lw=2))
+    ax.add_patch(Wedge((0, 0), 1.0, a0 - 30, a0, width=0.62, facecolor=shade, edgecolor=CARD, lw=2))
     mid = math.radians(a0 - 15)
     ax.text(0.69 * math.cos(mid), 0.69 * math.sin(mid), f"{round(float(change[i + 1])):d}%".replace("-", "−"),
-            ha="center", va="center", fontsize=11, weight="bold", color=PAPER if t > 0.5 else INK)
+            ha="center", va="center", fontsize=11, weight="bold", color=CARD if t > 0.5 else INK)
     ax.text(1.12 * math.cos(mid), 1.12 * math.sin(mid), name, ha="center", va="center", fontsize=11, color=INK)
 ax.text(0, 0, "Monthly ice,\n2016–2025\nvs 1980s", ha="center", va="center", fontsize=10, color=INK_SOFT,
         linespacing=1.3)
