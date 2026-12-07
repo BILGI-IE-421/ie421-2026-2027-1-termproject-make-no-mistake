@@ -97,6 +97,8 @@
       var onLeft = roadX < box.width / 2;
       var room = (onLeft ? roadX : box.width - roadX) - GAP - 10; // road to page edge, minus gaps
       var size = Math.min(PIC_MAX, room);
+      var show = wide && size >= 60;                      // narrow screen or too little room: no picture
+      if (!show && !pics[i]) continue;                    // (made only when it is first needed)
       if (!pics[i]) {                                     // first time: copy the drawing
         var pic = drawings.querySelector(ROADSIDE[i % ROADSIDE.length]).cloneNode(true);
         pic.removeAttribute("id");                        // ids must stay unique...
@@ -110,8 +112,7 @@
         window.aliveWatch(pic);                           // moves only while on screen
         window.buildWatch(pic);                           // comes in once (the seal climbs out)
       }
-      var show = wide && size >= 60;                      // narrow screen or too little room: hidden
-      pics[i].style.display = show ? "" : "none";
+      pics[i].style.display = show ? "" : "none";         // made earlier, not needed now: hidden
       if (show) {
         var x = onLeft ? roadX - GAP - size : roadX + GAP;
         var y = (stops[i].y + stops[i + 1].y) / 2 - size / 2;

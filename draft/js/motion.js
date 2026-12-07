@@ -15,6 +15,10 @@
 (function () {
   var root = document.documentElement;
 
+  // on screen = the browser says it intersects AND some of it is really visible
+  // (a hidden element, display: none, has a 0 x 0 box that the browser counts as "intersecting")
+  function seen(e) { return e.isIntersecting && e.intersectionRect.width > 0; }
+
   // ---------------------------------------------------------------- 1. building, once
   var BUILD = ".stop, .side-art, .italies, .cover";  // what builds itself (+ roadside pictures, from path.js)
 
@@ -29,7 +33,7 @@
 
   var builder = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) {
+      if (seen(e)) {
         build(e.target);
         builder.unobserve(e.target);                    // once only
       }
@@ -78,8 +82,8 @@
   var watcher = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       var i = onScreen.indexOf(e.target);
-      if (e.isIntersecting && i < 0) onScreen.push(e.target);
-      if (!e.isIntersecting && i >= 0) onScreen.splice(i, 1);
+      if (seen(e) && i < 0) onScreen.push(e.target);
+      if (!seen(e) && i >= 0) onScreen.splice(i, 1);
     });
     refresh();
   }, { threshold: 0.05 });                              // "on screen" = at least 5% of it is visible
