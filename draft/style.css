@@ -111,6 +111,11 @@ h1 {
    which would otherwise set the play state back to running */
 .alive * { animation-play-state: paused !important; }
 .alive.playing * { animation-play-state: running !important; }
+
+/* --ice-speed: one knob for the floating ice (cover floes, roadside floe) and every move of the seal.
+   Their durations are written as "seconds x --ice-speed": 1 = the first version, .667 = 1.5 times
+   faster, 1.5 = slower. The amplitude does not change. (The inline durations in index.html use it too.) */
+:root { --ice-speed: .667; }
 @media (prefers-reduced-motion: reduce) { h1, .alive * { animation: none !important; } }
 
 /* cover. Lengths are in the picture's own units (its viewBox is 1600 x 640). */
@@ -118,7 +123,7 @@ h1 {
 @keyframes sail { from { transform: translateX(-720px); } to { transform: translateX(1680px); } }
 .cover .rock { animation: rock 3.5s ease-in-out infinite alternate; }
 @keyframes rock { to { transform: translateY(4px); } }
-.cover .floe { animation: drift 8s ease-in-out infinite alternate; }  /* each floe sets its own duration and delay */
+.cover .floe { animation: drift calc(8s * var(--ice-speed)) ease-in-out infinite alternate; }  /* each floe sets its own duration and delay */
 @keyframes drift { from { transform: translate(-7px, 2px); } to { transform: translate(7px, -2px); } }
 .cover .sat { transform-box: view-box; transform-origin: 1200px 1250px; /* centre of the orbit circle */
   animation: orbit 40s ease-in-out infinite alternate; }
@@ -144,13 +149,13 @@ h1 {
 .rise    { transform-origin: center; animation: rise 8s ease-in infinite; }     /* smoke: up, bigger, gone */
 @keyframes rise { 0% { transform: translateY(24px) scale(.7); opacity: 0; } 25% { opacity: 1; }
   100% { transform: translateY(-40px) scale(1.2); opacity: 0; } }
-.breathe { transform-origin: bottom center; animation: breathe 4s ease-in-out infinite alternate; } /* seal body */
+.breathe { transform-origin: bottom center; animation: breathe calc(4s * var(--ice-speed)) ease-in-out infinite alternate; } /* seal body */
 @keyframes breathe { to { transform: scaleY(1.05); } }
-.nod     { transform-origin: left bottom; animation: nod 5s ease-in-out infinite alternate; }    /* seal head, from the neck */
+.nod     { transform-origin: left bottom; animation: nod calc(5s * var(--ice-speed)) ease-in-out infinite alternate; } /* seal head, from the neck */
 @keyframes nod { to { transform: rotate(-8deg); } }
-.flick   { transform-origin: right center; animation: flick 3s ease-in-out infinite alternate; } /* seal tail flipper */
+.flick   { transform-origin: right center; animation: flick calc(3s * var(--ice-speed)) ease-in-out infinite alternate; } /* seal tail flipper */
 @keyframes flick { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
-.blink   { transform-origin: center; animation: blink 7s infinite; }             /* seal eye, closed for a moment */
+.blink   { transform-origin: center; animation: blink calc(7s * var(--ice-speed)) infinite; }             /* seal eye, closed for a moment */
 @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
 
 /* ================================================================ scene heading: stop + ribbon */

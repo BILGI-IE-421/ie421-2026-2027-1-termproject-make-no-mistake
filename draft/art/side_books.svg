@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
-<!-- s10: a stack of books and an open book on top -->
+<!-- sources: a stack of books and an open book on top -->
 <rect x="20" y="268" width="200" height="36" rx="4" fill="#1F7A74"/>
 <rect x="20" y="268" width="200" height="8" fill="#165E66"/>
 <rect x="190" y="280" width="20" height="14" fill="#FFFFFF"/>

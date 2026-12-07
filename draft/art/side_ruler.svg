@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
-<!-- s2: a measuring staff planted in the ice (drawn before the floe, so the ice covers its foot),
-     with the yardstick level as a dashed line ending in an arrow -->
-<path d="M0 282Q30 272 60 282T120 282T180 282T240 282V320H0Z" fill="#9CC3D5"/>
+<!-- the yardstick scene: a measuring staff planted in the ice (drawn before the floe, so the ice covers its foot),
+     with the yardstick level as a dashed line ending in an arrow; a pool of water with round ends -->
+<path d="M12 286Q30 276 60 284T120 284T180 284T228 286Q238 296 226 308Q218 314 200 314H40Q20 314 12 306Q4 296 12 286Z" fill="#9CC3D5"/>
 <rect x="102" y="26" width="34" height="232" fill="#C8B48C"/>
 <rect x="122" y="26" width="14" height="232" fill="#A8946C"/>
 <rect x="102" y="16" width="34" height="14" fill="#D2504A"/>
