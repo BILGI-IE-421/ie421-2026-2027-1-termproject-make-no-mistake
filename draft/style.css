@@ -226,11 +226,14 @@ h1 {
 .scene-head { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center;
   min-height: 190px; margin: 0 var(--gut) 28px; }
 
-/* stop marker: a round sign on the road, 55 px outside the column */
-.stop { position: absolute; top: 50%; left: -55px; transform: translate(-50%, -50%);
+/* stop marker: a round sign on the road, 55 px outside the column.
+   The translate puts the sign's centre on the corner of its box (top left, or top right for the
+   signs on the right), so that corner is also the transform-origin: when the sign grows (scale,
+   while the page builds) its centre stays exactly on the road. */
+.stop { position: absolute; top: 50%; left: -55px; transform: translate(-50%, -50%); transform-origin: 0 0;
   width: 150px; height: 150px; border-radius: 50%; background: var(--card); border: 9px solid var(--ink);
   display: grid; place-items: center; }
-.scene:nth-of-type(even) .stop { left: auto; right: -55px; transform: translate(50%, -50%); }
+.scene:nth-of-type(even) .stop { left: auto; right: -55px; transform: translate(50%, -50%); transform-origin: 100% 0; }
 .stop img { width: 92px; height: 92px; }
 .stop::after { content: attr(data-n); position: absolute; top: -6px; right: -6px; width: 50px; height: 50px;
   border-radius: 50%; background: var(--ribbon); color: #FFFFFF; border: 4px solid var(--card);
@@ -340,7 +343,7 @@ body.notes-hidden .label-draft { outline: none; }
   .scene { --gut: 0px; }
   .wrap, .scene-head { margin: 0 32px 0 112px; }
   .scene-head { justify-content: flex-start; min-height: 120px; margin-bottom: 24px; }
-  .stop, .scene:nth-of-type(even) .stop { left: -56px; right: auto; transform: translate(-50%, -50%); width: 84px; height: 84px; border-width: 6px; }
+  .stop, .scene:nth-of-type(even) .stop { left: -56px; right: auto; transform: translate(-50%, -50%); transform-origin: 0 0; width: 84px; height: 84px; border-width: 6px; }
   .stop img { width: 48px; height: 48px; }
   .stop::after { width: 36px; height: 36px; top: -8px; right: -8px; border-width: 3px; font-size: 16px; line-height: 30px; }
   .scene-head .label { margin-left: 40px; max-width: calc(100% - 80px); }

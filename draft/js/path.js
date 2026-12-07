@@ -62,18 +62,20 @@
   }
 
   function draw() {
+    // measure everything first, then change the page: resizing the drawing can make the browser
+    // scroll (when the page got shorter), and measurements taken after that would not match
     var box = story.getBoundingClientRect();
-    svg.setAttribute("width", box.width);
-    svg.setAttribute("height", box.height);
-    svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
-    roadLayer.innerHTML = "";
-
     // centre of every stop marker, relative to #story
     var stopEls = story.querySelectorAll(".stop");
     var stops = Array.prototype.map.call(stopEls, function (el) {
       var r = el.getBoundingClientRect();
       return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 };
     });
+
+    svg.setAttribute("width", box.width);
+    svg.setAttribute("height", box.height);
+    svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
+    roadLayer.innerHTML = "";
     if (stops.length < 2) return;
     var wide = window.innerWidth >= 1200;
     var last = stops.length - 1;
