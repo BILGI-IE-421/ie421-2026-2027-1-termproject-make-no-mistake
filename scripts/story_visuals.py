@@ -1,4 +1,4 @@
-"""Story icons -> draft/img/*.svg and draft/img/numbers.json.
+"""Story icons -> visuals/*.svg and visuals/numbers.json.
 
 Run:  python scripts/story_visuals.py
 Reads only committed CSVs in data/processed. No network. Transparent background.
@@ -19,8 +19,8 @@ from matplotlib.patches import Circle, Rectangle
 
 ROOT = Path(__file__).resolve().parent.parent
 PROC = ROOT / "data" / "processed"
-FONTS = ROOT / "draft" / "fonts"
-OUT = ROOT / "draft" / "img"
+FONTS = ROOT / "fonts"
+OUT = ROOT / "visuals"
 OUT.mkdir(parents=True, exist_ok=True)
 
 # story palette (CARD = the white figure card of the page, the same in every page theme)

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360">
+<!-- what a map of extent does not show: most of the ice sits under water -->
+<path d="M0 120H1000V340Q500 372 0 340Z" fill="#1F7A74"/>
+<path d="M0 120H1000V128H0Z" fill="#9CC3D5"/>
+<path d="M60 170h90M820 160h110M100 290h80M840 300h90M760 230h60" stroke="#2C8C85" stroke-width="6" stroke-linecap="round"/>
+<!-- part above the water -->
+<path d="M410 120L440 74L470 86L500 40L540 70L570 64L600 120Z" fill="#FFFFFF"/>
+<path d="M500 40L540 70L570 64L600 120H540L520 80Z" fill="#CFE3EC"/>
+<!-- part below the water -->
+<path d="M370 128H640L700 180L690 250L620 316L500 334L390 306L330 236L340 170Z" fill="#7FC1BA"/>
+<path d="M640 128L700 180L690 250L620 316L560 326L600 220Z" fill="#4FA39C"/>
+<path d="M370 128L340 170L330 236L390 306L420 300L390 200Z" fill="#9AD0C9"/>
+<!-- depth gauge -->
+<path d="M760 40V330" stroke="#34404A" stroke-width="4" stroke-dasharray="10 8"/>
+<path d="M745 40H775M745 120H775M745 330H775" stroke="#34404A" stroke-width="4" stroke-linecap="round"/>
+<path d="M250 120H410" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="4 10" stroke-linecap="round"/>
+<!-- fish -->
+<path d="M180 220Q200 206 222 220Q200 234 180 220ZM222 220L234 212V228Z" fill="#E69F00"/>
+<path d="M860 250Q840 238 822 250Q840 262 860 250ZM822 250L810 243V257Z" fill="#E6E9EA"/>
+</svg>

@@ -1,4 +1,4 @@
-"""Story-site versions of the six figures -> draft/img/.
+"""Website versions of the six figures -> visuals/.
 
 Run:  python scripts/story_figures.py
 Re-uses scripts/figures.py unchanged: we import it as a module, swap its dark colours for the
@@ -19,8 +19,8 @@ from matplotlib.text import Text
 import figures  # scripts/figures.py (same folder; unchanged)
 
 ROOT = Path(__file__).resolve().parent.parent
-FONTS = ROOT / "draft" / "fonts"
-OUT = ROOT / "draft" / "img"
+FONTS = ROOT / "fonts"
+OUT = ROOT / "visuals"
 
 # story palette (the figure functions read these module names when they draw).
 # CARD is the white figure card of the page; it stays the same in every page theme.

@@ -1,7 +1,8 @@
-"""Make the six figures shown on the website (index.html), in the site's dark "polar night" style.
+"""The six course figures: one drawing function per figure.
 
-Run from the repository root, after preprocess.py, q1_days_below.py, q2_spring_link.py
-and q3_co2_rate.py:
+The website (index.html) shows the light versions made by scripts/story_figures.py, which imports this
+file and calls these functions; run that script. Running this file on its own draws the same figures in
+our first, dark "polar night" style and writes them over the website versions in visuals/:
     python scripts/figures.py
 
 Writes to visuals/ (one file per figure type the course asks for):

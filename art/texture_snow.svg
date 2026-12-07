@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<!-- faint snow dots for the light zones -->
+<g fill="#22313F" fill-opacity=".07">
+<circle cx="14" cy="18" r="2"/>
+<circle cx="74" cy="10" r="1.5"/>
+<circle cx="44" cy="58" r="2.2"/>
+<circle cx="102" cy="48" r="1.6"/>
+<circle cx="20" cy="94" r="1.6"/>
+<circle cx="86" cy="96" r="2"/>
+</g>
+</svg>
