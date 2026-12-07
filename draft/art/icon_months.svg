@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<circle cx="33" cy="34" r="27" fill="#34404A"/>
+<circle cx="31" cy="32" r="27" fill="#FFFFFF"/>
+<!-- twelve slices; the summer slices are deeper (decoration, not data) -->
+<path d="M31 32L31 7A25 25 0 0 1 43.5 10.3Z" fill="#CFE3EC"/>
+<path d="M31 32L43.5 10.3A25 25 0 0 1 52.7 19.5Z" fill="#CFE3EC"/>
+<path d="M31 32L52.7 19.5A25 25 0 0 1 56 32Z" fill="#CFE3EC"/>
+<path d="M31 32L56 32A25 25 0 0 1 52.7 44.5Z" fill="#F2C055"/>
+<path d="M31 32L52.7 44.5A25 25 0 0 1 43.5 53.7Z" fill="#E69F00"/>
+<path d="M31 32L43.5 53.7A25 25 0 0 1 31 57Z" fill="#E69F00"/>
+<path d="M31 32L31 57A25 25 0 0 1 18.5 53.7Z" fill="#E69F00"/>
+<path d="M31 32L18.5 53.7A25 25 0 0 1 9.3 44.5Z" fill="#F2C055"/>
+<path d="M31 32L9.3 44.5A25 25 0 0 1 6 32Z" fill="#CFE3EC"/>
+<path d="M31 32L6 32A25 25 0 0 1 9.3 19.5Z" fill="#CFE3EC"/>
+<path d="M31 32L9.3 19.5A25 25 0 0 1 18.5 10.3Z" fill="#CFE3EC"/>
+<path d="M31 32L18.5 10.3A25 25 0 0 1 31 7Z" fill="#CFE3EC"/>
+<path d="M31 7V57M43.5 10.3L18.5 53.7M52.7 19.5L9.3 44.5M56 32H6M52.7 44.5L9.3 19.5M43.5 53.7L18.5 10.3" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="31" cy="32" r="9" fill="#FFFFFF"/>
+<circle cx="31" cy="32" r="4" fill="#D2504A"/>
+</svg>

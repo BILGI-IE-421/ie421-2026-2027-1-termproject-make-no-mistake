@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+<!-- month by month: the sun month by month, low in winter and high in summer, over the ice -->
+<path d="M20 228L38 185L56 147L75 115L93 93L111 82L129 82L147 93L165 115L184 147L202 185L220 228" fill="none" stroke="#9CC3D5" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>
+<circle cx="20" cy="228" r="8" fill="#F2E3B3"/>
+<circle cx="38.2" cy="184.9" r="8" fill="#F2E3B3"/>
+<circle cx="56.4" cy="146.5" r="8" fill="#F2C055"/>
+<circle cx="74.5" cy="115.1" r="8" fill="#F2C055"/>
+<circle cx="92.7" cy="92.9" r="8" fill="#E69F00"/>
+<circle cx="110.9" cy="81.5" r="8" fill="#E69F00"/>
+<circle cx="129.1" cy="81.5" r="8" fill="#E69F00"/>
+<circle cx="147.3" cy="92.9" r="8" fill="#E69F00"/>
+<circle cx="165.5" cy="115.1" r="8" fill="#F2C055"/>
+<circle cx="183.6" cy="146.5" r="8" fill="#F2C055"/>
+<circle cx="201.8" cy="184.9" r="8" fill="#F2E3B3"/>
+<circle cx="220" cy="228" r="8" fill="#F2E3B3"/>
+<!-- an ice shelf with rounded ends under the arc -->
+<path d="M12 258Q12 250 22 250H218Q228 250 228 258L222 300Q220 310 206 310H34Q20 310 18 300Z" fill="#CFE3EC"/>
+<path d="M22 251H218" stroke="#9CC3D5" stroke-width="4" stroke-linecap="round"/>
+<path d="M28 272L52 262L100 266L120 278L76 288L34 286Z" fill="#FFFFFF"/>
+<path d="M140 288L176 276L212 280L216 294L180 300Z" fill="#FFFFFF"/>
+<path d="M176 276L212 280L216 294Z" fill="#E4EFF4"/>
+</svg>

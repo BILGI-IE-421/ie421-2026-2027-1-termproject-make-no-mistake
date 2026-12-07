@@ -1,0 +1,390 @@
+/* ================================================================ fonts (all SIL OFL, files in fonts/) */
+/* Libre Franklin: all text and the figures. Climate Crisis: the title only (its YEAR axis thins
+   the letters the way the ice thinned). Alfa Slab One / Chivo: the display font of themes 2 and 3. */
+@font-face { font-family: "Libre Franklin"; src: url("fonts/LibreFranklin-Regular.ttf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url("fonts/LibreFranklin-Italic.ttf"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url("fonts/LibreFranklin-Bold.ttf"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url("fonts/LibreFranklin-Black.ttf"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Climate Crisis"; src: url("fonts/ClimateCrisis-YEAR-subset.ttf"); font-display: swap; }
+@font-face { font-family: "Alfa Slab One"; src: url("fonts/AlfaSlabOne-Regular.ttf"); font-display: swap; }
+@font-face { font-family: "Chivo"; src: url("fonts/Chivo-Black.ttf"); font-weight: 900; font-display: swap; }
+
+/* ================================================================ colours */
+:root {
+  /* data colours: the same in every theme and in the figures (colour-blind safe pair) */
+  --early: #0072B2; --recent: #E69F00; --recent-ink: #A85C00;
+  --card: #FFFFFF;            /* figure cards: the figures are drawn on this white */
+
+  /* theme 1: field guide (cool grey, teal sky, coral ribbons, tan road) */
+  --ground: #E4E8E9;          /* page and plain zones */
+  --zone-alt: #F4F4EF;        /* light zones */
+  --zone-ice: #D2E4EB;        /* pale ice zones */
+  --dark: #2F3A44;            /* dark panels, last zone */
+  --on-dark: #F4F4EF;
+  --ink: #22313F; --ink-soft: #55636F;
+  --sky: #1F7A74;             /* title band */
+  --ribbon: #D2504A; --ribbon-fold: #9E3530;
+  --road: #C8B48C; --road-line: #FFFFFF;
+  --note: #FFF1B8; --note-edge: #B8932A;
+  --shadow: rgba(34, 49, 63, .14);
+  --head: "Libre Franklin", sans-serif; --head-weight: 900;   /* ribbons and big numbers */
+  --body: "Libre Franklin", sans-serif;
+}
+/* theme 2: sea ice (white, navy, blue-grey road, slab display font) */
+html[data-theme="2"] {
+  --ground: #EDF2F4; --zone-alt: #FBFCFC; --zone-ice: #D9E8EF; --dark: #102A43; --on-dark: #F3F7F9;
+  --ink: #102A43; --ink-soft: #4A6276; --sky: #102A43;
+  --ribbon: #0E6170; --ribbon-fold: #083E48; --road: #A9BFCB; --road-line: #FFFFFF;
+  --head: "Alfa Slab One", serif; --head-weight: 400;
+}
+/* theme 3: polar night (lavender grey, indigo sky, green ribbons) */
+html[data-theme="3"] {
+  --ground: #E7E5EE; --zone-alt: #F6F5F9; --zone-ice: #DCE9E3; --dark: #2B2D42; --on-dark: #F6F5F9;
+  --ink: #2B2D42; --ink-soft: #5E6078; --sky: #2B2D42;
+  --ribbon: #2F8571; --ribbon-fold: #1D5A4C; --road: #B9B4CC; --road-line: #FFFFFF;
+  --head: "Chivo", sans-serif; --head-weight: 900;
+}
+
+/* ================================================================ base */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.55 var(--body); overflow-x: hidden; }
+img, iframe { max-width: 100%; }
+a { color: var(--early); }
+h1, h2 { margin: 0; }
+
+/* ================================================================ layout
+   One column for everything (text, numbers, figures): 960 px wide, growing to 1100 px on very wide
+   screens. --gut is the side margin; on wide screens the road runs down it, 55 px from the column. */
+#story { position: relative; }
+#path { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1; }
+.road { fill: none; stroke: var(--road); stroke-width: 34; stroke-linecap: round; stroke-linejoin: round; }
+.road-line { fill: none; stroke: var(--road-line); stroke-width: 3; stroke-dasharray: 14 14; }
+
+.scene { --gut: max(170px, (100% - clamp(960px, 55%, 1100px)) / 2);
+  position: relative; padding: 36px 0 80px; background: var(--ground) url("art/texture_cracks.svg"); }
+.s0 { padding-top: 0; }
+.s0 .scene-head { margin-top: 36px; }
+.wrap { position: relative; z-index: 2; margin: 0 var(--gut); }
+
+/* zones: full-width colour bands with a faint texture and a ragged ice edge on top */
+.zone-alt { background: var(--zone-alt) url("art/texture_snow.svg"); }
+.zone-ice { background: var(--zone-ice) url("art/texture_waves.svg"); }
+.zone-dark { background: var(--dark); color: var(--on-dark); }
+
+/* scene picture in the free side margin (the side of the scene's stop; the road runs on the other side) */
+.side-art { position: absolute; top: 10px; right: 100%; margin-right: 44px;
+  width: min(340px, calc((100vw - 100%) / 2 - 74px)); max-height: calc(100% - 20px); object-fit: contain; object-position: top; }
+svg.side-art { height: auto; }   /* drawn in the page (the moving ones): keep the 240 x 320 shape */
+.scene:nth-of-type(even) .side-art { right: auto; left: 100%; margin: 0 0 0 44px; }
+.scene + .scene::before, .poster::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -15px; height: 16px; background: inherit;
+  clip-path: polygon(0 100%, 0 55%, 2% 30%, 4.5% 62%, 7% 22%, 10% 50%, 12% 36%, 15% 70%, 18% 26%, 21% 56%,
+    24% 16%, 27% 50%, 30% 40%, 33% 66%, 36% 22%, 39% 46%, 42% 30%, 45% 60%, 48% 12%, 51% 46%, 54% 36%,
+    57% 70%, 60% 26%, 63% 50%, 66% 16%, 69% 56%, 72% 36%, 75% 66%, 78% 22%, 81% 50%, 84% 30%, 87% 60%,
+    90% 16%, 93% 46%, 96% 30%, 98% 56%, 100% 36%, 100% 100%);
+}
+
+/* ================================================================ title poster */
+.poster { position: relative; background: var(--sky); color: #FFFFFF; }
+.poster-text { position: relative; z-index: 2; padding: 56px var(--gut) 0; }
+/* Climate Crisis has a YEAR axis: its letters lose pieces from the 1979 shape to the 2025 shape.
+   The title starts as 1979 and thins to 2025 once, after the page opens. */
+h1 {
+  font: 400 clamp(2rem, 4.4vw, 4rem)/1.08 "Climate Crisis", var(--head);
+  font-variation-settings: "YEAR" 2025;
+  animation: melt 4s ease-in-out .6s backwards;
+  text-transform: uppercase; max-width: 15em;
+}
+@keyframes melt { from { font-variation-settings: "YEAR" 1979; } }
+.team { margin: 18px 0 0; font-weight: 700; color: #FFFFFF; }   /* white: 5.1:1 on the teal sky (the pale teal was 4.3:1) */
+.poster-art { display: block; width: 100%; height: auto; margin-top: -12vw; }
+
+.poster::after { top: auto; bottom: -1px; background: var(--ground); }
+
+/* ================================================================ moving drawings
+   Only drawings move: the cover, five side pictures and the roadside pictures (class "alive").
+   Figure cards, numbers, ribbons, notes and the road never move.
+   Every animation below starts paused; js/motion.js adds .playing while the drawing is on
+   screen (at most two drawings at a time), and only then do its parts run. */
+/* !important: these two lines must win over the "animation:" shorthand in the rules below,
+   which would otherwise set the play state back to running */
+.alive * { animation-play-state: paused !important; }
+.alive.playing * { animation-play-state: running !important; }
+
+/* --ice-speed: one knob for the floating ice (cover floes, roadside floe) and every move of the seal.
+   Their durations are written as "seconds x --ice-speed": 1 = the first version, .667 = 1.5 times
+   faster, 1.5 = slower. The amplitude does not change. (The inline durations in index.html use it too.) */
+:root { --ice-speed: .667; }
+@media (prefers-reduced-motion: reduce) { h1, .alive * { animation: none !important; } }
+
+/* cover. Lengths are in the picture's own units (its viewBox is 1600 x 640). */
+.cover .ship { animation: sail 50s linear -20s infinite; }       /* one crossing in 50 s, already under way */
+@keyframes sail { from { transform: translateX(-720px); } to { transform: translateX(1680px); } }
+.cover .rock { animation: rock 3.5s ease-in-out infinite alternate; }
+@keyframes rock { to { transform: translateY(4px); } }
+.cover .floe { animation: drift calc(8s * var(--ice-speed)) ease-in-out infinite alternate; }  /* each floe sets its own duration and delay */
+@keyframes drift { from { transform: translate(-7px, 2px); } to { transform: translate(7px, -2px); } }
+.cover .sat { transform-box: view-box; transform-origin: 1200px 1250px; /* centre of the orbit circle */
+  animation: orbit 40s ease-in-out infinite alternate; }
+@keyframes orbit { from { transform: rotate(-6deg); } to { transform: rotate(16deg); } }
+.cover .glint { transform-box: fill-box; transform-origin: center; animation: glint 2.6s ease-in-out infinite alternate; }
+@keyframes glint { from { transform: scaleX(.78); } to { transform: scaleX(1.04); } }
+
+/* ================================================================ building the page, once
+   js/motion.js gives "built" to the road pieces, stops, side and roadside pictures, the Italy row and
+   the cover when they first come on screen. The unbuilt state below is only used when <html> has the
+   class "js-build" (JavaScript runs), on screens, and without reduced motion: so without JavaScript,
+   in print and with reduced motion everything is shown finished. The entrance moves are transitions
+   on wrapper groups (.slide, .climb, .hoist, .smoke, .grow, .settle), so they never fight the slow
+   animations of the parts inside them. Figure cards, numbers, ribbons and notes are never held back. */
+.grow { transform-box: fill-box; transform-origin: bottom center; }   /* sprouts grow from the root */
+/* one-time effects (seal's ripple, first puff of smoke): invisible except while they play once.
+   They must run even when their drawing is not among the two "playing" ones, hence the override. */
+.ripple, .puff { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.alive .ripple, .alive .puff { animation-play-state: running !important; }
+@keyframes ripple { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes puff { 0% { opacity: 0; transform: translateY(16px) scale(.4); } 30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-70px) scale(1.4); } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* road piece: drawn along its length with a dash as long as the piece (--len, set in path.js),
+     then its centre dashes appear */
+  html.js-build .seg .road { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+  html.js-build .seg .road-line { opacity: 0; }
+  html.js-build .seg.built .road { stroke-dashoffset: 0; transition: stroke-dashoffset .8s ease-out; }
+  html.js-build .seg.built .road-line { opacity: 1; transition: opacity .3s .6s; }
+  /* stop sign: grows from 0.6 to full size, overshooting a little (to about 1.06) before it settles;
+     the curve's second number above 1 makes the overshoot. (scale is separate from the transform
+     that centres the sign.) */
+  html.js-build .stop { scale: .6; opacity: 0; }
+  html.js-build .stop.built { scale: 1; opacity: 1; transition: scale .45s cubic-bezier(.3, 1.7, .6, 1), opacity .2s; }
+  /* cover: each floe glides in from beyond the screen edge once (--from, --delay set in index.html) */
+  html.js-build .cover .slide { transform: translateX(var(--from)); opacity: 0; }
+  html.js-build .cover.built .slide { transform: none; opacity: 1;
+    transition: transform 1.2s cubic-bezier(.2, .7, .3, 1) var(--delay), opacity .5s var(--delay); }
+  /* seal starts fully under the water (34 units down, more than its own height; the clip hides it)
+     and climbs onto its floe; a ring spreads on the water where it comes up (.ripple, below) */
+  html.js-build .climb { transform: translate(8px, 34px); }
+  html.js-build .built .climb { transform: none; transition: transform 1.1s ease-out .15s; }
+  html.js-build .built .ripple { animation: ripple 1.2s ease-out .1s; }
+  /* flag is pulled from the foot of the pole to the top */
+  html.js-build .hoist { transform: translateY(112px); }
+  html.js-build .built .hoist { transform: none; transition: transform 1.2s ease-in-out .15s; }
+  /* chimneys start smoking: a first big puff (.puff, below), then the smoke loop appears */
+  html.js-build .smoke { opacity: 0; }
+  html.js-build .built .smoke { opacity: 1; transition: opacity .6s .5s; }
+  html.js-build .built .puff { animation: puff 1.2s ease-out; }
+  /* sprouts grow from nothing to full height, one after another (--delay) */
+  html.js-build .grow { transform: scaleY(0); }
+  html.js-build .built .grow { transform: none; transition: transform 1s ease-out var(--delay, 0s); }
+  /* iceberg comes down and settles in the water */
+  html.js-build .settle { transform: translateY(-40px); opacity: 0; }
+  html.js-build .built .settle { transform: none; opacity: 1; transition: transform 1.2s ease-out, opacity .6s; }
+  /* Italy row: the nine outlines rise 12 px into place one by one, left to right, 0.12 s apart */
+  html.js-build .italies img { opacity: 0; transform: translateY(12px); }
+  html.js-build .italies.built img { opacity: 1; transform: none; transition: opacity .5s, transform .5s ease-out; }
+  html.js-build .italies.built img:nth-child(2) { transition-delay: .12s; }
+  html.js-build .italies.built img:nth-child(3) { transition-delay: .24s; }
+  html.js-build .italies.built img:nth-child(4) { transition-delay: .36s; }
+  html.js-build .italies.built img:nth-child(5) { transition-delay: .48s; }
+  html.js-build .italies.built img:nth-child(6) { transition-delay: .6s; }
+  html.js-build .italies.built img:nth-child(7) { transition-delay: .72s; }
+  html.js-build .italies.built img:nth-child(8) { transition-delay: .84s; }
+  html.js-build .italies.built img:nth-child(9) { transition-delay: .96s; }
+  /* a jump from the road map finishes everything above the target at once */
+  html.build-now * { transition: none !important; }
+}
+
+/* parts of drawings. Each part turns or bends around a point of its own box (transform-box: fill-box);
+   a part can set its own duration and delay in index.html, so neighbours do not move in step. */
+.swing, .sway, .wave, .dangle, .spin, .rise, .breathe, .nod, .flick, .blink { transform-box: fill-box; }
+.bob     { animation: bob 6s ease-in-out infinite alternate; }                    /* floating ice rises and sinks */
+@keyframes bob { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+.swing   { transform-origin: center; animation: swing 4s ease-in-out infinite alternate; }  /* compass needle */
+@keyframes swing { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+.sway    { transform-origin: bottom center; animation: sway 5s ease-in-out infinite alternate; } /* sprouts, from the root */
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.wave    { transform-origin: left center; animation: wave 3s ease-in-out infinite alternate; } /* flag cloth, from its left edge */
+@keyframes wave { from { transform: skewY(-3deg); } to { transform: skewY(3deg); } }
+.dangle  { transform-origin: top center; animation: dangle 3.5s ease-in-out infinite alternate; } /* pennants on a line */
+@keyframes dangle { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+.spin    { transform-origin: center; animation: spin 4s linear infinite; }       /* four cups: a quarter turn looks the same */
+@keyframes spin { to { transform: rotate(90deg); } }
+.rise    { transform-origin: center; animation: rise 8s ease-in infinite; }     /* smoke: up, bigger, gone */
+@keyframes rise { 0% { transform: translateY(24px) scale(.7); opacity: 0; } 25% { opacity: 1; }
+  100% { transform: translateY(-40px) scale(1.2); opacity: 0; } }
+.breathe { transform-origin: bottom center; animation: breathe calc(4s * var(--ice-speed)) ease-in-out infinite alternate; } /* seal body */
+@keyframes breathe { to { transform: scaleY(1.05); } }
+.nod     { transform-origin: left bottom; animation: nod calc(5s * var(--ice-speed)) ease-in-out infinite alternate; } /* seal head, from the neck */
+@keyframes nod { to { transform: rotate(-8deg); } }
+.flick   { transform-origin: right center; animation: flick calc(3s * var(--ice-speed)) ease-in-out infinite alternate; } /* seal tail flipper */
+@keyframes flick { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+.blink   { transform-origin: center; animation: blink calc(7s * var(--ice-speed)) infinite; }             /* seal eye, closed for a moment */
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+
+/* ================================================================ scene heading: stop + ribbon */
+.scene-head { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center;
+  min-height: 190px; margin: 0 var(--gut) 28px; }
+
+/* stop marker: a round sign on the road, 55 px outside the column.
+   The translate puts the sign's centre on the corner of its box (top left, or top right for the
+   signs on the right), so that corner is also the transform-origin: when the sign grows (scale,
+   while the page builds) its centre stays exactly on the road. */
+.stop { position: absolute; top: 50%; left: -55px; transform: translate(-50%, -50%); transform-origin: 0 0;
+  width: 150px; height: 150px; border-radius: 50%; background: var(--card); border: 9px solid var(--ink);
+  display: grid; place-items: center; }
+.scene:nth-of-type(even) .stop { left: auto; right: -55px; transform: translate(50%, -50%); transform-origin: 100% 0; }
+.stop img { width: 92px; height: 92px; }
+.stop::after { content: attr(data-n); position: absolute; top: -6px; right: -6px; width: 50px; height: 50px;
+  border-radius: 50%; background: var(--ribbon); color: #FFFFFF; border: 4px solid var(--card);
+  font: 900 22px/42px var(--body); text-align: center; }
+
+/* ribbon banner: the band, plus two darker tails behind it (cut with clip-path) */
+.scene-head .label { position: relative; max-width: calc(100% - 160px); padding: .5em 1.1em .45em;
+  background: var(--ribbon); color: #FFFFFF; text-align: center; text-transform: uppercase;
+  font: var(--head-weight) clamp(1.35rem, 2.4vw, 2rem)/1.1 var(--head); letter-spacing: .02em; }
+.scene-head .label::before, .scene-head .label::after {
+  content: ""; position: absolute; z-index: -1; top: .45em; bottom: -.45em; width: 1.9em; background: var(--ribbon-fold); }
+.scene-head .label::before { left: -1.45em; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, .55em 50%); }
+.scene-head .label::after { right: -1.45em; clip-path: polygon(0 0, 100% 0, calc(100% - .55em) 50%, 100% 100%, 0 100%); }
+.label-draft { outline: 3px dashed var(--note-edge); outline-offset: 10px; }
+
+/* ================================================================ s0: questions and road map */
+.questions { list-style: none; counter-reset: q; display: grid; grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 44px; padding: 0; background: var(--dark); color: var(--on-dark); box-shadow: 10px 10px 0 var(--shadow); }
+.questions li { position: relative; padding: 26px 26px 30px; }
+.questions li + li { border-left: 2px dashed #56636E; }
+.questions li::before { counter-increment: q; content: counter(q); display: block; margin-bottom: 10px;
+  font: var(--head-weight) 3.6rem/1 var(--head); color: var(--on-dark); }
+.questions img { position: absolute; top: 24px; right: 22px; width: 58px; height: 58px; }
+
+.roadmap { margin: 0 0 44px; padding: 22px 26px 26px; background: var(--card); box-shadow: 10px 10px 0 var(--shadow); }
+.roadmap .label { margin: 0 0 16px; font: 700 .85rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+.roadmap ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px 0; }
+.roadmap li { position: relative; }
+.roadmap li::before { content: ""; position: absolute; z-index: 0; left: 18px; right: 0; top: 13px; height: 12px; background: var(--road); }
+.roadmap li:nth-child(5n)::before, .roadmap li:last-child::before { right: auto; width: 0; }
+.roadmap a { position: relative; display: block; padding-right: 10px; color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 700; line-height: 1.25; }
+.roadmap b { display: block; width: 38px; height: 38px; margin-bottom: 8px; border-radius: 50%; background: var(--ink);
+  color: #FFFFFF; border: 3px solid var(--card); font: 900 16px/32px var(--body); text-align: center; }
+.roadmap a:hover b { background: var(--ribbon); }
+
+/* ================================================================ big numbers */
+.bignums { display: flex; flex-wrap: wrap; gap: 28px 56px; margin: 0 0 52px; }
+.bignums > div { flex: 1 1 220px; min-width: 0; }
+.bignums b { display: block; font: var(--head-weight) clamp(3rem, 5.2vw, 4.8rem)/.95 var(--head);
+  color: var(--early); letter-spacing: -.01em; white-space: nowrap; }   /* "92 → 1" stays on one line */
+.bignums b::after { content: ""; display: block; width: 64px; height: 9px; margin: 14px 0 10px; background: var(--early); }
+.bignums .hot b { color: var(--recent-ink); }
+.bignums .hot b::after { background: var(--recent); }
+.bignums .long b { font-size: clamp(2.3rem, 4.2vw, 3.5rem); white-space: normal; }
+.bignums span { display: block; max-width: 24ch; font-weight: 700; color: var(--ink-soft); line-height: 1.35; }
+.bignums.stack { flex-direction: column; gap: 36px; margin: 0; }
+.bignums.stack > div { flex: none; }
+
+/* two things side by side */
+.duo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 48px; align-items: center; margin: 0 0 56px; }
+.duo.even { grid-template-columns: 1fr 1fr; align-items: stretch; }
+.duo > figure { margin: 0; }
+
+/* ================================================================ figures: white cards with a tab */
+figure { position: relative; margin: 0 0 60px; padding: 34px 26px 16px; background: var(--card); color: var(--ink);
+  box-shadow: 10px 10px 0 var(--shadow); }
+figure img { display: block; width: 100%; height: auto; margin: 0 auto; }
+figure img.natural { width: auto; }            /* the animation is drawn small; do not blow it up */
+.duo figure img { max-height: 440px; width: auto; max-width: 100%; }
+.fig-type { position: absolute; top: 0; left: 22px; transform: translateY(-50%); margin: 0; padding: 6px 14px 5px;
+  background: var(--dark); color: var(--on-dark); font: 700 .78rem/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+/* the pictograms are not course figures: a quieter tab, so the six course figures stand out */
+.fig-type.glance { background: var(--card); color: var(--ink-soft); border: 2px solid var(--ink-soft); padding: 4px 12px 3px; }
+.fig-title { margin: 0 0 12px; font-weight: 700; font-size: .95rem; color: var(--ink); }  /* a title in the card, top left */
+figcaption { margin-top: 14px; padding-top: 10px; border-top: 2px solid var(--ground); color: var(--ink-soft); font-size: .85rem; }
+figure iframe { display: block; width: 100%; height: 560px; border: 0; }
+.italies { display: flex; gap: 10px; }
+.italies img { flex: 1 1 0; min-width: 0; height: 120px; object-fit: contain; }
+
+.scene-art { display: block; width: 100%; max-width: 860px; margin: 0 auto 44px; }
+
+/* ================================================================ team placeholders (drafts) */
+/* sticky note with a strip of tape */
+.team-text { position: relative; max-width: 620px; margin: 8px 0 30px; padding: 24px 24px 16px;
+  background: var(--note); color: #3D3420; border: 2px dashed var(--note-edge); font-size: .95rem; transform: rotate(-.7deg); }
+.scene:nth-of-type(even) .team-text { margin-left: auto; transform: rotate(.6deg); }
+.team-text::before { content: ""; position: absolute; top: -13px; left: 50%; width: 120px; height: 26px; margin-left: -60px;
+  background: rgba(255, 255, 255, .7); transform: rotate(-2deg); }
+.team-text b { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+.team-text ul { margin: 6px 0 0; padding-left: 1.2em; }
+/* bridge: a road sign pointing to the side where the road goes on */
+.bridge { width: fit-content; max-width: 100%; margin: 28px 0 0 auto; padding: 12px 54px 12px 20px;
+  background: var(--dark); color: var(--on-dark); font-weight: 700; font-size: .95rem;
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%); }
+.scene:nth-of-type(even) .bridge { margin: 28px auto 0 0; padding: 12px 20px 12px 54px;
+  clip-path: polygon(28px 0, 100% 0, 100% 100%, 28px 100%, 0 50%); }
+
+/* "hide team notes": the clean poster */
+body.notes-hidden .team-text, body.notes-hidden .bridge { display: none; }
+body.notes-hidden .label-draft { outline: none; }
+
+/* ================================================================ sources (dark zone) */
+.refs { margin: 0; padding-left: 1.2em; font-size: .95rem; }
+.refs li { margin-bottom: 12px; overflow-wrap: anywhere; }
+.zone-dark a { color: #9DD3EE; }
+.repo { font-weight: 700; }
+.floes-div { display: block; width: 100%; height: auto; margin-top: 40px; }
+
+/* ================================================================ toolbar */
+.toolbar { position: fixed; right: 12px; bottom: 12px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  max-width: calc(100vw - 24px); padding: 7px 9px; background: var(--dark); color: var(--on-dark); font: 700 .8rem/1 var(--body); }
+.toolbar button { font: inherit; color: var(--on-dark); background: transparent; border: 2px solid var(--on-dark); padding: 5px 9px; cursor: pointer; }
+.toolbar button[aria-pressed="true"] { background: var(--on-dark); color: var(--dark); }
+
+/* ================================================================ narrower screens: one lane on the left */
+@media (max-width: 1199px) {
+  .scene { --gut: 0px; }
+  .wrap, .scene-head { margin: 0 32px 0 112px; }
+  .scene-head { justify-content: flex-start; min-height: 120px; margin-bottom: 24px; }
+  .stop, .scene:nth-of-type(even) .stop { left: -56px; right: auto; transform: translate(-50%, -50%); transform-origin: 0 0; width: 84px; height: 84px; border-width: 6px; }
+  .stop img { width: 48px; height: 48px; }
+  .stop::after { width: 36px; height: 36px; top: -8px; right: -8px; border-width: 3px; font-size: 16px; line-height: 30px; }
+  .scene-head .label { margin-left: 40px; max-width: calc(100% - 80px); }
+  .side-art { display: none; }
+  .poster-text { padding: 44px 32px 0 112px; }
+  .road { stroke-width: 26; }
+  .scene:nth-of-type(even) .team-text { margin-left: 0; }
+  .bridge, .scene:nth-of-type(even) .bridge { margin: 28px auto 0 0; padding: 12px 20px 12px 54px;
+    clip-path: polygon(28px 0, 100% 0, 100% 100%, 28px 100%, 0 50%); }
+}
+@media (max-width: 760px) {
+  body { font-size: 16.5px; }
+  .scene { padding: 24px 0 60px; }
+  .wrap, .scene-head { margin: 0 14px 0 56px; }
+  .scene-head { min-height: 96px; margin-bottom: 34px; }
+  .stop, .scene:nth-of-type(even) .stop { left: -30px; width: 46px; height: 46px; border-width: 4px; }
+  .stop img { width: 28px; height: 28px; }
+  .stop::after { width: 24px; height: 24px; top: -9px; right: -11px; border-width: 2px; font-size: 11px; line-height: 20px; }
+  .scene-head .label { max-width: calc(100% - 64px); margin: 0 auto; font-size: 1.2rem; }
+  .road { stroke-width: 14; }
+  .road-line { stroke-width: 2; stroke-dasharray: 8 8; }
+  .poster-text { padding: 28px 16px 0; }
+  .poster-art { margin-top: 8px; }
+  h1 { font-size: 1.7rem; }
+  .questions { grid-template-columns: 1fr; }
+  .questions li + li { border-left: 0; border-top: 2px dashed #56636E; }
+  .roadmap ol { grid-template-columns: 1fr; gap: 0; }
+  .roadmap li { padding-bottom: 12px; }
+  .roadmap li::before, .roadmap li:nth-child(5n)::before { left: 16px; top: 19px; bottom: 0; width: 8px; height: auto; right: auto; }
+  .roadmap li:last-child::before { display: none; }
+  .roadmap a { min-height: 38px; padding: 9px 0 0 52px; }
+  .roadmap b { position: absolute; left: 0; top: 0; margin: 0; }
+  .bignums { gap: 26px; }
+  .bignums b { font-size: 3rem; }
+  .duo, .duo.even { grid-template-columns: 1fr; gap: 44px; }
+  figure { padding: 30px 12px 12px; box-shadow: 6px 6px 0 var(--shadow); }
+  figure iframe { height: 460px; }
+  figure:has(iframe) { padding-left: 4px; padding-right: 4px; }   /* the chart needs every pixel */
+  .italies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .italies img { height: 80px; width: 100%; }
+  .team-text { transform: none; }
+  .scene:nth-of-type(even) .team-text { transform: none; }
+  .toolbar { position: static; max-width: none; justify-content: center; }
+}

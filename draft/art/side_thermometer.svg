@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+<!-- why 1979: an old wall thermometer beside a stack of archive boxes and a chart sheet -->
+<rect x="34" y="14" width="62" height="292" rx="10" fill="#A8946C"/>
+<rect x="28" y="10" width="62" height="292" rx="10" fill="#C8B48C"/>
+<circle cx="59" cy="26" r="6" fill="#34404A"/>
+<path d="M40 60H50M40 84H46M40 108H50M40 132H46M40 156H50M40 180H46M40 204H50M40 228H46" stroke="#34404A" stroke-width="3"/>
+<rect x="53" y="44" width="14" height="214" rx="7" fill="#FFFFFF"/>
+<rect x="57" y="150" width="6" height="110" fill="#D2504A"/>
+<circle cx="60" cy="268" r="17" fill="#FFFFFF"/>
+<circle cx="60" cy="268" r="12" fill="#D2504A"/>
+<rect x="118" y="252" width="114" height="54" fill="#1F7A74"/>
+<rect x="154" y="268" width="42" height="20" fill="#FFFFFF"/>
+<rect x="124" y="200" width="104" height="52" fill="#34404A"/>
+<rect x="158" y="214" width="36" height="18" fill="#FFFFFF"/>
+<rect x="114" y="152" width="110" height="48" fill="#D2504A"/>
+<rect x="152" y="164" width="34" height="18" fill="#FFFFFF"/>
+<g transform="rotate(-8 170 110)">
+<rect x="122" y="70" width="96" height="76" fill="#FFFFFF"/>
+<path d="M132 82V136H208" fill="none" stroke="#9CC3D5" stroke-width="2"/>
+<path d="M134 126L146 122L156 124L166 118L176 112L186 100L196 92L206 80" fill="none" stroke="#E69F00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

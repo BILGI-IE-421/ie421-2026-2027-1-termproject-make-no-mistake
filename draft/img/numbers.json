@@ -1,0 +1,36 @@
+{
+  "threshold_1980s_september_mkm2": 7.207,
+  "september_2016_2025_mean_mkm2": 4.583,
+  "september_area_ratio": 0.6359,
+  "days_below_1980_1989_mean": 17,
+  "days_below_2020_2025_mean": 94,
+  "days_below_by_decade": {
+    "1980s": 17,
+    "1990s": 38,
+    "2000s": 68,
+    "2010s": 89,
+    "2020–25": 94
+  },
+  "month_change_percent": {
+    "Jan": -9.6,
+    "Feb": -9.1,
+    "Mar": -8.5,
+    "Apr": -8.9,
+    "May": -8.4,
+    "Jun": -12.6,
+    "Jul": -22.4,
+    "Aug": -30.9,
+    "Sep": -36.4,
+    "Oct": -31.2,
+    "Nov": -16.8,
+    "Dec": -12.1
+  },
+  "spring_vs_september_r_squared": 0.1675,
+  "spring_vs_september_waffle_filled": 17,
+  "co2_first_year": 1979,
+  "co2_last_year": 2025,
+  "co2_rise_ppm": 90.514,
+  "co2_steps_of_10_ppm": 9,
+  "q3_2000_slope_before_per10ppm_mkm2": -0.27,
+  "q3_2000_slope_after_per10ppm_mkm2": -0.2907
+}

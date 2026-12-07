@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120">
+<!-- faint wave lines for the sea-ice zones -->
+<g fill="none" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="2.2" stroke-linecap="round">
+<path d="M14 30Q29 22 44 30T74 30"/>
+<path d="M134 90Q149 82 164 90T194 90"/>
+<path d="M170 34Q182 28 194 34"/>
+<path d="M40 96Q52 90 64 96"/>
+</g>
+</svg>
