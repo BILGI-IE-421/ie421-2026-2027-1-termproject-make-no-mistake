@@ -123,7 +123,7 @@
     }
   }
 
-  // redraw whenever the page changes size (images loading, fonts, themes, hidden notes)
+  // redraw whenever the page changes size (images loading, fonts, themes)
   if (window.ResizeObserver) new ResizeObserver(draw).observe(story);
   window.addEventListener("resize", draw);
   window.addEventListener("load", draw);
