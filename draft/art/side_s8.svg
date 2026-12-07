@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+<!-- s8: a flag planted on an ice cap, with a line of small pennants -->
+<path d="M0 296Q60 286 120 296T240 296V320H0Z" fill="#9CC3D5"/>
+<path d="M10 292L40 244L100 224L170 230L222 262L232 292Z" fill="#FFFFFF"/>
+<path d="M170 230L222 262L232 292H176Z" fill="#CFE3EC"/>
+<path d="M10 292L40 244L64 238L44 292Z" fill="#E4EFF4"/>
+<rect x="104" y="30" width="9" height="206" rx="4" fill="#34404A"/>
+<circle cx="108.5" cy="26" r="9" fill="#E69F00"/>
+<path d="M113 38H226L200 74L226 110H113Z" fill="#D2504A"/>
+<path d="M113 38H162V110H113Z" fill="#9E3530"/>
+<path d="M126 56H150V66H126ZM126 82H150V92H126Z" fill="#FFFFFF"/>
+<path d="M108 140Q60 170 22 240" fill="none" stroke="#34404A" stroke-width="2"/>
+<path d="M98 146L90 164L84 150Z" fill="#1F7A74"/>
+<path d="M78 158L70 176L64 162Z" fill="#FFFFFF"/>
+<path d="M60 174L52 192L48 176Z" fill="#E69F00"/>
+<path d="M46 192L38 210L34 194Z" fill="#1F7A74"/>
+<path d="M34 212L26 230L22 214Z" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+<!-- s2: a measuring staff planted in the ice, with the yardstick level as a dashed line -->
+<path d="M0 282Q30 272 60 282T120 282T180 282T240 282V320H0Z" fill="#9CC3D5"/>
+<path d="M14 276L34 236L84 222L150 226L206 240L230 276Z" fill="#FFFFFF"/>
+<path d="M150 226L206 240L230 276H170Z" fill="#CFE3EC"/>
+<path d="M14 276L34 236L60 230L46 276Z" fill="#E4EFF4"/>
+<path d="M14 276H230L224 290H22Z" fill="#7FB8DA"/>
+<rect x="102" y="26" width="34" height="232" fill="#C8B48C"/>
+<rect x="122" y="26" width="14" height="232" fill="#A8946C"/>
+<rect x="102" y="16" width="34" height="14" fill="#D2504A"/>
+<path d="M102 50H118M102 74H112M102 98H118M102 122H112M102 146H118M102 170H112M102 194H118M102 218H112" stroke="#34404A" stroke-width="3"/>
+<path d="M10 98H230" stroke="#0072B2" stroke-width="4" stroke-dasharray="10 7"/>
+<path d="M188 98V70L214 78L188 86" fill="#0072B2"/>
+<path d="M30 180L44 170L58 180" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+</svg>

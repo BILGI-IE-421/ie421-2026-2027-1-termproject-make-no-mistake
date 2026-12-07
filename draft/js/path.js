@@ -8,9 +8,10 @@
   var svg = document.getElementById("path");
   var NS = "http://www.w3.org/2000/svg";
   var RADIUS = 70; // corner radius in px
-  // small pictures beside the road (wide screens only), one halfway down each margin run
+  // pictures beside the road (wide screens only), one halfway down each margin run,
+  // between the road and the page edge; as big as the room allows, up to PIC_MAX
   var ROADSIDE = ["art/roadside_floe.svg", "art/roadside_seal.svg", "art/roadside_mast.svg"];
-  var PIC = 72, GAP = 28; // picture size and its distance from the road centre line
+  var PIC_MAX = 210, GAP = 32; // largest picture; distance from the road centre line to the picture
 
   // point at distance len from p, walking towards q
   function toward(p, q, len) {
@@ -68,14 +69,16 @@
     if (window.innerWidth >= 1200) {
       for (var i = 0; i + 1 < stops.length; i++) {
         var roadX = box.width - stops[i].x;                 // the margin this run goes down
-        var left = roadX < box.width / 2 ? roadX - GAP - PIC : roadX + GAP; // outer side of the road
-        if (left < 0 || left + PIC > box.width) continue;   // no room: skip the picture
+        var onLeft = roadX < box.width / 2;
+        var room = (onLeft ? roadX : box.width - roadX) - GAP - 10; // road to page edge, minus gaps
+        var size = Math.min(PIC_MAX, room);
+        if (size < 60) continue;                            // too little room: no picture
         var img = document.createElementNS(NS, "image");
         img.setAttribute("href", ROADSIDE[i % ROADSIDE.length]);
-        img.setAttribute("x", left);
-        img.setAttribute("y", (stops[i].y + stops[i + 1].y) / 2 - PIC / 2);
-        img.setAttribute("width", PIC);
-        img.setAttribute("height", PIC);
+        img.setAttribute("x", onLeft ? roadX - GAP - size : roadX + GAP);
+        img.setAttribute("y", (stops[i].y + stops[i + 1].y) / 2 - size / 2);
+        img.setAttribute("width", size);
+        img.setAttribute("height", size);
         svg.appendChild(img);
       }
     }

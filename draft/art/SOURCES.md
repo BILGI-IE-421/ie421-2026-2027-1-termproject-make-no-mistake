@@ -1,7 +1,7 @@
 # draft/art kaynaklar
 
 - italy.svg: Natural Earth 1:50m Admin 0 - Countries (kamu malı), https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/ . GeoJSON kopyası: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson (ADMIN = "Italy"). Ana kara, Sicilya ve Sardinya; Douglas-Peucker ile sadeleştirildi, x ekseni cos(42°) ile ölçeklendi. Ham veri commit edilmedi.
-- Diğer SVG'ler (header_arctic, scene_finish, scene_iceberg, divider_floes, icon_*) elle çizildi; dış kaynak yok. Düz renk; gradyan ve filtre yok. Renkler sayfa paletinden: teal #1F7A74/#134E57, mercan #D2504A/#9E3530, kömür #34404A, buz #FFFFFF/#CFE3EC/#9CC3D5, veri renkleri #0072B2 ve #E69F00.
+- Diğer SVG'ler (scene_finish, scene_iceberg, divider_floes, icon_*, roadside_*, side_s0…side_s10, texture_*) ve index.html içindeki kapak resmi elle çizildi; dış kaynak yok. Düz renk; gradyan ve filtre yok (dokularda yalnız saydamlık var). Renkler sayfa paletinden: teal #1F7A74/#134E57, mercan #D2504A/#9E3530, kömür #34404A, buz #FFFFFF/#CFE3EC/#9CC3D5, veri renkleri #0072B2 ve #E69F00.
 - preview.html: tüm çizimleri tek sayfada gösterir (tarayıcıda aç).
 
 # draft/fonts kaynaklar (hepsi SIL Open Font License 1.1; lisans metinleri fonts/OFL-*.txt)

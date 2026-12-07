@@ -28,13 +28,111 @@
         <h1>The Shrinking Ice: is the Arctic losing its summer?</h1>
         <p class="team">Ada Güner Nohut · Canberk Doğruoğlu · Tümer Kaan Mutlu · Yağız Efe</p>
       </div>
-      <img class="poster-art" src="art/header_arctic.svg" alt="">
+      <!-- cover picture, drawn here (not in a file) so style.css can move its parts:
+           .sat (satellite on its orbit), .glint (sun on the water), .floe (drifting ice), .ship (sails across) -->
+      <svg class="poster-art cover" viewBox="0 0 1600 640" aria-hidden="true">
+        <!-- sky: left empty, the page paints it in the theme colour -->
+        <path d="M995.1 87.9A1180 1180 0 0 1 1698.7 180.6" fill="none" stroke="#8CC4BE" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+        <g class="sat"><g transform="translate(1123.2 7.6) scale(2.4)">
+          <rect x="2" y="20" width="18" height="12" fill="#0072B2"/>
+          <path d="M8 20V32M14 20V32M2 26H20" stroke="#7FB8DA" stroke-width="1.2"/>
+          <rect x="44" y="20" width="18" height="12" fill="#0072B2"/>
+          <path d="M50 20V32M56 20V32M44 26H62" stroke="#7FB8DA" stroke-width="1.2"/>
+          <rect x="20" y="25" width="4" height="2" fill="#34404A"/>
+          <rect x="40" y="25" width="4" height="2" fill="#34404A"/>
+          <rect x="24" y="17" width="16" height="18" rx="2" fill="#E6E9EA"/>
+          <rect x="24" y="17" width="6" height="18" fill="#C9D0D4"/>
+          <rect x="27" y="35" width="10" height="4" fill="#34404A"/>
+          <path d="M32 17V11" stroke="#34404A" stroke-width="2"/>
+          <circle cx="32" cy="9" r="3" fill="#D2504A"/>
+        </g></g>
+        <!-- midnight sun, half set, cut into bands -->
+        <path d="M1214.7 340A130 130 0 0 1 1445.3 340Z" fill="#E69F00"/>
+        <path d="M1210.9 348H1449.1L1454.3 362H1205.7Z" fill="#E69F00"/>
+        <path d="M1203.5 370H1456.5L1458.6 381H1201.4Z" fill="#E69F00"/>
+        <path d="M1200.5 389H1459.5L1459.9 396H1200.1Z" fill="#E69F00"/>
+        <!-- far ice ridge on the horizon -->
+        <path d="M0 400V352L48 340L92 356L150 322L196 344L250 330L300 352L352 336L410 360L470 344L520 360L600 350L660 368L740 360L820 374L900 366L980 380L1060 376L1130 388L1180 392V400Z" fill="#FFFFFF"/>
+        <path d="M150 322L196 344L176 372L130 362Z M352 336L410 360L380 380L340 368Z M48 340L92 356L70 376L40 366Z M600 350L660 368L630 384L590 372Z" fill="#CFE3EC"/>
+        <!-- sea -->
+        <rect y="400" width="1600" height="240" fill="#134E57"/>
+        <path d="M0 400H1600V406H0Z" fill="#9CC3D5"/>
+        <path class="glint" d="M1190 412H1470M1230 424H1430M1260 436H1400" stroke="#B8861A" stroke-width="5" stroke-linecap="round"/>
+        <path d="M40 470h70M180 520h90M720 450h60M880 500h80M640 560h90M980 600h70M80 600h60M1480 470h60" stroke="#2A6D76" stroke-width="5" stroke-linecap="round"/>
+        <!-- far floes (the ship passes in front of them) -->
+        <g class="floe" style="animation-duration: 7s; animation-delay: -2s">
+          <path d="M820 420L860 414L930 416L950 424L900 430L840 428Z" fill="#9CC3D5"/>
+          <path d="M820 418L860 410L930 412L950 420L900 426L840 424Z" fill="#FFFFFF"/>
+        </g>
+        <g class="floe" style="animation-duration: 9s; animation-delay: -6s">
+          <path d="M1010 440L1060 432L1130 436L1150 446L1090 452L1030 450Z" fill="#9CC3D5"/>
+          <path d="M1010 437L1060 428L1130 432L1150 442L1090 448L1030 446Z" fill="#FFFFFF"/>
+        </g>
+        <g class="floe" style="animation-duration: 8s; animation-delay: -4s">
+          <path d="M620 452L700 444L760 450L740 462L660 464Z" fill="#9CC3D5"/>
+          <path d="M620 448L700 440L760 446L740 458L660 460Z" fill="#FFFFFF"/>
+        </g>
+        <!-- icebreaker: .ship sails across, .rock bobs on the waves -->
+        <g class="ship"><g class="rock">
+          <path d="M250 452H700" stroke="#2A6D76" stroke-width="6" stroke-linecap="round"/>
+          <path d="M300 446H330M640 446H690" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+          <rect x="436" y="306" width="22" height="54" fill="#34404A"/>
+          <rect x="436" y="318" width="22" height="8" fill="#D2504A"/>
+          <path d="M380 290V330" stroke="#34404A" stroke-width="4"/>
+          <path d="M366 292H394" stroke="#34404A" stroke-width="4" stroke-linecap="round"/>
+          <rect x="348" y="328" width="70" height="30" fill="#FFFFFF"/>
+          <path d="M356 336h10v9h-10ZM372 336h10v9h-10ZM388 336h10v9h-10ZM404 336h8v9h-8Z" fill="#34404A"/>
+          <rect x="320" y="356" width="160" height="36" fill="#FFFFFF"/>
+          <rect x="320" y="356" width="160" height="8" fill="#E6E9EA"/>
+          <path d="M334 372h10M352 372h10M370 372h10M388 372h10M406 372h10M424 372h10M442 372h10M460 372h10" stroke="#34404A" stroke-width="6"/>
+          <path d="M280 390H640L610 446H310Z" fill="#D2504A"/>
+          <path d="M290 426H624L610 446H310Z" fill="#9E3530"/>
+          <path d="M560 390H640L622 424Z" fill="#9E3530"/>
+          <path d="M300 400H600" stroke="#FFFFFF" stroke-width="4"/>
+        </g></g>
+        <!-- near floes -->
+        <g class="floe" style="animation-duration: 10s; animation-delay: -1s">
+          <path d="M30 520L130 506L250 512L290 532L220 548L80 546Z" fill="#9CC3D5"/>
+          <path d="M30 514L130 500L250 506L290 526L220 540L80 538Z" fill="#FFFFFF"/>
+          <path d="M130 500L250 506L290 526L220 540Z" fill="#E4EFF4"/>
+        </g>
+        <g class="floe" style="animation-duration: 11s; animation-delay: -7s">
+          <path d="M760 540L880 524L1010 532L1050 556L960 576L800 572Z" fill="#9CC3D5"/>
+          <path d="M760 532L880 516L1010 524L1050 548L960 566L800 562Z" fill="#FFFFFF"/>
+          <path d="M880 516L1010 524L1050 548L960 566Z" fill="#E4EFF4"/>
+        </g>
+        <g class="floe" style="animation-duration: 9s; animation-delay: -3s">
+          <path d="M420 590L520 578L600 586L620 604L540 616L440 612Z" fill="#9CC3D5"/>
+          <path d="M420 584L520 572L600 580L620 598L540 610L440 606Z" fill="#FFFFFF"/>
+        </g>
+        <g class="floe" style="animation-duration: 12s; animation-delay: -5s">
+          <path d="M1460 560L1560 550L1610 556V590L1540 596L1470 584Z" fill="#9CC3D5"/>
+          <path d="M1460 554L1560 544L1610 550V584L1540 590L1470 578Z" fill="#FFFFFF"/>
+        </g>
+        <!-- field station on a floe: hut and weather mast -->
+        <g class="floe" style="animation-duration: 13s; animation-delay: -9s">
+          <path d="M1080 560L1130 544L1300 542L1370 558L1330 580L1110 580Z" fill="#9CC3D5"/>
+          <path d="M1080 554L1130 536L1300 534L1370 550L1330 570L1110 570Z" fill="#FFFFFF"/>
+          <path d="M1300 534L1370 550L1330 570L1270 566Z" fill="#E4EFF4"/>
+          <path d="M1140 548V506L1172 488L1204 506V548Z" fill="#D2504A"/>
+          <path d="M1172 488L1204 506V548H1186V500Z" fill="#9E3530"/>
+          <path d="M1134 508L1172 484L1210 508" fill="none" stroke="#34404A" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="1160" y="522" width="14" height="26" fill="#34404A"/>
+          <rect x="1250" y="456" width="5" height="88" fill="#34404A"/>
+          <path d="M1252 476L1232 490M1252 476L1272 490" stroke="#34404A" stroke-width="3"/>
+          <path d="M1230 456H1276" stroke="#34404A" stroke-width="3"/>
+          <circle cx="1230" cy="456" r="6" fill="#D2504A"/>
+          <circle cx="1276" cy="456" r="6" fill="#D2504A"/>
+          <path d="M1255 444H1278L1271 450L1278 456H1255Z" fill="#E69F00"/>
+        </g>
+      </svg>
     </div>
     <div class="scene-head">
       <div class="stop" data-n="0"><img src="art/icon_compass.svg" alt=""></div>
       <h2 class="label">Three research questions</h2>
     </div>
     <div class="wrap">
+      <img class="side-art" src="art/side_s0.svg" alt="">
       <ol class="questions">
         <li><img src="art/icon_calendar.svg" alt="">How many days per year has Arctic sea ice been below the 1980s September average, and when did that start to climb?</li>
         <li><img src="art/icon_spring.svg" alt="">Is a warm Northern Hemisphere spring associated with a lower September ice minimum later that year?</li>
@@ -67,6 +165,7 @@
       <h2 class="label label-draft">Why the story starts in 1979</h2>
     </div>
     <div class="wrap">
+      <img class="side-art" src="art/side_s1.svg" alt="">
       <div class="bignums">
         <div><b>0.05</b><span>°C per decade, 1880–1978</span></div>
         <div class="hot"><b>0.30</b><span>°C per decade, 1979–2025</span></div>
@@ -89,6 +188,7 @@
       <h2 class="label label-draft">Our yardstick: September in the 1980s</h2>
     </div>
     <div class="wrap">
+      <img class="side-art" src="art/side_s2.svg" alt="">
       <div class="duo">
         <div class="bignums stack">
           <div><b>7.21</b><span>million km², September average 1980–1989</span></div>
@@ -112,6 +212,7 @@
       <h2 class="label label-draft">Q1 · the low-ice season grows</h2>
     </div>
     <div class="wrap">
+      <img class="side-art" src="art/side_s3.svg" alt="">
       <div class="bignums">
         <div><b>17</b><span>days a year below 7.21, 1980s</span></div>
         <div class="hot"><b>94</b><span>days a year below 7.21, 2020–25</span></div>
@@ -156,6 +257,7 @@
       <h2 class="label label-draft">Month by month</h2>
     </div>
     <div class="wrap">
+      <img class="side-art" src="art/side_s4.svg" alt="">
       <div class="duo">
         <div class="bignums stack">
           <div class="hot"><b>−36%</b><span>September, 2.62 million km²</span></div>
@@ -184,6 +286,7 @@
       <h2 class="label label-draft">Q2 · spring warmth</h2>
     </div>
     <div class="wrap">
+      <img class="side-art" src="art/side_s5.svg" alt="">
       <div class="duo">
         <div class="bignums stack">
           <div class="hot"><b>17%</b><span>of yearly swings explained</span></div>
@@ -207,6 +310,7 @@
       <h2 class="label label-draft">Q3 · carbon dioxide and ice</h2>
     </div>
     <div class="wrap">
+      <img class="side-art" src="art/side_s6.svg" alt="">
       <div class="bignums">
         <div class="hot"><b>0.3</b><span>million km² of September ice per 10 ppm</span></div>
         <div class="long"><b>−0.27 / −0.29</b><span>before 2000 / after (difference p = 0.88)</span></div>
@@ -238,6 +342,7 @@
       <h2 class="label label-draft">Your turn: draw it</h2>
     </div>
     <div class="wrap">
+      <img class="side-art" src="art/side_s7.svg" alt="">
       <figure>
         <p class="fig-type">Interactive</p>
         <iframe id="you-draw-it" src="img/fig_you_draw_it.html" title="Interactive chart: draw your guess of September Arctic sea ice from 2000 to 2025, then reveal the real data" loading="lazy"></iframe>
@@ -258,6 +363,7 @@
       <h2 class="label label-draft">Conclusion</h2>
     </div>
     <div class="wrap">
+      <img class="side-art" src="art/side_s8.svg" alt="">
       <img class="scene-art" src="art/scene_finish.svg" alt="">
       <div class="team-text"><b>Team text — scene 8</b>
         <ul>
@@ -278,6 +384,7 @@
       <h2 class="label label-draft">Limitations and ethics</h2>
     </div>
     <div class="wrap">
+      <img class="side-art" src="art/side_s9.svg" alt="">
       <img class="scene-art" src="art/scene_iceberg.svg" alt="">
       <div class="team-text"><b>Team text — scene 9</b>
         <ul>
@@ -297,6 +404,7 @@
       <h2 class="label label-draft">Data, method and sources</h2>
     </div>
     <div class="wrap">
+      <img class="side-art" src="art/side_s10.svg" alt="">
       <ul class="refs">
         <li>Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. &amp; Stafford, T. (2025). Sea Ice Index, Version 4 (G02135). National Snow and Ice Data Center. <a href="https://doi.org/10.7265/a98x-0f50">doi:10.7265/a98x-0f50</a>. Accessed 17 November 2026.</li>
         <li>GISTEMP Team (2026). GISS Surface Temperature Analysis (GISTEMP), version 4. NASA Goddard Institute for Space Studies. <a href="https://data.giss.nasa.gov/gistemp/">data.giss.nasa.gov/gistemp</a>. Accessed 17 November 2026.</li>
