@@ -224,8 +224,8 @@ body.notes-hidden .label-draft { outline: none; }
   .scene { padding: 24px 0 60px; }
   .wrap, .scene-head { margin: 0 14px 0 56px; }
   .scene-head { min-height: 96px; margin-bottom: 34px; }
-  .stop, .scene:nth-of-type(even) .stop { left: -32px; width: 50px; height: 50px; border-width: 4px; }
-  .stop img { width: 30px; height: 30px; }
+  .stop, .scene:nth-of-type(even) .stop { left: -30px; width: 46px; height: 46px; border-width: 4px; }
+  .stop img { width: 28px; height: 28px; }
   .stop::after { width: 24px; height: 24px; top: -9px; right: -11px; border-width: 2px; font-size: 11px; line-height: 20px; }
   .scene-head .label { max-width: calc(100% - 64px); margin: 0 auto; font-size: 1.2rem; }
   .road { stroke-width: 14; }
