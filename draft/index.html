@@ -1,134 +1,309 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en" data-theme="1">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[EKİP BAŞLIĞI] — taslak</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Shrinking Ice: is the Arctic losing its summer? (draft)</title>
+  <!-- theme 2 and 3 fonts (theme 1 uses local files from fonts/) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Archivo:wght@400;700&family=Zilla+Slab:wght@700&family=Karla:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="story">
 
-<!-- kesik çizgili kıvrımlı yol: sahneleri sağ-sol bağlar -->
-<svg class="path" viewBox="0 0 100 700" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M 30 25 C 30 60, 75 60, 75 110 S 25 160, 25 215 S 75 270, 75 330 S 25 380, 25 440 S 75 490, 75 550 S 30 610, 30 665"/>
-</svg>
+<!-- draft toolbar -->
+<div class="toolbar" role="group" aria-label="Draft tools">
+  <span>Theme</span>
+  <button type="button" data-theme-btn="1" aria-pressed="true">1</button>
+  <button type="button" data-theme-btn="2" aria-pressed="false">2</button>
+  <button type="button" data-theme-btn="3" aria-pressed="false">3</button>
+  <button type="button" id="hide-notes" aria-pressed="false">hide team notes</button>
+</div>
 
-<section class="scene" id="s1">
-  <div class="card">
-    <h2 class="band">[EKİP BAŞLIĞI — sahne 1: karakter]</h2>
-    <div class="bigs">
-      <div class="big">7,21<small>milyon km² — 1980'lerin Eylül eşiği</small></div>
+<main id="story">
+  <svg id="path" aria-hidden="true"></svg>
+
+  <!-- ===================================================== s0 poster -->
+  <section class="scene s0" id="s0">
+    <div class="poster">
+      <img class="poster-art" src="art/header_arctic.svg" alt="">
+      <div class="poster-text">
+        <h1>The Shrinking Ice: is the Arctic losing its summer?</h1>
+        <p class="team">Ada Güner Nohut · Canberk Doğruoğlu · Tümer Kaan Mutlu · Yağız Efe</p>
+      </div>
     </div>
-    <figure>
-      <img src="img/ice_circles.svg" alt="İki daire: 1980'ler Eylül eşiği ve 2016–2025 Eylül ortalaması">
-      <figcaption>Daire alanı Eylül buz alanıyla orantılı. Kaynak: NSIDC, milyon km².</figcaption>
-    </figure>
-    <p class="todo">[EKİP METNİ — sahne 1: karakter, Arktik yazı; kullanılacak sayılar: 7,21 milyon km² eşik, iki daire]</p>
-    <p class="question">[EKİP SORUSU — sahne 1 sonu; sahne 2 cevaplar: yaz ne kadar uzadı?]</p>
-  </div>
-</section>
-
-<section class="scene" id="s2">
-  <div class="card">
-    <h2 class="band">[EKİP BAŞLIĞI — sahne 2: yaz uzuyor]</h2>
-    <div class="bigs">
-      <div class="big">17<small>gün, 1980-1989 ortalaması</small></div>
-      <div class="big">94<small>gün, 2020-2025 ortalaması</small></div>
+    <div class="wrap">
+      <div class="stop" data-n="0"><img src="art/icon_flag.svg" alt=""></div>
+      <div class="questions">
+        <h2 class="label">Three research questions</h2>
+        <ol>
+          <li>How many days per year has Arctic sea ice been below the 1980s September average, and when did that start to climb?</li>
+          <li>Is a warm Northern Hemisphere spring associated with a lower September ice minimum later that year?</li>
+          <li>Has September ice declined faster per 10 ppm of CO<sub>2</sub> since 2000 than before?</li>
+        </ol>
+      </div>
+      <nav class="roadmap" aria-label="Road map">
+        <h2 class="label">Road map</h2>
+        <ol>
+          <li><a href="#s1"><b>1</b> Why 1979</a></li>
+          <li><a href="#s2"><b>2</b> The yardstick</a></li>
+          <li><a href="#s3"><b>3</b> Q1 · longer summer</a></li>
+          <li><a href="#s4"><b>4</b> Month by month</a></li>
+          <li><a href="#s5"><b>5</b> Q2 · spring</a></li>
+          <li><a href="#s6"><b>6</b> Q3 · CO<sub>2</sub></a></li>
+          <li><a href="#s7"><b>7</b> Your turn</a></li>
+          <li><a href="#s8"><b>8</b> Conclusion</a></li>
+          <li><a href="#s9"><b>9</b> Limits and ethics</a></li>
+          <li><a href="#s10"><b>10</b> Data and sources</a></li>
+        </ol>
+      </nav>
+      <div class="team-text"><b>Team text — scene 0</b><ul><li>one-line project promise</li><li>47 years of daily satellite data</li></ul></div>
+      <p class="bridge">[Team: question leading to scene 1 — why start in 1979]</p>
     </div>
-    <figure>
-      <img src="img/calendar_days.svg" alt="Eşik altı gün sayısı: iki takvim">
-      <figcaption>Her kare bir gün; boyalı kareler eşiğin altındaki günler (ortalama). Kaynak: NSIDC.</figcaption>
-    </figure>
-    <figure>
-      <img src="../visuals/fig_cycle_animation.gif" alt="Yıllık buz döngüsü animasyonu">
-      <figcaption>Yıllık buz döngüsü. Kaynak: NSIDC, milyon km².</figcaption>
-    </figure>
-    <figure>
-      <img src="../visuals/fig_daily_distribution.png" alt="Günlük buz alanı dağılımı">
-      <figcaption>Günlük buz alanı dağılımı. Kaynak: NSIDC, milyon km².</figcaption>
-    </figure>
-    <p class="todo">[EKİP METNİ — sahne 2: yaz uzuyor; kullanılacak sayılar: 17 → 94 gün]</p>
-    <p class="question">[EKİP SORUSU — sahne 2 sonu; sahne 3 cevaplar: kayıp tüm aylarda aynı mı?]</p>
-  </div>
-</section>
+  </section>
 
-<section class="scene" id="s3">
-  <div class="card">
-    <h2 class="band">[EKİP BAŞLIĞI — sahne 3: aylara göre kayıp]</h2>
-    <div class="bigs">
-      <div class="big">%36<small>Eylül</small></div>
-      <div class="big">%8<small>Mart</small></div>
+  <!-- ===================================================== s1 why 1979 -->
+  <section class="scene s1 band-sea" id="s1">
+    <div class="wrap">
+      <div class="stop" data-n="1"><img src="art/icon_thermometer.svg" alt=""></div>
+      <h2 class="label label-draft">Why the story starts in 1979</h2>
+      <div class="bignums">
+        <div><b>0.05</b><span>°C per decade, 1880–1978</span></div>
+        <div class="hot"><b>0.30</b><span>°C per decade, 1979–2025</span></div>
+        <div><b>81%</b><span>of CO<sub>2</sub> rise since 1959 came after 1979</span></div>
+      </div>
+      <figure class="wide">
+        <p class="fig-type">Trend over time</p>
+        <img src="img/fig_why_1979.png" alt="Two line charts on a shared time axis from 1880 to 2025, with 1979 to 2025 shaded. Top: Northern Hemisphere temperature anomaly, nearly flat until the 1970s and rising steeply after 1979; trend 0.05 °C per decade for 1880-1978 and 0.30 °C per decade for 1979-2025. Bottom: CO2 at Mauna Loa from 1959, rising faster and faster, with most of the rise inside the shaded window.">
+        <figcaption>Source: NASA GISTEMP v4; NOAA GML Mauna Loa. Unit: °C anomaly; ppm CO<sub>2</sub>.</figcaption>
+      </figure>
+      <div class="team-text"><b>Team text — scene 1</b><ul><li>daily satellite ice data begin late 1978</li><li>temperature and CO<sub>2</sub> reach further back</li><li>NH warmed six times faster after 1979</li></ul></div>
+      <p class="bridge">[Team: question leading to scene 2 — how do we measure the ice]</p>
     </div>
-    <figure>
-      <img src="../visuals/fig_monthly_loss.png" alt="Aylara göre buz kaybı">
-      <figcaption>Aylara göre buz kaybı, yüzde. Kaynak: NSIDC.</figcaption>
-    </figure>
-    <p class="todo">[EKİP METNİ — sahne 3: Eylül ve Mart farkı; kullanılacak sayılar: %36, %8]</p>
-    <p class="question">[EKİP SORUSU — sahne 3 sonu; sahne 4 cevaplar: bahar ısınması buzla bağlantılı mı?]</p>
-  </div>
-</section>
+  </section>
 
-<section class="scene" id="s4">
-  <div class="card">
-    <h2 class="band">[EKİP BAŞLIĞI — sahne 4: bahar sıcaklığı]</h2>
-    <div class="bigs">
-      <div class="big">%17<small>yıldan yıla buz değişiminin bahar sıcaklığıyla açıklanan payı (R²)</small></div>
+  <!-- ===================================================== s2 character -->
+  <section class="scene s2" id="s2">
+    <div class="wrap">
+      <div class="stop" data-n="2"><img src="art/icon_ice.svg" alt=""></div>
+      <h2 class="label label-draft">Our yardstick: September in the 1980s</h2>
+      <div class="bignums">
+        <div><b>7.21</b><span>million km², September average 1980–1989</span></div>
+        <div class="hot"><b>4.58</b><span>million km², September average 2016–2025</span></div>
+      </div>
+      <figure>
+        <p class="fig-type">Comparison</p>
+        <img src="img/ice_circles.svg" alt="Two circles with areas in proportion to September sea ice: a dashed outline for 7.21 million km² in 1980-1989 and a smaller white disc for 4.58 million km² in 2016-2025.">
+        <figcaption>Source: NSIDC Sea Ice Index v4. Unit: million km², area proportional.</figcaption>
+      </figure>
+      <div class="team-text"><b>Team text — scene 2</b><ul><li>yardstick = 1980s September mean, 7.21</li><li>sea ice extent definition</li></ul></div>
+      <p class="bridge">[Team: question leading to scene 3 — how many days sit below the yardstick]</p>
     </div>
-    <figure>
-      <img src="img/waffle_17.svg" alt="100 kareden 17'si dolu ızgara">
-      <figcaption>Her kare yüzde 1. Kaynak: NSIDC buz, bahar sıcaklık anomalisi.</figcaption>
-    </figure>
-    <p class="todo">[EKİP METNİ — sahne 4: bahar sıcaklığı ve buz; kullanılacak sayı: %17]</p>
-    <p class="question">[EKİP SORUSU — sahne 4 sonu; sahne 5 cevaplar: CO2 ile ilişki ne kadar?]</p>
-  </div>
-</section>
+  </section>
 
-<section class="scene" id="s5">
-  <div class="card">
-    <h2 class="band">[EKİP BAŞLIĞI — sahne 5: CO2]</h2>
-    <div class="bigs">
-      <div class="big">9<small>blok (≈ 90 ppm CO₂ artışı, 1979–2025)</small></div>
+  <!-- ===================================================== s3 Q1 -->
+  <section class="scene s3 band-recent" id="s3">
+    <div class="wrap">
+      <div class="stop" data-n="3"><img src="art/icon_calendar.svg" alt=""></div>
+      <h2 class="label label-draft">Q1 · the low-ice season grows</h2>
+      <div class="bignums">
+        <div><b>17</b><span>days a year below 7.21, 1980s</span></div>
+        <div class="hot"><b>94</b><span>days a year below 7.21, 2020–25</span></div>
+        <div><b>+21</b><span>days per decade (95% interval 18–25)</span></div>
+      </div>
+      <figure>
+        <p class="fig-type">Comparison</p>
+        <img src="img/calendar_days.svg" alt="Calendar-style grid of days below 7.21 million km²: 17 days in 1980-1989 against 94 days in 2020-2025.">
+        <figcaption>Source: NSIDC Sea Ice Index v4. Unit: days per year below 7.21 million km².</figcaption>
+      </figure>
+      <figure>
+        <p class="fig-type">Trend over time</p>
+        <img src="img/decades_steps.svg" alt="Steps by decade of average days per year below 7.21 million km²: 17 in the 1980s, 38 in the 1990s, 68 in the 2000s, 89 in the 2010s and 94 in 2020-2025.">
+        <figcaption>Source: NSIDC Sea Ice Index v4. Unit: days per year, decade mean.</figcaption>
+      </figure>
+      <figure class="wide">
+        <p class="fig-type">Advanced: animation</p>
+        <img src="img/fig_cycle_animation.gif" alt="Animation drawing the daily sea-ice curve of each year from 1979 to 2025, coloured from dark blue to light blue to orange. A dashed line marks the 1980s September average of 7.21 million km². Each new curve tends to dip lower and longer in late summer, and a counter of days below the line rises over the years.">
+        <figcaption>Source: NSIDC Sea Ice Index v4. Unit: million km², daily extent.</figcaption>
+      </figure>
+      <figure class="wide">
+        <p class="fig-type">Distribution</p>
+        <img src="img/fig_daily_distribution.png" alt="Histograms of daily sea-ice extent for 1980-1989 in light blue and 2016-2025 in orange, in days per year per 0.25 million km² band. Dashed lines at 6 and 15 million km² with shaded areas outside them. Below 6: 0 days a year in the 1980s, 71 in 2016-2025. Above 15: 92 days a year in the 1980s, 1 in 2016-2025. The orange histogram is shifted to the left overall.">
+        <figcaption>Source: NSIDC Sea Ice Index v4. Unit: days per year per 0.25 million km² band.</figcaption>
+      </figure>
+      <div class="bignums">
+        <div><b>108</b><span>days below the line in 2020</span></div>
+        <div><b>92 → 1</b><span>days a year above 15 million km²</span></div>
+        <div class="hot"><b>0 → 71</b><span>days a year below 6 million km²</span></div>
+      </div>
+      <div class="team-text"><b>Team text — scene 3</b><ul><li>1980 never below the line</li><li>days per decade 17, 38, 68, 89, 94</li><li>winter shifted too</li></ul></div>
+      <p class="bridge">[Team: question leading to scene 4 — which months lost the most]</p>
     </div>
-    <figure>
-      <img src="img/co2_blocks.svg" alt="CO2 artışını gösteren 9 eş blok">
-      <figcaption>Her blok ≈ 10 ppm. Kaynak: Mauna Loa CO₂, NSIDC.</figcaption>
-    </figure>
-    <figure>
-      <img src="../visuals/fig_relationships.png" alt="Değişkenler arası ilişkiler">
-      <figcaption>Değişkenler arası ilişkiler. Kaynak: NSIDC, NOAA.</figcaption>
-    </figure>
-    <figure>
-      <img src="../visuals/fig_why_1979.png" alt="Neden 1979">
-      <figcaption>Neden 1979'dan başlıyoruz. Kaynak: NSIDC.</figcaption>
-    </figure>
-    <p class="todo">[EKİP METNİ — sahne 5: CO2 ve Eylül buzu; kullanılacak sayılar: 9 blok, ≈ 90 ppm]</p>
-    <p class="question">[EKİP SORUSU — sahne 5 sonu; sahne 6 cevaplar: sonra ne olacak, sen çiz]</p>
-  </div>
-</section>
+  </section>
 
-<section class="scene" id="s6">
-  <div class="card">
-    <h2 class="band">[EKİP BAŞLIĞI — sahne 6: kapanış]</h2>
-    <p class="todo">[EKİP METNİ — sahne 6: kapanış; okuyucuyu kendi tahminini çizmeye davet et]</p>
-    <figure>
-      <iframe src="../visuals/fig_you_draw_it.html" title="Sen çiz"></iframe>
-      <figcaption>Kendi tahminini çiz.</figcaption>
-    </figure>
-    <p class="question">[EKİP SORUSU — sahne 6 sonu; sahne 7 cevaplar: bu sayılar nereden geliyor?]</p>
-  </div>
-</section>
+  <!-- ===================================================== s4 months -->
+  <section class="scene s4" id="s4">
+    <div class="wrap">
+      <div class="stop" data-n="4"><img src="art/icon_months.svg" alt=""></div>
+      <h2 class="label label-draft">Month by month</h2>
+      <div class="bignums">
+        <div class="hot"><b>−36%</b><span>September, 2.62 million km²</span></div>
+        <div><b>−8%</b><span>March, 1.34 million km²</span></div>
+      </div>
+      <figure>
+        <p class="fig-type">Comparison</p>
+        <img src="img/month_wheel.svg" alt="Wheel of twelve months showing percent loss of mean sea-ice extent between 1980-1989 and 2016-2025, largest from July to October, September at minus 36 percent.">
+        <figcaption>Source: NSIDC Sea Ice Index v4. Unit: % change in monthly mean extent.</figcaption>
+      </figure>
+      <figure class="wide">
+        <p class="fig-type">Distribution</p>
+        <img src="img/fig_monthly_loss.png" alt="Paired box plots of monthly mean sea-ice extent for each month, 1980-1989 in light blue and 2016-2025 in orange. Every orange box sits below its blue box. Percent changes are written above each pair: small losses around 8 percent in winter and spring, the largest losses from July to October, with September at minus 36 percent.">
+        <figcaption>Source: NSIDC Sea Ice Index v4. Unit: million km², monthly mean.</figcaption>
+      </figure>
+      <div class="team-text"><b>Team text — scene 4</b><ul><li>every month lost ice</li><li>July to October lost the most</li><li>from here we follow September</li></ul></div>
+      <p class="bridge">[Team: question leading to scene 5 — does a warm spring matter]</p>
+    </div>
+  </section>
 
-<section class="scene" id="s7">
-  <div class="card">
-    <h2 class="band">[EKİP BAŞLIĞI — sahne 7: veri, yöntem, sınırlılıklar, kaynaklar]</h2>
-    <p class="todo">[EKİP METNİ — veri: kaynaklar ve dönem]</p>
-    <p class="todo">[EKİP METNİ — yöntem]</p>
-    <p class="todo">[EKİP METNİ — sınırlılıklar]</p>
-    <p class="todo">[EKİP METNİ — kaynaklar]</p>
-  </div>
-</section>
+  <!-- ===================================================== s5 Q2 -->
+  <section class="scene s5 band-sea" id="s5">
+    <div class="wrap">
+      <div class="stop" data-n="5"><img src="art/icon_thermometer.svg" alt=""></div>
+      <h2 class="label label-draft">Q2 · spring warmth</h2>
+      <div class="bignums">
+        <div class="hot"><b>17%</b><span>of yearly swings explained</span></div>
+        <div><b>−0.41</b><span>correlation r, p = 0.005</span></div>
+      </div>
+      <figure>
+        <p class="fig-type">Relationship</p>
+        <img src="img/waffle_17.svg" alt="Waffle grid of 100 squares with 17 filled, showing that spring temperature explains 17 percent of year-to-year changes in September ice.">
+        <figcaption>Source: GISTEMP v4; NSIDC Sea Ice Index v4. Unit: % of variance (r²).</figcaption>
+      </figure>
+      <div class="team-text"><b>Team text — scene 5</b><ul><li>change from previous year removes shared trend</li><li>holds without 2007 and 2012</li></ul></div>
+      <p class="bridge">[Team: question leading to scene 6 — what sets the long slide]</p>
+    </div>
+  </section>
 
+  <!-- ===================================================== s6 Q3 -->
+  <section class="scene s6" id="s6">
+    <div class="wrap">
+      <div class="stop" data-n="6"><img src="art/icon_co2.svg" alt=""></div>
+      <h2 class="label label-draft">Q3 · carbon dioxide and ice</h2>
+      <div class="bignums">
+        <div class="hot"><b>0.3</b><span>million km² of September ice per 10 ppm</span></div>
+        <div><b>−0.27 / −0.29</b><span>before 2000 / after (difference p = 0.88)</span></div>
+        <div><b>0.67</b><span>million km² step down around 2000</span></div>
+      </div>
+      <figure class="wide">
+        <p class="fig-type">Comparison</p>
+        <div class="italies" role="img" aria-label="Nine equal outlines of Italy in a row. Each outline is 10 ppm CO2, about 0.28 million km² of September ice; Italy is about 0.30 million km².">
+          <img src="art/italy.svg" alt=""><img src="art/italy.svg" alt=""><img src="art/italy.svg" alt="">
+          <img src="art/italy.svg" alt=""><img src="art/italy.svg" alt=""><img src="art/italy.svg" alt="">
+          <img src="art/italy.svg" alt=""><img src="art/italy.svg" alt=""><img src="art/italy.svg" alt="">
+        </div>
+        <figcaption>Each = 10 ppm CO₂ ≈ 0.28 million km² of September ice. Italy ≈ 0.30 million km². Source: NOAA GML; NSIDC. Unit: million km².</figcaption>
+      </figure>
+      <figure class="wide">
+        <p class="fig-type">Relationship</p>
+        <img src="img/fig_relationships.png" alt="Two scatter plots side by side. Left: year-to-year change in spring temperature against year-to-year change in September ice, with a downward fitted line and its 95% band; r = -0.41, p = 0.005, r squared 17%; 2007 and 2012 labelled. Right: September ice against annual CO2, light blue points and line for 1979-1999 with slope -0.27 per 10 ppm, orange points and line for 2000-2025 with slope -0.29 per 10 ppm, 95% bands, and a marked drop of 0.67 million km² at 2000.">
+        <figcaption>Source: GISTEMP v4; NOAA GML; NSIDC. Unit: °C change; million km² per 10 ppm.</figcaption>
+      </figure>
+      <div class="team-text"><b>Team text — scene 6</b><ul><li>same slope with 1995 or 2005 as break</li><li>10 ppm takes under four years</li><li>ice and CO<sub>2</sub> move together; link causal (Notz &amp; Stroeve, 2016)</li></ul></div>
+      <p class="bridge">[Team: question leading to scene 7 — what would you have guessed]</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== s7 your turn -->
+  <section class="scene s7 band-recent" id="s7">
+    <div class="wrap">
+      <div class="stop" data-n="7"><img src="art/icon_pencil.svg" alt=""></div>
+      <h2 class="label label-draft">Your turn: draw it</h2>
+      <figure class="wide">
+        <p class="fig-type">Interactive</p>
+        <iframe id="you-draw-it" src="img/fig_you_draw_it.html" title="Interactive chart: draw your guess of September Arctic sea ice from 2000 to 2025, then reveal the real data" loading="lazy"></iframe>
+        <figcaption>Source: NSIDC Sea Ice Index v4. Unit: million km², September mean.</figcaption>
+      </figure>
+      <div class="bignums">
+        <div><b>6.1 → 4.7</b><span>million km², September, 1999 to 2025</span></div>
+      </div>
+      <div class="team-text"><b>Team text — scene 7</b><ul><li>more than a fifth gone</li><li>over 1.5 times the area of Türkiye</li></ul></div>
+      <p class="bridge">[Team: question leading to scene 8 — so what is the answer]</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== s8 conclusion -->
+  <section class="scene s8" id="s8">
+    <div class="wrap">
+      <div class="stop" data-n="8"><img src="art/icon_flag.svg" alt=""></div>
+      <h2 class="label label-draft">Conclusion</h2>
+      <div class="team-text"><b>Team text — scene 8</b>
+        <ul>
+          <li>Q1: about 94 days a year below the old September level, up from 17</li>
+          <li>Q2: warm spring only nudges a single year (r = −0.41, 17%)</li>
+          <li>Q3: steady 0.3 million km² per 10 ppm, not faster since 2000</li>
+          <li>10 ppm costs about an Italy of September ice</li>
+          <li>10 ppm in under four years</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== s9 limits -->
+  <section class="scene s9 band-sea" id="s9">
+    <div class="wrap">
+      <div class="stop" data-n="9"><img src="art/icon_book.svg" alt=""></div>
+      <h2 class="label label-draft">Limitations and ethics</h2>
+      <div class="team-text"><b>Team text — scene 9</b>
+        <ul>
+          <li>Area, not thickness: ice volume loss likely larger</li>
+          <li>Short record: 47 years; no satellite ice before 1979 (reconstructions: Walsh et al., 2019)</li>
+          <li>Filled days: before August 1987 every other day filled from neighbours</li>
+          <li>Open data, credited: NSIDC, NASA, NOAA; no personal data</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== s10 sources -->
+  <section class="scene s10" id="s10">
+    <div class="wrap">
+      <div class="stop" data-n="10"><img src="art/icon_book.svg" alt=""></div>
+      <h2 class="label label-draft">Data, method and sources</h2>
+      <ul class="refs">
+        <li>Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. &amp; Stafford, T. (2025). Sea Ice Index, Version 4 (G02135). National Snow and Ice Data Center. <a href="https://doi.org/10.7265/a98x-0f50">doi:10.7265/a98x-0f50</a>. Accessed 17 November 2026.</li>
+        <li>GISTEMP Team (2026). GISS Surface Temperature Analysis (GISTEMP), version 4. NASA Goddard Institute for Space Studies. <a href="https://data.giss.nasa.gov/gistemp/">data.giss.nasa.gov/gistemp</a>. Accessed 17 November 2026.</li>
+        <li>Lenssen, N., Schmidt, G. A., Hendrickson, M., Jacobs, P., Menne, M. &amp; Ruedy, R. (2024). A NASA GISTEMPv4 observational uncertainty ensemble. <em>Journal of Geophysical Research: Atmospheres</em>, 129(17), e2023JD040179. <a href="https://doi.org/10.1029/2023JD040179">doi:10.1029/2023JD040179</a>.</li>
+        <li>Lan, X. (NOAA/GML) and Keeling, R. (Scripps Institution of Oceanography). Mauna Loa monthly mean CO<sub>2</sub>. <a href="https://gml.noaa.gov/ccgg/trends/">gml.noaa.gov/ccgg/trends</a>. Accessed 17 November 2026.</li>
+        <li>Walsh, J. E., Chapman, W. L., Fetterer, F. &amp; Stewart, J. S. (2019). Gridded Monthly Sea Ice Extent and Concentration, 1850 Onward, Version 2 (G10010). National Snow and Ice Data Center. <a href="https://doi.org/10.7265/jj4s-tq79">doi:10.7265/jj4s-tq79</a>.</li>
+        <li>Notz, D. &amp; Stroeve, J. (2016). Observed Arctic sea-ice loss directly follows anthropogenic CO<sub>2</sub> emission. <em>Science</em>, 354(6313), 747–750. <a href="https://doi.org/10.1126/science.aag2345">doi:10.1126/science.aag2345</a>.</li>
+      </ul>
+      <p class="repo">Methods, scripts and result tables: <a href="https://github.com/BILGI-IE-421/ie421-2026-2027-1-termproject-make-no-mistake">project repository</a>.</p>
+      <img class="floes-div" src="art/divider_floes.svg" alt="">
+    </div>
+  </section>
 </main>
+
+<script src="js/path.js"></script>
+<script>
+  // Draft toolbar: theme switch and team-note visibility.
+  (function () {
+    var root = document.documentElement;
+    var themeBtns = document.querySelectorAll("[data-theme-btn]");
+    themeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.setAttribute("data-theme", b.dataset.themeBtn);
+        themeBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        window.dispatchEvent(new Event("resize")); // fonts change layout; redraw path
+      });
+    });
+    var hide = document.getElementById("hide-notes");
+    hide.addEventListener("click", function () {
+      var on = document.body.classList.toggle("notes-hidden");
+      hide.setAttribute("aria-pressed", String(on));
+      window.dispatchEvent(new Event("resize"));
+    });
+  })();
+</script>
 </body>
 </html>
