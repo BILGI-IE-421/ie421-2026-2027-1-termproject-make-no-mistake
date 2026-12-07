@@ -1,123 +1,254 @@
+/* ================================================================ fonts (all SIL OFL, files in fonts/) */
+/* Libre Franklin: all text and the figures. Climate Crisis: the title only (its YEAR axis thins
+   the letters the way the ice thinned). Alfa Slab One / Chivo: the display font of themes 2 and 3. */
 @font-face { font-family: "Libre Franklin"; src: url("fonts/LibreFranklin-Regular.ttf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url("fonts/LibreFranklin-Italic.ttf"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Libre Franklin"; src: url("fonts/LibreFranklin-Bold.ttf"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Libre Franklin"; src: url("fonts/LibreFranklin-Black.ttf"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Climate Crisis"; src: url("fonts/ClimateCrisis-YEAR-subset.ttf"); font-display: swap; }
+@font-face { font-family: "Alfa Slab One"; src: url("fonts/AlfaSlabOne-Regular.ttf"); font-display: swap; }
+@font-face { font-family: "Chivo"; src: url("fonts/Chivo-Black.ttf"); font-weight: 900; font-display: swap; }
 
+/* ================================================================ colours */
 :root {
-  --paper: #F3EFE6; --ink: #14324A; --ink-soft: #4F6578; --sea: #CFE3EC;
-  --early: #0072B2; --recent: #E69F00; --recent-ink: #A85C00; --villain: #C8553D;
-  --band-recent: #F7E3B5;
-  --head: "Libre Franklin", sans-serif;
+  /* data colours: the same in every theme and in the figures (colour-blind safe pair) */
+  --early: #0072B2; --recent: #E69F00; --recent-ink: #A85C00;
+  --card: #FFFFFF;            /* figure cards: the figures are drawn on this white */
+
+  /* theme 1: field guide (cool grey, teal sky, coral ribbons, tan road) */
+  --ground: #E4E8E9;          /* page and plain zones */
+  --zone-alt: #F4F4EF;        /* light zones */
+  --zone-ice: #D2E4EB;        /* pale ice zones */
+  --dark: #2F3A44;            /* dark panels, last zone */
+  --on-dark: #F4F4EF;
+  --ink: #22313F; --ink-soft: #55636F;
+  --sky: #1F7A74;             /* title band */
+  --ribbon: #D2504A; --ribbon-fold: #9E3530;
+  --road: #C8B48C; --road-line: #FFFFFF;
+  --note: #FFF1B8; --note-edge: #B8932A;
+  --shadow: rgba(34, 49, 63, .14);
+  --head: "Libre Franklin", sans-serif; --head-weight: 900;   /* ribbons and big numbers */
   --body: "Libre Franklin", sans-serif;
 }
-/* theme 2: mint and coral */
+/* theme 2: sea ice (white, navy, blue-grey road, slab display font) */
 html[data-theme="2"] {
-  --paper: #EEF6F1; --ink: #17332B; --ink-soft: #55706A; --sea: #CDE9DD;
-  --early: #1B7F6B; --recent: #F28B6B; --recent-ink: #B2432A; --villain: #D9534A;
-  --band-recent: #FBDDD2;
-  --head: "Archivo Narrow", sans-serif; --body: "Archivo", sans-serif;
+  --ground: #EDF2F4; --zone-alt: #FBFCFC; --zone-ice: #D9E8EF; --dark: #102A43; --on-dark: #F3F7F9;
+  --ink: #102A43; --ink-soft: #4A6276; --sky: #102A43;
+  --ribbon: #0E6170; --ribbon-fold: #083E48; --road: #A9BFCB; --road-line: #FFFFFF;
+  --head: "Alfa Slab One", serif; --head-weight: 400;
 }
-/* theme 3: ice and teal */
+/* theme 3: polar night (lavender grey, indigo sky, green ribbons) */
 html[data-theme="3"] {
-  --paper: #F4F8FA; --ink: #0F3B46; --ink-soft: #55747C; --sea: #D3EBEE;
-  --early: #00798C; --recent: #EDAE49; --recent-ink: #8A5A00; --villain: #C8553D;
-  --band-recent: #F8E8C6;
-  --head: "Zilla Slab", serif; --body: "Karla", sans-serif;
+  --ground: #E7E5EE; --zone-alt: #F6F5F9; --zone-ice: #DCE9E3; --dark: #2B2D42; --on-dark: #F6F5F9;
+  --ink: #2B2D42; --ink-soft: #5E6078; --sky: #2B2D42;
+  --ribbon: #2F8571; --ribbon-fold: #1D5A4C; --road: #B9B4CC; --road-line: #FFFFFF;
+  --head: "Chivo", sans-serif; --head-weight: 900;
 }
 
+/* ================================================================ base */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 var(--body); overflow-x: hidden; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.55 var(--body); overflow-x: hidden; }
 img, iframe { max-width: 100%; }
 a { color: var(--early); }
+h1, h2 { margin: 0; }
 
-/* ---- layout ---- */
+/* ================================================================ layout
+   One column for everything (text, numbers, figures). --gut is the side margin; on wide screens
+   the road runs down the middle of it. */
 #story { position: relative; }
-#path { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-.path-line { fill: none; stroke: var(--ink-soft); stroke-width: 3; stroke-dasharray: 3 12; stroke-linecap: round; }
-.scene { position: relative; padding: 56px 0; }
-.scene.band-sea { background: var(--sea); }
-.scene.band-recent { background: var(--band-recent); }
-.scene.s0 { padding-top: 0; }
-.wrap { position: relative; z-index: 2; max-width: 980px; margin: 0 auto; padding: 0 20px; }
+#path { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1; }
+.road { fill: none; stroke: var(--road); stroke-width: 34; stroke-linecap: round; stroke-linejoin: round; }
+.road-line { fill: none; stroke: var(--road-line); stroke-width: 3; stroke-dasharray: 14 14; }
 
-/* ---- stop marker ---- */
-.stop { position: relative; width: 84px; height: 84px; border-radius: 50%; background: var(--paper); border: 4px solid var(--ink); display: grid; place-items: center; margin: 0 0 20px; }
-.stop::after { content: attr(data-n); position: absolute; top: -10px; right: -10px; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 16px; background: var(--ink); color: var(--paper); font: 700 18px/32px var(--head); text-align: center; }
-.stop img { width: 48px; height: 48px; }
-.s0 .stop { margin-top: 30px; }
+.scene { --gut: max(170px, (100% - 1000px) / 2); position: relative; padding: 36px 0 80px; background: var(--ground); }
+.s0 { padding-top: 0; }
+.s0 .scene-head { margin-top: 36px; }
+.wrap { position: relative; z-index: 2; margin: 0 var(--gut); }
 
-/* ---- type ---- */
-h1, h2, .bignums b, .fig-type { font-family: var(--head); }
-h1 { font-size: clamp(2.6rem, 8vw, 5.4rem); line-height: .95; text-transform: uppercase; margin: 0 0 12px; letter-spacing: .5px; }
-h2.label { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1; text-transform: uppercase; margin: 0 0 24px; }
-.label-draft { outline: 2px dashed var(--villain); outline-offset: 4px; }
-.team { color: var(--ink-soft); font-weight: 700; margin: 0; }
+/* zones: full-width colour bands with a ragged ice edge on top */
+.zone-alt { background: var(--zone-alt); }
+.zone-ice { background: var(--zone-ice); }
+.zone-dark { background: var(--dark); color: var(--on-dark); }
+.scene + .scene::before, .poster::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -15px; height: 16px; background: inherit;
+  clip-path: polygon(0 100%, 0 55%, 2% 30%, 4.5% 62%, 7% 22%, 10% 50%, 12% 36%, 15% 70%, 18% 26%, 21% 56%,
+    24% 16%, 27% 50%, 30% 40%, 33% 66%, 36% 22%, 39% 46%, 42% 30%, 45% 60%, 48% 12%, 51% 46%, 54% 36%,
+    57% 70%, 60% 26%, 63% 50%, 66% 16%, 69% 56%, 72% 36%, 75% 66%, 78% 22%, 81% 50%, 84% 30%, 87% 60%,
+    90% 16%, 93% 46%, 96% 30%, 98% 56%, 100% 36%, 100% 100%);
+}
 
-/* ---- poster ---- */
-.poster { position: relative; background: #F3EFE6; color: #14324A; overflow: hidden; }
-.poster-art { display: block; width: 100%; height: auto; min-height: 260px; object-fit: cover; margin-top: -14vw; }
-.poster { display: flex; flex-direction: column; }
-.poster-text { order: -1; position: relative; z-index: 2; padding: 24px 20px 0; }
-.poster .team { color: #4F6578; }
-@media (min-width: 761px) { .poster-text { max-width: 60%; margin-left: 5%; padding-left: 0; } }
-.questions, .roadmap { background: var(--paper); border: 3px solid var(--ink); border-radius: 6px; padding: 16px 20px; margin: 0 0 24px; }
-.questions ol, .roadmap ol { margin: 0; padding-left: 1.3em; }
-.questions li { margin-bottom: 8px; }
-.roadmap ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px 16px; }
-.roadmap a { color: var(--ink); text-decoration: none; display: block; padding: 6px 8px; border-left: 8px solid var(--early); background: var(--sea); }
-.roadmap li:nth-child(even) a { border-left-color: var(--recent); }
-.roadmap b { font-family: var(--head); font-size: 1.3em; margin-right: 6px; }
+/* ================================================================ title poster */
+.poster { position: relative; background: var(--sky); color: #FFFFFF; }
+.poster-text { position: relative; z-index: 2; padding: 56px var(--gut) 0; }
+/* Climate Crisis has a YEAR axis: its letters lose pieces from the 1979 shape to the 2025 shape.
+   The title starts as 1979 and thins to 2025 once, after the page opens. */
+h1 {
+  font: 400 clamp(2rem, 4.4vw, 4rem)/1.08 "Climate Crisis", var(--head);
+  font-variation-settings: "YEAR" 2025;
+  animation: melt 4s ease-in-out .6s backwards;
+  text-transform: uppercase; max-width: 15em;
+}
+@keyframes melt { from { font-variation-settings: "YEAR" 1979; } }
+@media (prefers-reduced-motion: reduce) { h1 { animation: none; } }
+.team { margin: 18px 0 0; font-weight: 700; color: #DCEFEC; }
+.poster-art { display: block; width: 100%; height: auto; margin-top: -12vw; }
+.poster::after { top: auto; bottom: -1px; background: var(--ground); }
 
-/* ---- big numbers ---- */
-.bignums { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 0 0 32px; }
-.bignums > div { flex: 1 1 200px; min-width: 0; border-top: 8px solid var(--early); padding-top: 6px; }
-.bignums > div.hot { border-top-color: var(--recent); }
-.bignums b { display: block; font-size: clamp(3.4rem, 13vw, 6.5rem); line-height: .9; color: var(--early); overflow-wrap: anywhere; }
+/* ================================================================ scene heading: stop + ribbon */
+.scene-head { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center;
+  min-height: 150px; margin: 0 var(--gut) 28px; }
+
+/* stop marker: a round sign on the road, in the middle of the side margin */
+.stop { position: absolute; top: 50%; left: calc(var(--gut) / -2); transform: translate(-50%, -50%);
+  width: 108px; height: 108px; border-radius: 50%; background: var(--card); border: 7px solid var(--ink);
+  display: grid; place-items: center; }
+.scene:nth-of-type(even) .stop { left: auto; right: calc(var(--gut) / -2); transform: translate(50%, -50%); }
+.stop img { width: 64px; height: 64px; }
+.stop::after { content: attr(data-n); position: absolute; top: -8px; right: -8px; width: 38px; height: 38px;
+  border-radius: 50%; background: var(--ribbon); color: #FFFFFF; border: 3px solid var(--card);
+  font: 900 17px/32px var(--body); text-align: center; }
+
+/* ribbon banner: the band, plus two darker tails behind it (cut with clip-path) */
+.scene-head .label { position: relative; max-width: calc(100% - 80px); padding: .5em 1.1em .45em;
+  background: var(--ribbon); color: #FFFFFF; text-align: center; text-transform: uppercase;
+  font: var(--head-weight) clamp(1.35rem, 2.6vw, 2.15rem)/1.1 var(--head); letter-spacing: .02em; }
+.scene-head .label::before, .scene-head .label::after {
+  content: ""; position: absolute; z-index: -1; top: .45em; bottom: -.45em; width: 1.9em; background: var(--ribbon-fold); }
+.scene-head .label::before { left: -1.45em; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, .55em 50%); }
+.scene-head .label::after { right: -1.45em; clip-path: polygon(0 0, 100% 0, calc(100% - .55em) 50%, 100% 100%, 0 100%); }
+.label-draft { outline: 3px dashed var(--note-edge); outline-offset: 10px; }
+
+/* ================================================================ s0: questions and road map */
+.questions { list-style: none; counter-reset: q; display: grid; grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 44px; padding: 0; background: var(--dark); color: var(--on-dark); box-shadow: 10px 10px 0 var(--shadow); }
+.questions li { position: relative; padding: 26px 26px 30px; }
+.questions li + li { border-left: 2px dashed #56636E; }
+.questions li::before { counter-increment: q; content: counter(q); display: block; margin-bottom: 10px;
+  font: var(--head-weight) 3.6rem/1 var(--head); color: var(--on-dark); }
+.questions img { position: absolute; top: 24px; right: 22px; width: 58px; height: 58px; }
+
+.roadmap { margin: 0 0 44px; padding: 22px 26px 26px; background: var(--card); box-shadow: 10px 10px 0 var(--shadow); }
+.roadmap .label { margin: 0 0 16px; font: 700 .85rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+.roadmap ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px 0; }
+.roadmap li { position: relative; }
+.roadmap li::before { content: ""; position: absolute; z-index: 0; left: 18px; right: 0; top: 13px; height: 12px; background: var(--road); }
+.roadmap li:nth-child(5n)::before, .roadmap li:last-child::before { right: auto; width: 0; }
+.roadmap a { position: relative; display: block; padding-right: 10px; color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 700; line-height: 1.25; }
+.roadmap b { display: block; width: 38px; height: 38px; margin-bottom: 8px; border-radius: 50%; background: var(--ink);
+  color: #FFFFFF; border: 3px solid var(--card); font: 900 16px/32px var(--body); text-align: center; }
+.roadmap a:hover b { background: var(--ribbon); }
+
+/* ================================================================ big numbers */
+.bignums { display: flex; flex-wrap: wrap; gap: 28px 56px; margin: 0 0 52px; }
+.bignums > div { flex: 1 1 220px; min-width: 0; }
+.bignums b { display: block; font: var(--head-weight) clamp(3rem, 6.6vw, 5.6rem)/.95 var(--head);
+  color: var(--early); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.bignums b::after { content: ""; display: block; width: 64px; height: 9px; margin: 14px 0 10px; background: var(--early); }
 .bignums .hot b { color: var(--recent-ink); }
-.bignums .long b { font-size: clamp(2.4rem, 8vw, 4rem); }
-.bignums span { display: block; color: var(--ink-soft); font-weight: 700; }
+.bignums .hot b::after { background: var(--recent); }
+.bignums .long b { font-size: clamp(2.3rem, 4.6vw, 3.9rem); }
+.bignums span { display: block; max-width: 24ch; font-weight: 700; color: var(--ink-soft); line-height: 1.35; }
+.bignums.stack { flex-direction: column; gap: 36px; margin: 0; }
+.bignums.stack > div { flex: none; }
 
-/* ---- figures ---- */
-figure { margin: 0 0 40px; }
-figure img, figure iframe { display: block; margin: 0 auto; background: var(--paper); }
-figure img { width: 100%; height: auto; }
-figure.wide { max-width: 1160px; margin-left: 50%; transform: translateX(-50%); width: calc(100vw - 40px); }
-@media (max-width: 1000px) { figure.wide { margin-left: 0; transform: none; width: auto; } }
-figure.wide:has(.italies) { width: 100%; max-width: 100%; margin-left: 0; transform: none; }
-figure:not(.wide) { max-width: 640px; margin-left: auto; margin-right: auto; }
-.fig-type { display: inline-block; margin: 0 0 8px; padding: 2px 10px; background: var(--ink); color: var(--paper); text-transform: uppercase; letter-spacing: 1px; font-size: 1rem; }
-figcaption { color: var(--ink-soft); font-size: .9rem; margin-top: 8px; }
-figure iframe { width: 100%; height: 560px; border: 3px solid var(--ink); }
-.italies { display: flex; flex-wrap: nowrap; gap: 8px; }
-.italies img { flex: 1 1 0; min-width: 0; width: auto; height: 120px; object-fit: contain; margin: 0; background: none; }
+/* two things side by side */
+.duo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 48px; align-items: center; margin: 0 0 56px; }
+.duo.even { grid-template-columns: 1fr 1fr; align-items: stretch; }
+.duo > figure { margin: 0; }
 
-/* ---- team placeholders ---- */
-.team-text { border: 3px dashed var(--villain); background: var(--paper); padding: 10px 16px; margin: 0 0 20px; }
+/* ================================================================ figures: white cards with a tab */
+figure { position: relative; margin: 0 0 60px; padding: 34px 26px 16px; background: var(--card); color: var(--ink);
+  box-shadow: 10px 10px 0 var(--shadow); }
+figure img { display: block; width: 100%; height: auto; margin: 0 auto; }
+figure img.natural { width: auto; }            /* the animation is drawn small; do not blow it up */
+.duo figure img { max-height: 440px; width: auto; max-width: 100%; }
+.fig-type { position: absolute; top: 0; left: 22px; transform: translateY(-50%); margin: 0; padding: 6px 14px 5px;
+  background: var(--dark); color: var(--on-dark); font: 700 .78rem/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+figcaption { margin-top: 14px; padding-top: 10px; border-top: 2px solid var(--ground); color: var(--ink-soft); font-size: .85rem; }
+figure iframe { display: block; width: 100%; height: 560px; border: 0; }
+.italies { display: flex; gap: 10px; }
+.italies img { flex: 1 1 0; min-width: 0; height: 120px; object-fit: contain; }
+
+.scene-art { display: block; width: 100%; max-width: 860px; margin: 0 auto 44px; }
+
+/* ================================================================ team placeholders (drafts) */
+/* sticky note with a strip of tape */
+.team-text { position: relative; max-width: 620px; margin: 8px 0 30px; padding: 24px 24px 16px;
+  background: var(--note); color: #3D3420; border: 2px dashed var(--note-edge); font-size: .95rem; transform: rotate(-.7deg); }
+.scene:nth-of-type(even) .team-text { margin-left: auto; transform: rotate(.6deg); }
+.team-text::before { content: ""; position: absolute; top: -13px; left: 50%; width: 120px; height: 26px; margin-left: -60px;
+  background: rgba(255, 255, 255, .7); transform: rotate(-2deg); }
+.team-text b { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
 .team-text ul { margin: 6px 0 0; padding-left: 1.2em; }
-.bridge { margin: 24px 0 0; padding: 8px 12px; border-left: 8px solid var(--villain); color: var(--villain); font-weight: 700; }
-.refs { padding-left: 1.2em; }
-.refs li { margin-bottom: 10px; overflow-wrap: anywhere; }
-.floes-div { display: block; width: 100%; height: auto; margin-top: 30px; }
+/* bridge: a road sign pointing to the side where the road goes on */
+.bridge { width: fit-content; max-width: 100%; margin: 28px 0 0 auto; padding: 12px 54px 12px 20px;
+  background: var(--dark); color: var(--on-dark); font-weight: 700; font-size: .95rem;
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%); }
+.scene:nth-of-type(even) .bridge { margin: 28px auto 0 0; padding: 12px 20px 12px 54px;
+  clip-path: polygon(28px 0, 100% 0, 100% 100%, 28px 100%, 0 50%); }
 
-/* hide team notes */
+/* "hide team notes": the clean poster */
 body.notes-hidden .team-text, body.notes-hidden .bridge { display: none; }
 body.notes-hidden .label-draft { outline: none; }
 
-/* ---- toolbar ---- */
-.toolbar { position: fixed; right: 10px; bottom: 10px; z-index: 10; display: flex; align-items: center; gap: 6px; background: var(--paper); border: 2px solid var(--ink); padding: 6px 8px; font-size: .85rem; max-width: calc(100vw - 20px); flex-wrap: wrap; }
-.toolbar button { font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); padding: 2px 8px; cursor: pointer; }
-.toolbar button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+/* ================================================================ sources (dark zone) */
+.refs { margin: 0; padding-left: 1.2em; font-size: .95rem; }
+.refs li { margin-bottom: 12px; overflow-wrap: anywhere; }
+.zone-dark a { color: #9DD3EE; }
+.repo { font-weight: 700; }
+.floes-div { display: block; width: 100%; height: auto; margin-top: 40px; }
 
-/* ---- small screens ---- */
+/* ================================================================ toolbar */
+.toolbar { position: fixed; right: 12px; bottom: 12px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  max-width: calc(100vw - 24px); padding: 7px 9px; background: var(--dark); color: var(--on-dark); font: 700 .8rem/1 var(--body); }
+.toolbar button { font: inherit; color: var(--on-dark); background: transparent; border: 2px solid var(--on-dark); padding: 5px 9px; cursor: pointer; }
+.toolbar button[aria-pressed="true"] { background: var(--on-dark); color: var(--dark); }
+
+/* ================================================================ narrower screens: one lane on the left */
+@media (max-width: 1199px) {
+  .scene { --gut: 0px; }
+  .wrap, .scene-head { margin: 0 32px 0 112px; }
+  .scene-head { justify-content: flex-start; min-height: 120px; margin-bottom: 24px; }
+  .stop, .scene:nth-of-type(even) .stop { left: -56px; right: auto; transform: translate(-50%, -50%); width: 84px; height: 84px; border-width: 6px; }
+  .stop img { width: 48px; height: 48px; }
+  .scene-head .label { margin-left: 40px; }
+  .poster-text { padding: 44px 32px 0 112px; }
+  .road { stroke-width: 26; }
+  .scene:nth-of-type(even) .team-text { margin-left: 0; }
+  .bridge, .scene:nth-of-type(even) .bridge { margin: 28px auto 0 0; padding: 12px 20px 12px 54px;
+    clip-path: polygon(28px 0, 100% 0, 100% 100%, 28px 100%, 0 50%); }
+}
 @media (max-width: 760px) {
-  body { font-size: 17px; }
-  .scene { padding: 36px 0; }
-  .stop { width: 64px; height: 64px; }
-  .stop img { width: 36px; height: 36px; }
+  body { font-size: 16.5px; }
+  .scene { padding: 24px 0 60px; }
+  .wrap, .scene-head { margin: 0 14px 0 56px; }
+  .scene-head { min-height: 96px; margin-bottom: 34px; }
+  .stop, .scene:nth-of-type(even) .stop { left: -32px; width: 50px; height: 50px; border-width: 4px; }
+  .stop img { width: 30px; height: 30px; }
+  .stop::after { width: 24px; height: 24px; top: -9px; right: -11px; border-width: 2px; font-size: 11px; line-height: 20px; }
+  .scene-head .label { max-width: calc(100% - 64px); margin: 0 auto; font-size: 1.2rem; }
+  .road { stroke-width: 14; }
+  .road-line { stroke-width: 2; stroke-dasharray: 8 8; }
+  .poster-text { padding: 28px 16px 0; }
+  .poster-art { margin-top: 8px; }
+  h1 { font-size: 1.7rem; }
+  .questions { grid-template-columns: 1fr; }
+  .questions li + li { border-left: 0; border-top: 2px dashed #56636E; }
+  .roadmap ol { grid-template-columns: 1fr; gap: 0; }
+  .roadmap li { padding-bottom: 12px; }
+  .roadmap li::before, .roadmap li:nth-child(5n)::before { left: 16px; top: 19px; bottom: 0; width: 8px; height: auto; right: auto; }
+  .roadmap li:last-child::before { display: none; }
+  .roadmap a { min-height: 38px; padding: 9px 0 0 52px; }
+  .roadmap b { position: absolute; left: 0; top: 0; margin: 0; }
+  .bignums { gap: 26px; }
+  .bignums b { font-size: 3rem; }
+  .duo, .duo.even { grid-template-columns: 1fr; gap: 44px; }
+  figure { padding: 30px 12px 12px; box-shadow: 6px 6px 0 var(--shadow); }
   figure iframe { height: 460px; }
   .italies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .italies img { height: 90px; width: 100%; }
-  h1 { font-size: 2.2rem; }
-  .poster-art { min-height: 300px; margin-top: -70px; }
-  .toolbar { position: static; max-width: none; justify-content: center; border-width: 0 0 2px; padding: 6px; }
+  .italies img { height: 80px; width: 100%; }
+  .team-text { transform: none; }
+  .scene:nth-of-type(even) .team-text { transform: none; }
+  .toolbar { position: static; max-width: none; justify-content: center; }
 }
