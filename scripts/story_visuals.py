@@ -15,8 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib import font_manager
-from matplotlib.colors import to_rgb
-from matplotlib.patches import Circle, Rectangle, Wedge
+from matplotlib.patches import Circle, Rectangle
 
 ROOT = Path(__file__).resolve().parent.parent
 PROC = ROOT / "data" / "processed"
@@ -32,15 +31,6 @@ EARLY, RECENT, RECENT_INK = "#0072B2", "#E69F00", "#A85C00"
 # (RECENT_INK, 5.0:1 on white). Empty squares are white with a grey edge (EMPTY_EDGE, 3.6:1 on white).
 EMPTY_EDGE = "#7D8891"
 EDGE_LW = 1.0  # points
-
-
-def contrast(a, b):
-    """WCAG contrast ratio of two colours (1 to 21)."""
-    def lum(c):
-        lin = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in to_rgb(c)]
-        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
-    la, lb = lum(a), lum(b)
-    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
 
 
 def edge_of(fill):
@@ -155,45 +145,13 @@ ax.set_aspect("equal")
 ax.axis("off")
 save(fig, "decades_steps.svg")
 
-# 4) month wheel: colour depth = % change of the monthly mean, 1980-1989 -> 2016-2025 (same as figure_monthly_loss)
+# 4) % change of each monthly mean, 1980-1989 -> 2016-2025 (the numbers of figure_monthly_loss, for numbers.json)
 monthly = monthly[monthly["n_days"] >= 10]  # Dec 1987 / Jan 1988 rest on a few days only
 mean80 = monthly[monthly["year"].between(1980, 1989)].groupby("month")["ice_extent"].mean()
 mean20 = monthly[monthly["year"].between(2016, 2025)].groupby("month")["ice_extent"].mean()
 change = (mean20 / mean80 - 1) * 100
 names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 numbers["month_change_percent"] = {n: round(float(change[i + 1]), 1) for i, n in enumerate(names)}
-lo, hi = to_rgb(CARD), to_rgb(RECENT_INK)
-worst = float(change.min())
-
-
-def shade_of(t):
-    """Colour depth for t = loss / largest loss (0 to 1): from pale to dark orange."""
-    return tuple(lo[c] + (hi[c] - lo[c]) * (0.12 + 0.88 * t) for c in range(3))
-
-
-fig, ax = plt.subplots(figsize=(5.2, 5.9))
-for i, name in enumerate(names):
-    a0 = 90 - i * 30          # January starts at 12 o'clock, months run clockwise
-    t = min(float(change[i + 1]) / worst, 1.0)
-    shade = shade_of(t)
-    # every slice has a dark-orange edge, so even the palest one stands out from the white card
-    ax.add_patch(Wedge((0, 0), 1.0, a0 - 30, a0, width=0.62, facecolor=shade, edgecolor=RECENT_INK, lw=1.2))
-    mid = math.radians(a0 - 15)
-    label = INK if contrast(INK, shade) >= contrast(CARD, shade) else CARD   # the label colour that reads best
-    ax.text(0.69 * math.cos(mid), 0.69 * math.sin(mid), f"{round(float(change[i + 1])):d}%".replace("-", "−"),
-            ha="center", va="center", fontsize=11, weight="bold", color=label)
-    ax.text(1.12 * math.cos(mid), 1.12 * math.sin(mid), name, ha="center", va="center", fontsize=11, color=INK)
-# the centre stays empty (the title is on the page card). Legend for the colour depth, under the wheel:
-# five sample shades from a small to the largest loss, labelled at both ends
-for k, t in enumerate((0.2, 0.4, 0.6, 0.8, 1.0)):
-    ax.add_patch(Rectangle((-0.4 + k * 0.16, -1.5), 0.16, 0.1, facecolor=shade_of(t), edgecolor=RECENT_INK, lw=1))
-ax.text(-0.46, -1.45, "smaller loss", ha="right", va="center", fontsize=10, color=INK_SOFT)
-ax.text(0.46, -1.45, "larger loss", ha="left", va="center", fontsize=10, color=INK_SOFT)
-ax.set_xlim(-1.3, 1.3)
-ax.set_ylim(-1.62, 1.3)
-ax.set_aspect("equal")
-ax.axis("off")
-save(fig, "month_wheel.svg")
 
 # 5) waffle: r_squared of the year-to-year change, as a share of 100
 r2_val = float(q2.loc["year_to_year_change", "r_squared"])
