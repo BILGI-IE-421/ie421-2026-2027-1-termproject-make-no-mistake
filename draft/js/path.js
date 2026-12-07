@@ -25,12 +25,14 @@
     for (var i = 1; i < pts.length; i++) {
       var a = pts[i - 1], b = pts[i];
       if (narrow) {
-        d += " L" + b.x + " " + b.y;               // straight vertical line on phones
+        // phones: run down the left edge, clear of the text, then step into the marker
+        d += " L9 " + a.y + " L9 " + b.y + " L" + b.x + " " + b.y;
       } else {
         var dy = (b.y - a.y) / 2;                   // control points pull the curve sideways
-        var sway = (i % 2 ? 1 : -1) * Math.min(box.width * 0.18, 260);
-        d += " C" + (a.x + sway) + " " + (a.y + dy) + " " +
-                    (b.x - sway) + " " + (b.y - dy) + " " + b.x + " " + b.y;
+        // bow into the left margin so the dashes stay out of the text column
+        var bow = Math.max(20, Math.min(i % 2 ? 220 : 120, (Math.min(a.x, b.x) - 24) / 0.75));
+        d += " C" + (a.x - bow) + " " + (a.y + dy) + " " +
+                    (b.x - bow) + " " + (b.y - dy) + " " + b.x + " " + b.y;
       }
     }
     var p = document.createElementNS(NS, "path");
