@@ -12,7 +12,7 @@ Writes to visuals/ (one file per figure type the course asks for):
                                 6 and 15 million km2 cut-offs
     fig_monthly_loss.png        comparison across categories: each month, 1980s vs 2016-2025
     fig_relationships.png       relationship: question 2 (spring temperature) and question 3 (CO2)
-    fig_you_draw_it.html        interactive (plotly): the reader draws September ice after 1999, then reveals the real line
+    fig_you_draw_it.html        interactive (plotly): the reader guesses September ice for every second year after 1999, then reveals the real line
     fig_cycle_animation.gif     advanced (animation): the yearly cycle drawn year by year
 
 Rules we follow for every static figure: a title that states the finding, labels with
@@ -270,11 +270,15 @@ def figure_relationships():
 
 # ---------------------------------------------------------------- interactive: you draw it
 def figure_you_draw_it():
-    """Interactive (plotly): the reader draws September ice after 1999, then reveals the real line.
+    """Interactive (plotly): the reader guesses September ice for every second year after 1999,
+    then reveals the real line.
 
-    The drag mode is plotly's "draw an open path", so dragging the mouse or a finger on the chart
-    draws a line (only the latest line is kept); one button shows the real 2000-2025 values and the
-    reader's score, the other clears the drawing and hides them again.
+    The x axis is marked every 2 years. In the shaded area there is a dotted guide line for each
+    guess year (2001, 2003, ..., 2025). Clicking or tapping near a guide line puts the guess for
+    that year at that height (years can be skipped); the guesses are joined to the one before (starting from the real
+    1999 value) with a line and a light shade under it. Clicking again moves a guess. One button
+    shows the real 2000-2025 values, the gap at each guess year and the reader's accuracy; the other
+    clears the guesses and hides them again.
     """
     yearly = pd.read_csv(PROCESSED / "yearly.csv")
     years = yearly["year"].to_numpy()
@@ -283,7 +287,14 @@ def figure_you_draw_it():
     truth = years >= 1999                              # starts at 1999 so the two lines join
     low_year = int(years[np.argmin(ice)])
     v1999, v2025, v_low = ice[years == 1999][0], ice[years == 2025][0], ice.min()
+    guess_years = list(range(2001, 2026, 2))           # 13 guesses, every second year
+    truth_at = dict(zip(years.tolist(), ice.tolist()))
+    y_top = 8.3
     hover = "%{x}: %{y:.2f} million km²<extra></extra>"
+
+    def rgba(hex_colour, alpha):
+        h = hex_colour.lstrip("#")
+        return "rgba(%d,%d,%d,%s)" % (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
 
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=years[known], y=ice[known], mode="lines+markers", name="1979–1999",
@@ -291,27 +302,38 @@ def figure_you_draw_it():
     fig.add_trace(go.Scatter(x=years[truth], y=ice[truth], mode="lines+markers", name="What happened",
                              line=dict(color=EMBER, width=3), marker=dict(size=6), hovertemplate=hover,
                              visible=False))
+    # the reader's guesses: filled in by the script below, starting from the real 1999 value
+    fig.add_trace(go.Scatter(x=[1999], y=[v1999], mode="lines+markers", name="Your guess",
+                             line=dict(color=TEXT, width=3, dash="dot"), marker=dict(size=9, color=TEXT),
+                             fill="tozeroy", fillcolor=rgba(TEXT, 0.10),
+                             hovertemplate="Your guess for %{x}: %{y:.2f} million km²<extra></extra>"))
+    # the gap between each guess and the real value, shown with the real line
+    fig.add_trace(go.Scatter(x=[], y=[], mode="lines", name="Gap", hoverinfo="skip",
+                             line=dict(color=DIM, width=1.5, dash="dash"), visible=False))
 
     zone = dict(type="rect", xref="x", yref="paper", x0=1999.5, x1=2025.5, y0=0, y1=1,
                 fillcolor="rgba(142,202,230,0.07)", line=dict(width=0), layer="below")
+    guides = [dict(type="line", xref="x", yref="y", x0=y, x1=y, y0=0, y1=y_top, layer="below",
+                   line=dict(color=DIM, width=1, dash="dot")) for y in guess_years]
 
     def label(x, y, text, colour, ax=0, ay=-34):
         return dict(x=x, y=y, text=text, showarrow=True, arrowcolor=colour, arrowhead=0, ax=ax, ay=ay,
                     font=dict(color=colour, size=13))
 
     # the source sits a fixed number of pixels under the plot, in short lines so it fits on phones
-    source = dict(xref="paper", yref="paper", x=0, y=0, xanchor="left", yanchor="top", yshift=-52,
+    source = dict(xref="paper", yref="paper", x=0, y=0, xanchor="left", yanchor="top", yshift=-62,
                   align="left", showarrow=False, font=dict(color=DIM, size=11),
                   text="Data: NSIDC Sea Ice Index G02135 v4,<br>September mean extent, 1979–2025.<br>"
                        "Figure: team make-no-mistake.")
     start_notes = [label(1999, v1999, f"1999: {v1999:.1f}", ICE, ay=36),
-                   dict(x=2025.4, y=7.4, xanchor="right", align="right", text="✎ Drag here to<br>draw your guess<br>for 2000–2025",
+                   dict(x=2025.4, y=7.6, xanchor="right", align="right",
+                        text="✎ Click on each dotted line<br>to place your guess<br>for 2001, 2003, … 2025",
                         showarrow=False, font=dict(color=TEXT, size=14)),
                    source]
     reveal_notes = [label(1999, v1999, f"1999: {v1999:.1f}", ICE, ay=36),
                     label(low_year, v_low, f"{low_year}: {v_low:.1f}<br>record low", EMBER, ay=30),
-                    label(2025, v2025, f"2025: {v2025:.1f}", EMBER, ax=-10, ay=-40),
-                    dict(x=2025.4, y=7.4, xanchor="right", align="right", showarrow=False, font=dict(color=TEXT, size=14),
+                    label(2025, v2025, f"2025: {v2025:.1f}", EMBER, ax=-34, ay=-40),
+                    dict(x=2025.4, y=7.6, xanchor="right", align="right", showarrow=False, font=dict(color=TEXT, size=14),
                          text=f"{v1999 - v2025:.1f} million km²<br>less ice<br>than in 1999"),
                     source,
                     # the reader's score: filled in by the script below; the corner under the
@@ -323,106 +345,141 @@ def figure_you_draw_it():
                         y=1.06, yanchor="bottom", pad=dict(r=8), bgcolor="#12263d", bordercolor=DIM,
                         font=dict(color=TEXT, size=14))
     fig.update_layout(
-        title=dict(text="September ice kept falling after 1999.<br>Draw how far, then check", x=0.02,
+        title=dict(text="September ice kept falling after 1999.<br>Guess every second year, then check", x=0.02,
                    y=0.97, font=dict(size=19, color=TEXT)),
-        height=540, autosize=True, margin=dict(l=62, r=24, t=130, b=120),
+        height=560, autosize=True, margin=dict(l=62, r=24, t=130, b=130),
         paper_bgcolor=NIGHT, plot_bgcolor=NIGHT, font=dict(family="Georgia, 'Times New Roman', serif", color=TEXT),
-        showlegend=False, hovermode="closest", dragmode="drawopenpath",
-        newshape=dict(line=dict(color=TEXT, width=3, dash="dot")),
-        shapes=[zone], annotations=start_notes,
+        showlegend=False, hovermode="closest", dragmode=False,
+        shapes=[zone] + guides, annotations=start_notes,
         xaxis=dict(range=[1978.5, 2025.8], fixedrange=True, gridcolor=GRID, tickcolor=DIM, color=DIM,
-                   dtick=10, tickangle=0, title="Year"),
-        yaxis=dict(range=[0, 8.3], fixedrange=True, gridcolor=GRID, color=DIM, zeroline=False,
+                   tick0=1979, dtick=2, tickangle=-90, tickfont=dict(size=11), title="Year"),
+        yaxis=dict(range=[0, y_top], fixedrange=True, gridcolor=GRID, color=DIM, zeroline=False,
                    title="September sea-ice extent (million km²)"),
         updatemenus=[dict(button_style, buttons=[
             dict(label="Show what happened", method="update",
-                 args=[{"visible": [True, True]}, {"annotations": reveal_notes}]),
-            dict(label="Draw again", method="update",
-                 args=[{"visible": [True, False]}, {"annotations": start_notes, "shapes": [zone]}]),
+                 args=[{"visible": [True, True, True, True]}, {"annotations": reveal_notes}]),
+            dict(label="Guess again", method="update",
+                 args=[{"visible": [True, False, True, False]}, {"annotations": start_notes}]),
         ])],
     )
-    # Two small scripts run on the chart (plotly.js events):
-    # 1. One guess at a time: when a new line is drawn, the earlier one is removed. The kept line is
-    #    locked, so pressing on it starts a new drawing instead of moving it.
-    # 2. Score, shown after "Show what happened": for every year the drawn line covers, how far it
-    #    is from the real value. 0% = no better than a flat line from 1999 (nothing changed),
-    #    100% = exactly the real line: score = 100 * (1 - error of the line / error of the flat line).
-    truth_json = json.dumps([[int(y), round(float(v), 3)] for y, v in zip(years, ice) if y >= 2000])
+    # A small script runs on the chart (plotly.js events and one click listener):
+    # 1. A click or tap in the plot is turned into chart values; it counts for the nearest guess year
+    #    (within one year) and sets that year's guess to the clicked height.
+    # 2. Accuracy, shown after "Show what happened": at each of the 13 guess years, the gap between the
+    #    guess and the real value as a share of the real value (a skipped year counts the straight line
+    #    between the guesses around it, so only the 2025 guess is needed);
+    #    accuracy = 100% - the average of these shares.
+    truth_json = json.dumps([[y, round(float(truth_at[y]), 3)] for y in guess_years])
     scripts = """
     var gd = document.getElementById('you-draw-it-chart');
-    var TRUTH = __TRUTH__, START = __START__, SCORE_NOTE = 5;
+    var TRUTH = __TRUTH__, START = __START__, YTOP = __YTOP__, SCORE_NOTE = 5;
+    var guesses = {};                     // year -> guessed extent
 
-    function drawnPoints() {
-      var drawn = (gd.layout.shapes || []).filter(function (s) { return s.type === 'path'; });
-      if (!drawn.length) return null;
-      var nums = drawn[drawn.length - 1].path.match(/-?[0-9.]+(e-?[0-9]+)?/g).map(Number), pts = [];
-      for (var i = 0; i + 1 < nums.length; i += 2) pts.push([nums[i], nums[i + 1]]);
-      return pts.sort(function (a, b) { return a[0] - b[0]; });
+    function revealed() { return gd.data[1].visible === true; }
+    function guessLine() {
+      var xs = [1999], ys = [START];
+      TRUTH.forEach(function (t) { if (guesses[t[0]] !== undefined) { xs.push(t[0]); ys.push(guesses[t[0]]); } });
+      return {x: xs, y: ys};
     }
-    function guessAt(pts, x) {
-      for (var i = 0; i + 1 < pts.length; i++) {
-        var a = pts[i], b = pts[i + 1];
-        if (a[0] <= x && x <= b[0]) return b[0] === a[0] ? (a[1] + b[1]) / 2 : a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
-      }
-      return null;
+    // the guess for every guess year: a skipped year lies on the straight line between the guesses
+    // around it (the first one starts from the real 1999 value); null after the last guess
+    function filled() {
+      var line = guessLine(), out = {};
+      TRUTH.forEach(function (t) {
+        for (var i = 0; i + 1 < line.x.length; i++) {
+          var x0 = line.x[i], x1 = line.x[i + 1];
+          if (x0 <= t[0] && t[0] <= x1) { out[t[0]] = line.y[i] + (line.y[i + 1] - line.y[i]) * (t[0] - x0) / (x1 - x0); return; }
+        }
+        out[t[0]] = null;
+      });
+      return out;
+    }
+    function gapLines() {
+      var xs = [], ys = [], f = filled();
+      TRUTH.forEach(function (t) {
+        if (f[t[0]] === null) return;
+        xs.push(t[0], t[0], null); ys.push(f[t[0]], t[1], null);
+      });
+      return {x: xs, y: ys};
+    }
+    function redraw() {
+      var g = guessLine(), d = gapLines();
+      Plotly.restyle(gd, {x: [g.x, d.x], y: [g.y, d.y]}, [2, 3]);
     }
     function scoreText() {
       // phones: short lines in a smaller font, so the text stays in the empty corner
       var narrow = gd.offsetWidth < 520;
       var span = function (size, colour, t) { return "<span style='font-size:" + size + "px;color:" + colour + "'>" + t + "</span>"; };
       var plain = function (t) { return narrow ? span(12, '#e9f2f8', t) : t; };
-      var pts = drawnPoints();
-      if (!pts) return plain(narrow ? 'Draw a line in the<br>shaded area<br>to get a score' : 'Draw a line in the shaded area to get a score');
-      var err = 0, base = 0, n = 0;
-      TRUTH.forEach(function (t) {
-        var g = guessAt(pts, t[0]);
-        if (g === null) return;
-        err += Math.abs(g - t[1]); base += Math.abs(START - t[1]); n++;
-      });
-      if (n < 13) return plain(narrow ? 'Draw across the<br>whole shaded area<br>to get a score' : 'Draw across the whole shaded area to get a score');
-      var score = Math.max(0, Math.min(100, Math.round(100 * (1 - err / base))));
-      var gap = (err / n).toFixed(1) + ' million km²';
-      if (narrow) {
-        return span(16, '#f4a259', '<b>You got ' + score + '%</b>') + '<br>' +
-               span(12, '#e9f2f8', 'Average gap:<br>' + gap) + '<br>' +
-               span(10, '#9fb4c6', '0% = flat line from 1999<br>100% = the real line');
+      var LAST = TRUTH[TRUTH.length - 1][0];
+      if (guesses[LAST] === undefined) {
+        return plain(narrow ? 'Place a guess<br>for ' + LAST + ' too<br>to get a score'
+                            : 'Place a guess on the ' + LAST + ' line too to get a score (skipped years are joined by a straight line)');
       }
-      return span(18, '#f4a259', '<b>You got ' + score + '% of the way there</b>') + '<br>' +
-             'On average your line was ' + gap + ' away<br>' +
-             span(11, '#9fb4c6', '0% = a flat line from 1999 · 100% = the real line');
+      // at each guess year: the gap between the guess and the real value, as a share of the real value;
+      // accuracy = 100% minus the average of these shares
+      var err = 0, share = 0, n = 0, f = filled();
+      TRUTH.forEach(function (t) {
+        var g = Math.abs(f[t[0]] - t[1]);
+        err += g; share += g / t[1]; n++;
+      });
+      var pct = Math.round(100 * share / n);
+      var score = Math.max(0, 100 - pct);
+      var gap = (err / n).toFixed(2) + ' million km² (' + pct + '%)';
+      if (narrow) {
+        return span(16, '#f4a259', '<b>Accuracy: ' + score + '%</b>') + '<br>' +
+               span(12, '#e9f2f8', 'Average gap:<br>' + gap) + '<br>' +
+               span(10, '#9fb4c6', 'checked at the 13<br>dotted lines');
+      }
+      return span(18, '#f4a259', '<b>Accuracy: ' + score + '%</b>') + '<br>' +
+             'On average your guesses were ' + gap + ' away from the real value<br>' +
+             span(11, '#9fb4c6', 'checked at the 13 dotted lines · accuracy = 100% − average gap');
     }
     function updateScore() {
       var notes = gd.layout.annotations || [];
-      if (!gd.data[1].visible || notes.length <= SCORE_NOTE) return;
+      if (!revealed() || notes.length <= SCORE_NOTE) return;
       var text = scoreText();
       if (notes[SCORE_NOTE].text !== text) {
         var change = {}; change['annotations[' + SCORE_NOTE + '].text'] = text;
         Plotly.relayout(gd, change);
       }
     }
-    gd.on('plotly_update', updateScore);
-    gd.on('plotly_relayout', function () {
-      var shapes = gd.layout.shapes || [];
-      var drawn = shapes.filter(function (s) { return s.type === 'path'; });
-      var last = drawn[drawn.length - 1];
-      if (drawn.length > 1 || (last && last.editable !== false)) {
-        var keep = shapes.filter(function (s) { return s.type !== 'path'; });
-        keep.push(Object.assign({}, last, {editable: false}));
-        Plotly.relayout(gd, {shapes: keep});
-      } else {
-        updateScore();
-      }
+    // a click or tap in the plot area -> the guess for the nearest guess year
+    gd.addEventListener('click', function (ev) {
+      if (revealed()) return;                     // guesses are fixed once the answer is shown
+      var fl = gd._fullLayout, xa = fl.xaxis, ya = fl.yaxis, box = gd.getBoundingClientRect();
+      var px = ev.clientX - box.left - xa._offset, py = ev.clientY - box.top - ya._offset;
+      if (px < 0 || px > xa._length || py < 0 || py > ya._length) return;
+      var x = xa.p2d(px), y = ya.p2d(py), best = null;
+      TRUTH.forEach(function (t) { if (Math.abs(t[0] - x) <= 1 && (best === null || Math.abs(t[0] - x) < Math.abs(best - x))) best = t[0]; });
+      if (best === null) return;
+      guesses[best] = Math.round(Math.max(0, Math.min(YTOP, y)) * 100) / 100;
+      redraw();
     });
-    """.replace("__TRUTH__", truth_json).replace("__START__", f"{v1999:.3f}")
+    gd.on('plotly_buttonclicked', function (e) {
+      if (e.button && e.button.label === 'Guess again') { guesses = {}; redraw(); }
+    });
+    // phones: fewer year labels (the dotted lines stay every 2 years) and a short instruction
+    // that fits in the shaded area above the data
+    var SHORT = '✎ Tap each<br>dotted line';
+    function phoneNote() {
+      if (gd.offsetWidth >= 520 || revealed()) return;
+      var notes = gd.layout.annotations || [];
+      if (notes.length > 1 && notes[1].text !== SHORT) Plotly.relayout(gd, {'annotations[1].text': SHORT, 'annotations[1].y': 8.2, 'annotations[1].font.size': 12});
+    }
+    gd.on('plotly_update', function () { updateScore(); phoneNote(); });
+    if (gd.offsetWidth < 520) { Plotly.relayout(gd, {'xaxis.dtick': 4, 'xaxis.tick0': 1979}); phoneNote(); }
+    """.replace("__TRUTH__", truth_json).replace("__START__", f"{v1999:.3f}").replace("__YTOP__", str(y_top))
     chart = fig.to_html(full_html=False, include_plotlyjs="cdn", div_id="you-draw-it-chart",
                         post_script=scripts,
                         config=dict(responsive=True, displaylogo=False, scrollZoom=False,
-                                    displayModeBar=False))
+                                    displayModeBar=False, doubleClick=False))
     page = (
         "<!DOCTYPE html>\n<html lang='en'>\n<head>\n<meta charset='utf-8'>\n"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>\n"
-        "<title>Draw the ice</title>\n"
-        f"<style>html, body {{ margin: 0; background: {NIGHT}; }} #you-draw-it-chart {{ touch-action: none; }}</style>\n"
+        "<title>Guess the ice</title>\n"
+        f"<style>html, body {{ margin: 0; background: {NIGHT}; }} #you-draw-it-chart {{ touch-action: manipulation; }}"
+        " #you-draw-it-chart .nsewdrag { cursor: crosshair !important; }</style>\n"
         "</head>\n<body>\n" + chart + "\n</body>\n</html>\n"
     )
     (VISUALS / "fig_you_draw_it.html").write_text(page, encoding="utf-8")
