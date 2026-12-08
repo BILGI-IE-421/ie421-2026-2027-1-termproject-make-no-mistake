@@ -13,4 +13,6 @@ List every use of an AI assistant (ChatGPT, Claude, Copilot, Gemini, etc.) in th
 | 2026-11-30 – 12-06 | Claude Code (Claude Opus 5.5) | Draft of the README abstract and key findings from our results | `README.md` | Checked the numbers; abstract is 192 words. |
 | 2026-12-07 – 12-08 | Claude Code (Claude Opus 5.5 and Claude Sonnet) | Code for our redesign of the website as one scrolling story, then the changes we asked for after reviewing it (our longer text back in, box plot instead of the month wheel, our chosen theme, moved to the main page, a new icon for the months stop) | `index.html`, `css/`, `js/`, `art/`, `visuals/`, `scripts/story_figures.py`, `scripts/story_visuals.py` | Checked every number against our result tables and the course figure rules; checked the page on desktop and phone. |
 
-Generated text declaration: the data card was written by the team. Claude Code drafted the website text and the README abstract and key findings from our outline and results; we revised them over several rounds of feedback and checked every number. The text of the redesigned site comes from our earlier website text, edited by us.
+Sections written entirely in our own words: data card, limitations, conclusions.
+
+Generated text declaration: Claude Code drafted the rest of the website text and the README abstract and key findings from our outline and results; we revised them over several rounds of feedback and checked every number. The text of the redesigned site comes from our earlier website text, edited by us.
